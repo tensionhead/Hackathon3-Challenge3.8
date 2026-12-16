@@ -1,0 +1,61 @@
+tem-focus-stig   seed   5001  score  99  used  10    22.3s  
+tem-focus-stig   seed   5002  score  99  used  10    17.6s  
+tem-focus-stig   seed   5003  score  99  used  10    18.1s  
+tem-focus-stig   seed   5004  score  99  used  10    15.8s  
+tem-focus-stig   seed   5005  score  99  used  10    16.3s  
+tem-focus-stig   seed   5006  score  99  used  10    17.3s  
+tem-focus-stig   seed   5007  score  99  used  10    16.1s  
+tem-focus-stig   seed   5008  score  99  used  10    16.0s  
+tem-focus-stig   seed   5009  score  99  used  10    18.3s  
+tem-focus-stig   seed   5010  score  99  used  10    17.7s  
+tem-focus-stig   seed   5011  score  99  used  10    17.0s  
+tem-focus-stig   seed   5012  score  99  used  10    14.8s  
+tem-focus-stig   seed   5013  score  99  used  10    18.7s  
+tem-focus-stig   seed   5014  score  99  used  10    19.2s  
+tem-focus-stig   seed   5015  score  99  used  10    16.0s  
+tem-focus-stig   seed   5016  score  99  used  10    16.8s  
+tem-focus-stig   seed   5017  score  99  used  10    15.5s  
+tem-focus-stig   seed   5018  score  99  used  10    13.8s  
+tem-focus-stig   seed   5019  score  99  used  10    13.7s  
+tem-focus-stig   seed   5020  score  99  used  10    14.9s  
+tem-focus-stig   seed   5021  score  99  used  10    17.1s  
+tem-focus-stig   seed   5022  score  99  used  10    16.0s  
+tem-focus-stig   seed   5023  score  99  used  10    14.1s  
+tem-focus-stig   seed   5024  score  99  used  10    14.5s  
+tem-focus-stig   seed   5025  score  99  used  10    16.4s  
+corrector-ronch  seed   5001  score 100  used  26     9.0s  
+corrector-ronch  seed   5002  score 100  used  26     9.1s  
+corrector-ronch  seed   5003  score 100  used  26     6.1s  
+corrector-ronch  seed   5004  score 100  used  30     7.5s  
+corrector-ronch  seed   5005  score 100  used  26     6.1s  
+corrector-ronch  seed   5006  score 100  used  26     5.9s  
+corrector-ronch  seed   5007  score 100  used  26     5.9s  
+corrector-ronch  seed   5008  score 100  used  26     5.8s  
+corrector-ronch  seed   5009  score 100  used  26     5.9s  
+corrector-ronch  seed   5010  score 100  used  26     6.0s  
+corrector-ronch  seed   5011  score 100  used  26     5.8s  
+corrector-ronch  seed   5012  score 100  used  26     5.8s  
+corrector-ronch  seed   5013  score 100  used  26     5.9s  
+corrector-ronch  seed   5014  score 100  used  26     5.9s  
+corrector-ronch  seed   5015  score 100  used  26     5.9s  
+corrector-ronch  seed   5016  score 100  used  26     5.9s  
+corrector-ronch  seed   5017  score 100  used  26     5.8s  
+corrector-ronch  seed   5018  score 100  used  26     5.9s  
+corrector-ronch  seed   5019  score 100  used  26     5.7s  
+corrector-ronch  seed   5020  score 100  used  26     5.8s  
+corrector-ronch  seed   5021  score 100  used  26     5.8s  
+corrector-ronch  seed   5022  score 100  used  26     5.8s  
+corrector-ronch  seed   5023  score 100  used  26     5.8s  
+corrector-ronch  seed   5024  score 100  used  26     5.6s  
+corrector-ronch  seed   5025  score 100  used  30     5.5s  
+{
+ "tem-focus-stig": {
+  "mean": 99,
+  "success": 1.0
+ },
+ "corrector-ronch": {
+  "mean": 100,
+  "success": 1.0
+ },
+ "leaderboard": 99.5
+}
