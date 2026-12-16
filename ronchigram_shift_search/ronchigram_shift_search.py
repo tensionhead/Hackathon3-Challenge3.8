@@ -1,10 +1,14 @@
-"""Merged strehl + TPS corrector tuner, built for real-microscope robustness.
+"""Ronchigram shift search: corrector tuning from defocus-difference Ronchigram shifts, refined by a robust search.
 
-    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python evaluate.py TPS/merged/merged_tuner.py --task corrector-ronch
+    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python evaluate.py ronchigram_shift_search/ronchigram_shift_search.py --task corrector-ronch
+
+Combines the team's "strehl" approach (pirmin: shift-based aberration estimate and flatness line search) with ideas
+from the TPS approach (C1 flank step) and features for real microscopes (below). Self-contained in this folder:
+ronch_strehl.py (shift measurement, copied from strehl/) and tps_metric.py (optional TPS metric).
 
 Stages (all from images, closed loop):
   1. Coarse: strehl's defocus-difference estimate (reference at -50 nm, +-8 nm steps, 3 images; functions from
-     strehl/ronch_strehl.py, imported read-only), kept only if the Ronchigram got flatter. Up to 4 rounds.
+     ronch_strehl.py), kept only if the Ronchigram got flatter. Up to 4 rounds.
   2. Fine: parabolic line searches in units of pi/4 at 30 mrad (strehl), C1, A1, C3 (C1-balanced), B2, A2, A3.
   3. C1 flank step (TPS): the flatness metric is blind to |C1| < ~3 nm; fit a parabola on its steep flanks.
 
@@ -18,6 +22,8 @@ Real-microscope features (switchable for the ablation):
                 the estimate, re-measure, subtract the systematic error. On (worth ~+30 points on seeds 1-5). The
                 film parameters are TEM-view's; on a real microscope they would have to be calibrated (e.g. from the
                 power spectrum of a Ronchigram at large defocus).
+
+Results (official evaluate.py, corrector task, 2 x 10 random seeds): mean 84.1 (strehl alone 79.8), lowest 50 (0).
 """
 import math
 import os
@@ -27,9 +33,7 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).resolve()
-sys.path.insert(0, str(HERE.parents[1]))             # TPS (tps_metric)
-sys.path.insert(0, str(HERE.parents[2] / "strehl"))  # colleague's library, read-only
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # ronch_strehl.py, tps_metric.py next to this file
 import ronch_strehl as rs  # noqa: E402
 from tps_metric import find_aperture, tps_fit_residual  # noqa: E402
 
@@ -39,8 +43,8 @@ LSQ_PARABOLA = True
 RECOARSE = True
 DEBIAS = True
 METRIC = "std"            # "std": strehl's std inside 30 mrad; "tps": TPS residual^0.8 inside 26 mrad
-# ablation: MERGED_FLAGS="DEBIAS=1,METRIC=tps,ANTI_HYST=0" overrides the switches above
-for _kv in filter(None, os.environ.get("MERGED_FLAGS", "").split(",")):
+# ablation: TUNER_FLAGS="DEBIAS=0,METRIC=tps,ANTI_HYST=0" overrides the switches above
+for _kv in filter(None, os.environ.get("TUNER_FLAGS", "").split(",")):
     _k, _v = _kv.split("=")
     globals()[_k] = _v if _k == "METRIC" else bool(int(_v))
 
@@ -75,7 +79,7 @@ def _cart(mag, ang, n):
     return mag * math.cos(a), mag * math.sin(a)
 
 
-class Merged:
+class ShiftSearch:
     def __init__(self, tem, task, log=None):
         self.tem, self.log = tem, log or (lambda *a: None)
         self.budget, self.used, self.t0 = int(task.get("budget", 150)), 0, time.time()
@@ -220,4 +224,4 @@ class Merged:
 def align(tem, task, log=None):
     if task["id"] != "corrector-ronch":
         return
-    Merged(tem, task, log).run()
+    ShiftSearch(tem, task, log).run()
