@@ -560,20 +560,28 @@ class _Scope:
         return np.asarray(self.tem.acquire().image, float)
 
 
-def _flat_metric_factory(img, aperture_mrad, ref_mrad=30.0):
-    """Standard deviation of the normalised Ronchigram inside ref_mrad (smaller = flatter = better).
+METRIC = "std30"          # "std30" or "geo": geometric mean of the std inside 10, 15, 20, 25, 30 mrad
 
-    The std, not the variance: near the optimum the variance rises like x^4 along each coordinate and the std
-    like x^2, so the std is what a parabola fits.
+
+def _flat_metric_factory(img, aperture_mrad, ref_mrad=30.0):
+    """Flatness of the normalised Ronchigram (smaller = flatter = better).
+
+    std30: standard deviation inside ref_mrad. The std, not the variance: near the optimum the variance rises
+           like x^4 along each coordinate and the std like x^2, so the std is what a parabola fits.
+    geo:   geometric mean of the std inside several discs up to ref_mrad. Ronchigram contrast follows the
+           curvature of chi, which at the cone edge overweights C3, B2, A2 against C1, A1 (relative to their
+           phase); the inner discs restore the weight of the low orders (lesson from the TPS radius schedule).
     """
     (cy, cx), R, mpp = rs.disc_geometry(img, aperture_mrad)
     yy, xx = np.mgrid[0:img.shape[0], 0:img.shape[1]]
     r = np.hypot(yy - cy, xx - cx) * mpp
-    inner, norm = r < ref_mrad, r < min(40.0, 0.9 * aperture_mrad)
+    norm = r < min(40.0, 0.9 * aperture_mrad)
+    radii = [ref_mrad] if METRIC == "std30" else [ref_mrad * f for f in (1 / 3, 0.5, 2 / 3, 5 / 6, 1.0)]
+    masks = [r < rr for rr in radii]
 
     def f(I):
         I = I / (I[norm].mean() + 1e-12)
-        return float(I[inner].std())
+        return float(np.exp(np.mean([np.log(I[m].std() + 1e-9) for m in masks])))
     return f
 
 

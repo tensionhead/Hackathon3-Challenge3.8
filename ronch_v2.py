@@ -45,7 +45,7 @@ def flat_metric(pattern, win=9):
 
 def measure(tem, p):
     apply(tem, p)
-    return flat_metric(tem.acquire().arrays["pattern"])
+    return flat_metric(tem.acquire().image)
 
 
 def objective(tem, p):
