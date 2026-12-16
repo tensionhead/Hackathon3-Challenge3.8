@@ -1,0 +1,3002 @@
+[
+ {
+  "cond": "ideal",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.61,
+  "used": 44,
+  "seconds": 15.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.78,
+  "used": 26,
+  "seconds": 9.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.91,
+  "used": 32,
+  "seconds": 10.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.81,
+  "used": 26,
+  "seconds": 9.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.66,
+  "used": 44,
+  "seconds": 15.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.72,
+  "used": 26,
+  "seconds": 9.6,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.73,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.74,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.55,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.67,
+  "used": 26,
+  "seconds": 9.4,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.71,
+  "used": 44,
+  "seconds": 15.2,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.73,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.88,
+  "used": 26,
+  "seconds": 10.1,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.6,
+  "used": 44,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.72,
+  "used": 26,
+  "seconds": 9.6,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.69,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.92,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.71,
+  "used": 44,
+  "seconds": 15.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 1.07,
+  "used": 26,
+  "seconds": 10.2,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 12,
+  "phase_error": 5.35,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.62,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.39,
+  "used": 26,
+  "seconds": 9.5,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 13,
+  "phase_error": 5.25,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 44,
+  "seconds": 15.1,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.74,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 48,
+  "phase_error": 3.58,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.54,
+  "used": 32,
+  "seconds": 11.1,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 26,
+  "seconds": 9.8,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 2,
+  "phase_error": 7,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.8,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.98,
+  "used": 18,
+  "seconds": 6.2,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 11,
+  "phase_error": 5.44,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.71,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.57,
+  "used": 26,
+  "seconds": 10.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 36,
+  "phase_error": 4.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.72,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.61,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 51,
+  "phase_error": 3.45,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 44,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.99,
+  "used": 26,
+  "seconds": 10.1,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 24,
+  "phase_error": 4.57,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.79,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.87,
+  "used": 26,
+  "seconds": 9.8,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 60,
+  "phase_error": 3.14,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.67,
+  "used": 44,
+  "seconds": 15.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.76,
+  "used": 26,
+  "seconds": 8.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 11,
+  "phase_error": 5.43,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.94,
+  "used": 44,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.77,
+  "used": 30,
+  "seconds": 11.2,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 9.38,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.71,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 26,
+  "seconds": 9.5,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 11.4,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.86,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.7,
+  "used": 26,
+  "seconds": 8.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 8.02,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.72,
+  "used": 44,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.65,
+  "used": 26,
+  "seconds": 9.9,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 15.34,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 32,
+  "seconds": 10.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 26,
+  "seconds": 8.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 12.21,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.78,
+  "used": 32,
+  "seconds": 10.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.62,
+  "used": 26,
+  "seconds": 9.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 8.23,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.67,
+  "used": 44,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 26,
+  "seconds": 8.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 13.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.74,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.97,
+  "used": 26,
+  "seconds": 9.5,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 11.86,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.68,
+  "used": 44,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 26,
+  "seconds": 8.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 8.94,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.95,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.94,
+  "used": 26,
+  "seconds": 9.3,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 13.26,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.77,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.95,
+  "used": 30,
+  "seconds": 10.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.96,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 83,
+  "phase_error": 2.28,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 15.64,
+  "used": 42,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 98,
+  "phase_error": 1.41,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 83,
+  "phase_error": 2.31,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 4,
+  "phase_error": 6.41,
+  "used": 46,
+  "seconds": 16.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.87,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 97,
+  "phase_error": 1.53,
+  "used": 56,
+  "seconds": 18.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 21,
+  "phase_error": 4.73,
+  "used": 42,
+  "seconds": 15.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 48,
+  "phase_error": 3.58,
+  "used": 56,
+  "seconds": 19.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 13.2,
+  "used": 46,
+  "seconds": 16.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.79,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 82,
+  "phase_error": 2.35,
+  "used": 44,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.62,
+  "used": 46,
+  "seconds": 16.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.16,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.33,
+  "used": 32,
+  "seconds": 10.3,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.15,
+  "used": 46,
+  "seconds": 16.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.98,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 88,
+  "phase_error": 2.09,
+  "used": 44,
+  "seconds": 15.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 27,
+  "phase_error": 4.43,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.68,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 92,
+  "phase_error": 1.88,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 11.43,
+  "used": 42,
+  "seconds": 15.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.16,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 92,
+  "phase_error": 1.88,
+  "used": 92,
+  "seconds": 29.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 6,
+  "phase_error": 6,
+  "used": 46,
+  "seconds": 16.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 99,
+  "phase_error": 1.22,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 90,
+  "phase_error": 1.99,
+  "used": 44,
+  "seconds": 14.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 6.89,
+  "used": 46,
+  "seconds": 16.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 80,
+  "phase_error": 2.44,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 27,
+  "phase_error": 4.41,
+  "used": 92,
+  "seconds": 31.9,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 55.1,
+  "used": 42,
+  "seconds": 14.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 44,
+  "phase_error": 3.73,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 3,
+  "phase_error": 6.71,
+  "used": 68,
+  "seconds": 23.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 15.98,
+  "used": 46,
+  "seconds": 16.9,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 87,
+  "phase_error": 2.13,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 12,
+  "phase_error": 5.39,
+  "used": 92,
+  "seconds": 30.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 9.81,
+  "used": 42,
+  "seconds": 15.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 73,
+  "phase_error": 2.68,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 41,
+  "phase_error": 3.83,
+  "used": 92,
+  "seconds": 30.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 60.73,
+  "used": 46,
+  "seconds": 16.3,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 88,
+  "phase_error": 2.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 57,
+  "phase_error": 3.23,
+  "used": 92,
+  "seconds": 29.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 116.41,
+  "used": 42,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 69,
+  "phase_error": 2.82,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 33,
+  "phase_error": 4.15,
+  "used": 56,
+  "seconds": 18.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 58.85,
+  "used": 42,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 79,
+  "phase_error": 2.45,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 42,
+  "phase_error": 3.81,
+  "used": 92,
+  "seconds": 32.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.74,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 94,
+  "phase_error": 1.77,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 77,
+  "phase_error": 2.52,
+  "used": 92,
+  "seconds": 31.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 28.17,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 68,
+  "phase_error": 2.86,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 68,
+  "phase_error": 2.86,
+  "used": 92,
+  "seconds": 29.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 21.87,
+  "used": 42,
+  "seconds": 15.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 62,
+  "phase_error": 3.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 45,
+  "phase_error": 3.7,
+  "used": 92,
+  "seconds": 30.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 105.97,
+  "used": 42,
+  "seconds": 15.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.52,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.37,
+  "used": 92,
+  "seconds": 30.4,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 17,
+  "phase_error": 5,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.18,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.3,
+  "used": 92,
+  "seconds": 30.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 7,
+  "phase_error": 5.92,
+  "used": 46,
+  "seconds": 16.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 95,
+  "phase_error": 1.69,
+  "used": 92,
+  "seconds": 29.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 8,
+  "phase_error": 5.74,
+  "used": 42,
+  "seconds": 14.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.7,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.36,
+  "used": 56,
+  "seconds": 18.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 20.19,
+  "used": 46,
+  "seconds": 16.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.35,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.4,
+  "used": 56,
+  "seconds": 18.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 45.83,
+  "used": 42,
+  "seconds": 14.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.32,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.6,
+  "used": 92,
+  "seconds": 30.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 1,
+  "phase_error": 7.17,
+  "used": 46,
+  "seconds": 16.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.42,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 80,
+  "phase_error": 2.43,
+  "used": 92,
+  "seconds": 30.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 17.11,
+  "used": 42,
+  "seconds": 14.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.55,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.29,
+  "used": 44,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 21.71,
+  "used": 46,
+  "seconds": 16.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.37,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.66,
+  "used": 92,
+  "seconds": 29.8,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 3,
+  "phase_error": 6.54,
+  "used": 42,
+  "seconds": 15.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.61,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.96,
+  "used": 68,
+  "seconds": 22.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 10.77,
+  "used": 46,
+  "seconds": 16.4,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 95,
+  "phase_error": 1.65,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 83,
+  "phase_error": 2.3,
+  "used": 92,
+  "seconds": 31.7,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 10.9,
+  "used": 42,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 93,
+  "phase_error": 1.83,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 10,
+  "phase_error": 5.54,
+  "used": 92,
+  "seconds": 30.7,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 17.18,
+  "used": 46,
+  "seconds": 15.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.19,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 55,
+  "phase_error": 3.31,
+  "used": 92,
+  "seconds": 29.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 23.47,
+  "used": 42,
+  "seconds": 14.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 92,
+  "phase_error": 1.88,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 1,
+  "phase_error": 7.49,
+  "used": 92,
+  "seconds": 29.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 70.56,
+  "used": 46,
+  "seconds": 15.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.11,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 62,
+  "phase_error": 3.08,
+  "used": 92,
+  "seconds": 29.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 31.02,
+  "used": 46,
+  "seconds": 15.4,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 96,
+  "phase_error": 1.59,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 16,
+  "phase_error": 5.04,
+  "used": 92,
+  "seconds": 29.4,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 20.27,
+  "used": 54,
+  "seconds": 18.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 99,
+  "phase_error": 1.3,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 90,
+  "phase_error": 1.99,
+  "used": 92,
+  "seconds": 29.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 45.73,
+  "used": 42,
+  "seconds": 14.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 97,
+  "phase_error": 1.51,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 78,
+  "phase_error": 2.49,
+  "used": 92,
+  "seconds": 29.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 36.44,
+  "used": 42,
+  "seconds": 14.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 87,
+  "phase_error": 2.12,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 11,
+  "phase_error": 5.46,
+  "used": 92,
+  "seconds": 29.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 28.09,
+  "used": 54,
+  "seconds": 18.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 93,
+  "phase_error": 1.79,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 3,
+  "phase_error": 6.74,
+  "used": 92,
+  "seconds": 30.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 35.75,
+  "used": 50,
+  "seconds": 17.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.46,
+  "used": 44,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 1,
+  "phase_error": 7.29,
+  "used": 42,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 1.08,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 7,
+  "phase_error": 5.94,
+  "used": 42,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.53,
+  "used": 56,
+  "seconds": 18.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 6.93,
+  "used": 42,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.26,
+  "used": 44,
+  "seconds": 14.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.53,
+  "used": 46,
+  "seconds": 15.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.38,
+  "used": 44,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 1,
+  "phase_error": 7.3,
+  "used": 42,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.78,
+  "used": 32,
+  "seconds": 10.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 5,
+  "phase_error": 6.22,
+  "used": 42,
+  "seconds": 15.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.39,
+  "used": 44,
+  "seconds": 14.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 5,
+  "phase_error": 6.17,
+  "used": 42,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.23,
+  "used": 44,
+  "seconds": 14.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 7,
+  "phase_error": 5.93,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.79,
+  "used": 56,
+  "seconds": 18.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 7,
+  "phase_error": 5.84,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.25,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 7,
+  "phase_error": 5.86,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.95,
+  "used": 44,
+  "seconds": 15.2,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 89,
+  "phase_error": 2.03,
+  "used": 42,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.27,
+  "used": 56,
+  "seconds": 19.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 6.81,
+  "used": 42,
+  "seconds": 15.2,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 1.17,
+  "used": 56,
+  "seconds": 19.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 79,
+  "phase_error": 2.45,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.39,
+  "used": 44,
+  "seconds": 15.2,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 92,
+  "phase_error": 1.88,
+  "used": 42,
+  "seconds": 14.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 1.12,
+  "used": 56,
+  "seconds": 19.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 53,
+  "phase_error": 3.39,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 1.04,
+  "used": 56,
+  "seconds": 18.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 53,
+  "phase_error": 3.4,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.96,
+  "used": 68,
+  "seconds": 22.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 90,
+  "phase_error": 1.97,
+  "used": 42,
+  "seconds": 14.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.27,
+  "used": 56,
+  "seconds": 19.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 79,
+  "phase_error": 2.46,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 90,
+  "phase_error": 1.96,
+  "used": 92,
+  "seconds": 30.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 90,
+  "phase_error": 1.96,
+  "used": 42,
+  "seconds": 14.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.04,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 99,
+  "phase_error": 1.33,
+  "used": 44,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 93,
+  "phase_error": 1.83,
+  "used": 42,
+  "seconds": 14.9,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 31171,
+  "method": "oracle",
+  "score": 34,
+  "phase_error": 4.13,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 31171,
+  "method": "known-knob-robust",
+  "score": 98,
+  "phase_error": 1.42,
+  "used": 92,
+  "seconds": 30.9,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 31171,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 15.82,
+  "used": 46,
+  "seconds": 16.3,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 146058,
+  "method": "oracle",
+  "score": 29,
+  "phase_error": 4.36,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 146058,
+  "method": "known-knob-robust",
+  "score": 71,
+  "phase_error": 2.77,
+  "used": 92,
+  "seconds": 30.6,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 146058,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 9.4,
+  "used": 46,
+  "seconds": 17.5,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 287905,
+  "method": "oracle",
+  "score": 58,
+  "phase_error": 3.21,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 287905,
+  "method": "known-knob-robust",
+  "score": 74,
+  "phase_error": 2.65,
+  "used": 92,
+  "seconds": 34.7,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 287905,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 8.34,
+  "used": 42,
+  "seconds": 16.7,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 353274,
+  "method": "oracle",
+  "score": 13,
+  "phase_error": 5.31,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 353274,
+  "method": "known-knob-robust",
+  "score": 73,
+  "phase_error": 2.7,
+  "used": 92,
+  "seconds": 31.7,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 353274,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 7.04,
+  "used": 42,
+  "seconds": 16.4,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 356955,
+  "method": "oracle",
+  "score": 7,
+  "phase_error": 5.96,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 356955,
+  "method": "known-knob-robust",
+  "score": 81,
+  "phase_error": 2.37,
+  "used": 92,
+  "seconds": 33.1,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 356955,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.59,
+  "used": 46,
+  "seconds": 19.2,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 476724,
+  "method": "oracle",
+  "score": 44,
+  "phase_error": 3.74,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 476724,
+  "method": "known-knob-robust",
+  "score": 70,
+  "phase_error": 2.78,
+  "used": 92,
+  "seconds": 35.4,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 476724,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.83,
+  "used": 42,
+  "seconds": 18.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 730829,
+  "method": "oracle",
+  "score": 27,
+  "phase_error": 4.45,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 730829,
+  "method": "known-knob-robust",
+  "score": 86,
+  "phase_error": 2.15,
+  "used": 92,
+  "seconds": 33.9,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 730829,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 7.1,
+  "used": 42,
+  "seconds": 15.6,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 887265,
+  "method": "oracle",
+  "score": 26,
+  "phase_error": 4.49,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 887265,
+  "method": "known-knob-robust",
+  "score": 95,
+  "phase_error": 1.71,
+  "used": 92,
+  "seconds": 32.5,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 887265,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.96,
+  "used": 42,
+  "seconds": 16.9,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 932606,
+  "method": "oracle",
+  "score": 21,
+  "phase_error": 4.77,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 932606,
+  "method": "known-knob-robust",
+  "score": 84,
+  "phase_error": 2.24,
+  "used": 92,
+  "seconds": 32.7,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 932606,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 9.27,
+  "used": 46,
+  "seconds": 17.9,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 971339,
+  "method": "oracle",
+  "score": 1,
+  "phase_error": 7.36,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 971339,
+  "method": "known-knob-robust",
+  "score": 73,
+  "phase_error": 2.7,
+  "used": 92,
+  "seconds": 35.2,
+  "error": null
+ },
+ {
+  "cond": "mix",
+  "seed": 971339,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 10.21,
+  "used": 46,
+  "seconds": 18.8,
+  "error": null
+ }
+]

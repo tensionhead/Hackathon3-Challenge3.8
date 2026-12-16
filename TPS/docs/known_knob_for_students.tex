@@ -1,0 +1,509 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0.3pt,rulecolor=\color{black!30},backgroundcolor=\color{black!3},
+  keywordstyle=\color{blue!50!black}\bfseries,commentstyle=\color{green!35!black},
+  stringstyle=\color{red!50!black},showstringspaces=false,breaklines=true,breakindent=2em,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\vth}{\boldsymbol{\theta}}
+\newcommand{\vx}{\mathbf{x}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vG}{\mathbf{G}}
+
+\newenvironment{keypoint}{\medskip\noindent\begin{minipage}{\linewidth}\color{blue!35!black}\textbf{Key point.}\ }{\end{minipage}\medskip}
+
+\title{Differential Ronchigram Flow (DRF):\\ tuning a probe corrector by nudging its knobs}
+\author{TEM-view hackathon, Challenge 2: a guide for undergraduate students}
+\date{16 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+\noindent A scanning transmission electron microscope (STEM) forms a tiny electron probe with a lens whose
+imperfections (\emph{aberrations}) blur that probe. An aberration corrector can cancel them, but only if we know
+how large they are. This note explains a method that measures all of them from a few images of a thin carbon film,
+the \emph{Ronchigram}, by changing a knob by a small, known amount and watching how the image moves. We call it
+\emph{Differential Ronchigram Flow} (DRF); in our team it was first called the ``known-knob'' method. We explain
+the physics step by step, then a ``robust'' variant, and then what the method assumes and where it fails:
+imperfect knobs, a finite electron source, the energy spread of the beam, and low accelerating voltage.
+\end{abstract}
+
+\tableofcontents
+
+%===========================================================================================================
+\section{The problem: a probe that is not sharp}
+
+In STEM a cone of electrons is focused onto the specimen. The cone's half-angle (here up to 45\,mrad) is set by
+an aperture. A perfect lens would bring every ray of the cone to one point. A real lens delays some rays relative
+to others; this delay, as a function of the ray's angle $\vth=(\theta_x,\theta_y)$, is the \textbf{aberration
+function} $W(\vth)$, a length (an optical path difference). The corresponding phase is
+\begin{equation}
+\chi(\vth) = \frac{2\pi}{\lambda}\,W(\vth),
+\end{equation}
+with $\lambda$ the electron wavelength ($2.51$\,pm at 200\,kV). The probe is sharp where $\chi$ is nearly constant.
+A common rule (Rayleigh's quarter wave) says rays whose phase differs by less than $\pi/4$ still add up well.
+The challenge scores a tuning by the largest $|\chi|$ inside a cone of 30\,mrad: $\le\pi/4$ scores 100.
+
+\paragraph{The aberrations as a short list.} $W$ is written as a sum of simple shapes, each with an adjustable
+strength (the corrector has a knob for each):
+\begin{equation}
+\begin{split}
+W ={}& \tfrac12 C_1\theta^2 + \tfrac12 A_1\theta^2\cos 2(\varphi-\varphi_{11}) + B_2\theta^3\cos(\varphi-\varphi_{21})\\
+  &+ \tfrac13 A_2\theta^3\cos 3(\varphi-\varphi_{22}) + \tfrac14 C_3\theta^4 + \tfrac14 A_3\theta^4\cos 4(\varphi-\varphi_{33}),
+\end{split}
+\label{eq:W}
+\end{equation}
+where $\theta=|\vth|$ and $\varphi$ is the azimuth. $C_1$ is \emph{defocus}, $A_1$ two-fold astigmatism, $B_2$ axial
+coma, $A_2$ three-fold astigmatism, $C_3$ spherical aberration and $A_3$ four-fold astigmatism. Each $n$-fold term
+has a magnitude and a direction; writing it as two Cartesian components (``$x$'' and ``$y$'') makes $W$ a
+\emph{linear} combination of ten fixed functions with ten unknown numbers $c_k$:
+\begin{equation}
+W(\vth) = \sum_{k=1}^{10} c_k\, W_k(\vth).
+\label{eq:lin}
+\end{equation}
+Linearity in the $c_k$ is what will allow us to find all ten at once with one least-squares fit.
+
+\paragraph{How much is ``a little''?} We will often measure aberrations in units $u$: the amount of each term that
+adds $\pi/4$ of phase at 30\,mrad. At 200\,kV: $C_1$, $A_1$: $0.69$\,nm; $B_2$: $11.6$\,nm; $A_2$: $34.7$\,nm;
+$C_3$, $A_3$: $1.54\,\mu$m. A defocus error of less than a nanometre already matters, which is why the job is hard.
+($u\propto\lambda$, so at 30\,kV all units are $2.8\times$ larger.)
+
+%===========================================================================================================
+\section{The Ronchigram is a distorted shadow of the specimen}
+
+If we stop scanning and look at the far field (the detector), we see the \textbf{Ronchigram}: the cone of
+electrons after it has passed a thin amorphous carbon film near the focus. A simple ray picture explains it. The
+ray leaving the lens at angle $\vth$ crosses the specimen plane at the position
+\begin{equation}
+\vx(\vth) = \nabla W(\vth)
+\label{eq:ray}
+\end{equation}
+(for a perfect lens defocused by $C_1$, $\vx = C_1\vth$: the rays fan out linearly, as you would draw them).
+The detector pixel at angle $\vth$ therefore shows the film at $\vx(\vth)$:
+\begin{equation}
+I(\vth) \approx T\big(\nabla W(\vth)\big),
+\label{eq:shadow}
+\end{equation}
+where $T$ is the (unknown) pattern of the film. The Ronchigram is the film seen through a distorting mirror. How
+strongly a small patch is magnified is given by the derivative of the map $\vth\mapsto\vx$, the \textbf{Hessian}
+$H=\nabla\nabla W$ (a $2\times2$ matrix at every angle):
+\begin{itemize}[itemsep=0pt]
+\item large $H$: the film is demagnified, the image shows fine speckle;
+\item $H\approx0$, i.e.\ $W$ flat: many angles see the same film point, the image is smooth. This \emph{flat centre}
+  is what an operator tries to make as large as possible (Fig.~\ref{fig:flow}c);
+\item $\det H=0$: the map folds over and produces bright rings and streaks (\emph{caustics}).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{ronch_flow.png}
+\caption{TEM-view, corrector task, seed 1. (a) A misaligned Ronchigram. (b) The change of the image after the
+defocus knob was turned by only $0.3$\,nm: small, but present everywhere: this is the signal the method uses.
+(c) After alignment: a flat, featureless centre.}
+\label{fig:flow}
+\end{figure}
+
+%===========================================================================================================
+\section{The DRF idea: nudge a knob, watch the image move}
+
+We do not know the film $T$, so one Ronchigram alone does not tell us $W$. The trick is to \emph{change a knob by a
+small amount that we choose}, and compare two images.
+
+\paragraph{Step 1: what a nudge does.} Turn knob $j$ (e.g.\ defocus) by a small $\delta$. Then $W\to W+\delta\,W_j$,
+and by Eq.~\eqref{eq:ray} every ray lands a little further along $\vG_j=\nabla W_j$, a direction we can compute
+because we know the shape $W_j$. The film did not move, so the change of the image is, to first order,
+\begin{equation}
+\frac{\partial I}{\partial p_j}(\vth) = \vG_j(\vth)\cdot\vw(\vth), \qquad \vw = \nabla T\ \text{(the film's slope at the point seen)}.
+\label{eq:dI}
+\end{equation}
+We nudge three knobs ($C_1$, $A_{1x}$, $A_{1y}$): one reference image plus three nudged images, 4 acquisitions.
+That gives three equations per pixel for the two unknown components of $\vw$, which we solve pixel by pixel.
+\emph{We now know the slope of the film at every pixel, without ever knowing the film.}
+
+\paragraph{Step 2: all aberrations in one go.} The chain rule applied to Eq.~\eqref{eq:shadow} links the slope of the
+image to the slope of the film:
+\begin{equation}
+\nabla I(\vth) = H(\vth)\,\vw(\vth), \qquad H=\sum_k c_k\,\nabla\nabla W_k .
+\label{eq:chain}
+\end{equation}
+$\nabla I$ we measure from the reference image, $\vw$ we have from step 1, and $H$ is \emph{linear} in the ten
+unknown $c_k$. Every pixel in the aperture gives two linear equations; tens of thousands of pixels give a heavily
+over-determined linear system, solved by least squares for all ten $c_k$ at once. The knobs are then moved by
+$-c_k$.
+
+\paragraph{Robust fitting.} Some pixels break the ray picture: caustics, the flat centre, the aperture rim. The fit
+uses iteratively re-weighted least squares, which gives pixels with large residuals a small weight.
+
+\paragraph{Step 3: repeat, then the end game.} Each solve removes about 90\,\% of the error, so after two or three
+rounds the probe is nearly aligned. Then a new problem appears: the centre of the Ronchigram becomes flat
+($\nabla I\approx0$), and a flat image does not move visibly when a knob is nudged. The method therefore measures
+with a \emph{known extra defocus} of $+40$\,nm, which brings texture back, and again with $-40$\,nm, and averages
+the two results. The leading errors of the ray picture change sign with the defocus and cancel in the average.
+It stops when the last correction is below $1.5$ quarter waves at 30\,mrad.
+
+\begin{keypoint}
+No search, no image ``quality'' score, no model of the specimen: two linear solves per round, 4 images per
+solve, 18--30 images per tuning. In the challenge simulator it scores 100 on every seed we tried.
+\end{keypoint}
+
+%===========================================================================================================
+\section{The robust variant}
+
+The code has a second mode, originally meant for noisy (low-dose) images. It switches on automatically when two
+images taken at the same settings differ by more than 2\,\% per pixel, or can be forced on
+(\code{TPS/stress/known\_knob\_robust.py}). It changes three things:
+\begin{enumerate}[itemsep=1pt]
+\item \textbf{Larger, two-sided nudges}: $\pm1$\,nm instead of $+0.3$\,nm. The derivative becomes
+  $\big[I(p+\delta)-I(p-\delta)\big]/2\delta$. A two-sided (central) difference is more accurate, and any constant
+  offset of the knob cancels in it.
+\item \textbf{More smoothing} of the images (Gaussian, 2 instead of 1 pixel) before taking gradients.
+\item \textbf{Averaging}: if the corrections stop shrinking, the last four results are averaged.
+\end{enumerate}
+The price: 6 instead of 4 images per solve, 42--92 images per tuning instead of 18--30 (the budget is 150).
+
+\paragraph{Why it helps with real knobs.} Step 1 assumes the knob moved by \emph{exactly} $\delta$. A real
+corrector has \emph{hysteresis} (the reached value depends on the direction you came from) and \emph{jitter}
+(a random setting error). If the knob misses by $\epsilon$, the measured derivative is wrong by about $\epsilon/\delta$.
+With $\delta=0.3$\,nm, a hysteresis of $0.14$\,nm ($0.2\,u$) is a 46\,\% error; with $\delta=1$\,nm it is 14\,\%,
+and the constant part cancels in the two-sided difference.
+
+\paragraph{Stress test} (\code{TPS/stress/stress\_summary\_robust.pdf}; 10 random seeds per condition, mean score):
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+knob imperfection & plain & robust & best possible (oracle) \\
+\midrule
+none & 100 & 100 & 100 \\
+gain error 2\,\% / 5\,\% & 100 / 100 & 100 / 100 & 26.8 / 0 \\
+hysteresis $0.2\,u$ / $0.5\,u$ & 6.0 / 0.0 & 85.4 / 40.5 & 99.7 / 74.4 \\
+jitter $0.1\,u$ / $0.3\,u$ & 3.6 / 0.0 & 96.8 / 40.9 & 100 / 95.2 \\
+drift $0.01\,u$ / $0.03\,u$ per image & 14.2 / 72.0 & 99.1 / 98.5 & 100 / 100 \\
+all moderate ones together & 0.4 & 80.5 & 26.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Knob \emph{gain} errors (the knob does 5\,\% more than asked) do not matter, because the method measures again
+after every correction (it is a closed loop); the ``oracle'' applies the perfect correction only once and suffers.
+Hysteresis and jitter destroy the plain method; the robust variant survives the moderate levels and degrades at
+the strong ones.
+
+%===========================================================================================================
+\section{From the equations to the code}
+\label{sec:code}
+
+The whole corrector part fits in about 120 lines of \code{known\_knob\_alignment/my\_submission.py} (line numbers
+below refer to commit \code{af217a7}). It needs only \code{numpy} and \code{scipy}. This section walks through it in
+the order in which the program runs and points out which equation each line implements.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.36\linewidth}p{0.29\linewidth}p{0.27\linewidth}@{}}
+\toprule
+physics & code & lines \\
+\midrule
+$W_k(\vth)$, Eqs.~\eqref{eq:W}, \eqref{eq:lin} & \code{wavefront(x, y)} & 152--157 \\
+pixel $\to$ angle (calibration) & \code{find\_aperture}, \code{self.h} & 160--177, 187 \\
+$\vG_k=\nabla W_k$, $\nabla\nabla W_k$ & \code{g}, \code{self.G}, \code{self.H} & 190, 193--194 \\
+pixels that are used & \code{self.mask} & 191 \\
+noise test for the robust mode & \code{self.noise} & 185, 192, 257 \\
+nudges, $\partial I/\partial p_j$ & \code{Flow.estimate}, \code{record} & 214--221 \\
+Eq.~\eqref{eq:dI} solved for $\vw$ & \code{self.pinv}, \code{np.einsum} & 195, 222 \\
+Eq.~\eqref{eq:chain} as $A\,c=b$ & \code{A}, \code{b} & 223--228 \\
+robust fit (IRLS) & loop & 229--235 \\
+known extra defocus $\pm40$\,nm & \code{bias} & 213, 236, 267 \\
+the score, $\max|\chi|$ in $\pi/4$ & \code{rim}, \code{size} & 245--247 \\
+the control loop & \code{align\_corrector} & 240--273 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The ten shapes $W_k$}
+The unknowns are stored as one vector \code{p} of ten numbers: $C_1$, $A_{1x}$, $A_{1y}$, $B_{2x}$, $B_{2y}$, $A_{2x}$,
+$A_{2y}$ in nm and $C_3$, $A_{3x}$, $A_{3y}$ in $\mu$m, i.e.\ the $c_k$ of Eq.~\eqref{eq:lin}.
+\code{wavefront(x, y)} returns the ten functions $W_k$ for one unit of each coefficient, in \AA{}, for angles $x,y$
+in radians:
+\begin{lstlisting}
+def wavefront(x, y):
+    r2 = x * x + y * y
+    return np.stack([5 * r2, 5 * (x * x - y * y), 10 * x * y, 10 * r2 * x, 10 * r2 * y,
+                     10 / 3 * (x**3 - 3 * x * y * y), 10 / 3 * (3 * x * x * y - y**3),
+                     2500 * r2 * r2, 2500 * (x**4 - 6 * x * x * y * y + y**4), 1e4 * x * y * (x * x - y * y)])
+\end{lstlisting}
+Compare with Eq.~\eqref{eq:W}: defocus is $\frac12C_1\theta^2$, and 1\,nm $=10$\,\AA{} gives the factor $5$; the
+$x$-part of $A_1$ is $\frac12\theta^2\cos2\varphi=\frac12(x^2-y^2)$, its $y$-part $\frac12\theta^2\sin2\varphi=xy$;
+$\frac14C_3\theta^4$ with 1\,$\mu$m $=10^4$\,\AA{} gives $2500\,r^4$; and so on. Writing each $n$-fold term as
+$\cos n\varphi$ and $\sin n\varphi$ parts is what makes $W$ linear in \code{p}.
+
+\subsection{Setting up: calibration, $\vG$ and $H$ (\code{Flow.\_\_init\_\_})}
+\begin{enumerate}[itemsep=1pt]
+\item Two images are taken at the starting settings (line 185). \code{find\_aperture} finds the bright disc of the
+  aperture, its centre and its radius in pixels. Since the aperture's angle is given by the task, the angle per
+  pixel is \code{self.h = aperture / radius}. This is the calibration of Limitation~3.
+\item On the pixel grid \code{x, y} (in radians, centred on the disc), all ten $W_k$ are evaluated, and
+  \code{np.gradient} gives $\nabla W_k$ (\code{g}, line 190). For the three knobs that will be nudged
+  (\code{KNOBS = (0, 1, 2)}, i.e.\ $C_1$, $A_{1x}$, $A_{1y}$) these are the $\vG_j$ of Eq.~\eqref{eq:dI}
+  (\code{self.G}). Differentiating once more gives the three independent entries of each Hessian,
+  $\partial_{xx}W_k$, $\partial_{xy}W_k$, $\partial_{yy}W_k$ (\code{self.H}, line 194).
+\item \code{self.mask} keeps the pixels between 4\,mrad and $95.5\,\%$ of the aperture: the aperture rim is not
+  described by the ray picture, and the very centre carries little signal near alignment.
+\item The difference of the two identical images gives the noise per pixel, \code{self.noise}; above 2\,\% the
+  robust mode is switched on (line 257).
+\item Eq.~\eqref{eq:dI} says $\partial I/\partial p_j=\vG_j\cdot\vw$ for $j=1,2,3$: at every pixel a $3\times2$
+  matrix (rows: the three knobs, columns: $x,y$) times the unknown $\vw$. Its pseudo-inverse, the least-squares
+  solution operator, depends only on geometry, so it is computed once for all pixels: \code{self.pinv}
+  (line 195), an array of $2\times3$ matrices.
+\end{enumerate}
+
+\subsection{One measurement (\code{Flow.estimate})}
+\code{record(p)} sets the knobs to \code{p}, acquires a Ronchigram and smooths it with a Gaussian of
+\code{self.smooth} pixels (1, robust: 2), because gradients amplify noise. Then:
+
+\paragraph{Nudges.} In the plain mode one reference image $I_0$ and one image per nudged knob give the one-sided
+difference quotient; in the robust mode each knob is moved up and down and the central difference is used, with
+$I_0$ the mean of all six images:
+\begin{lstlisting}
+I0 = self.record(p)
+dI = [(self.record(p + e) - I0)[self.mask] / self.step for e in step]
+\end{lstlisting}
+
+\paragraph{The film slope $\vw$, Eq.~\eqref{eq:dI}.} One line applies the $2\times3$ pseudo-inverse to the three
+measured derivatives, at every pixel \code{n} at once:
+\begin{lstlisting}
+w = np.einsum("nij,jn->in", self.pinv, np.array(dI))   # dI/dp_j = G_j . w
+\end{lstlisting}
+
+\paragraph{The linear system, Eq.~\eqref{eq:chain}.} Written out, $\nabla I=H\vw$ with $H=\sum_kc_k\nabla\nabla W_k$ reads
+\begin{equation}
+\partial_x I = \sum_k c_k\big(\partial_{xx}W_k\,w_x+\partial_{xy}W_k\,w_y\big),\qquad
+\partial_y I = \sum_k c_k\big(\partial_{xy}W_k\,w_x+\partial_{yy}W_k\,w_y\big).
+\end{equation}
+Each masked pixel contributes these two rows; stacked, they form a matrix $A$ with ten columns (one per $c_k$) and the
+right-hand side $b$ (the measured $\nabla I_0$):
+\begin{lstlisting}
+s = 1 / np.sqrt((w * w).sum(0) + 1e-9)
+A = np.concatenate([(H[:, 0] * w[0] + H[:, 1] * w[1]) * s,
+                    (H[:, 1] * w[0] + H[:, 2] * w[1]) * s], 1).T
+b = np.concatenate([gx * s, gy * s])
+\end{lstlisting}
+(\code{H} stands for \code{self.H}.) Two details. Every row is divided by $|\vw|$ (\code{s}): both sides of
+Eq.~\eqref{eq:chain} are proportional to the film's slope, and without this the few pixels on steep film features
+would dominate the fit; after it, every pixel counts about equally. And the columns of $A$ are divided by their
+rms (\code{scale}), because a nanometre of defocus and a micrometre of $C_3$ produce numbers of very different size;
+this makes the system well conditioned and is undone at the end (\code{q = c / scale}).
+
+\paragraph{Robust least squares.} Instead of one solve, 15 rounds of iteratively re-weighted least squares:
+\begin{lstlisting}
+for _ in range(15):
+    Au = A * (u * u)[:, None]
+    c = np.linalg.solve(Au.T @ A, Au.T @ b)       # weighted normal equations
+    r = b - A @ c                                 # residual of every row
+    u = (1 + (r / (1.48 * np.median(abs(r)) + 1e-30)) ** 2) ** -0.25
+\end{lstlisting}
+$1.48\times$ the median absolute residual is a noise level that ignores outliers (for Gaussian noise it equals the
+standard deviation). A row with residual $r$ gets the weight $u^2=\big(1+(r/\sigma)^2\big)^{-1/2}$: about 1 for
+ordinary rows, $\approx\sigma/|r|$ for outliers. Caustic and flat-centre pixels, which do not obey the ray model,
+are thereby down-weighted automatically.
+
+\paragraph{The known extra defocus.} With \code{bias}$\,\ne0$ the reference point is shifted to $C_1+$\code{bias}
+before the nudges (\code{p[0] += bias}); the fitted defocus then contains the bias, which is subtracted again
+(\code{q[0] -= bias}). The result \code{q} is the measured aberration at the present knob setting.
+
+\subsection{The control loop (\code{align\_corrector})}
+\begin{enumerate}[itemsep=1pt]
+\item The present knob values are read from the microscope (\code{tem.state()} and \code{tem.aberrations()},
+  lines 243--244), converted from (magnitude, angle) to the Cartesian vector \code{knobs}. Only the knob readings are
+  used, never the hidden true aberrations.
+\item \code{rim} (line 246) holds $2\pi W_k/\lambda$ divided by $\pi/4$ on $24\times72$ points inside the
+  30\,mrad cone. Because $\chi$ is linear in the coefficients, \code{size(q)} $=\max|\,$\code{rim}$\cdot$\code{q}$\,|$ is the
+  challenge's error $E$ of the aberrations \code{q} at once, without any further image.
+\item \code{correct(q)} subtracts the measurement from the knobs (\code{knobs = knobs - q}), rounds the defocus to the
+  knob's 0.1\,nm step and applies the result (\code{Flow.apply} converts back to magnitude and angle). It returns
+  the size of the correction just made.
+\item \textbf{Coarse rounds} (lines 261--263): up to six plain measurements, until a correction is smaller than 60
+  quarter waves, at least two rounds (robust: three, since the condition is \code{i > noisy}).
+\item \textbf{End game} (lines 265--270): each round measures with \code{bias} $=+40$\,nm and $-40$\,nm and corrects
+  by the mean; stop as soon as a correction is below $1.5\,\pi/4$. Up to four rounds (robust: six).
+\item \textbf{Averaging} (robust only, lines 271--273): if the corrections never got below the threshold, noise is
+  what is left, and the knobs are set to the mean of the last four settings.
+\end{enumerate}
+
+\paragraph{Counting images.} Initialisation 2, each plain measurement 4 (robust 6), each end-game round 8 (robust 12).
+A typical plain run, 2 coarse rounds plus 2 end-game rounds, needs $2+2\cdot4+2\cdot8=26$ images, in the range of
+18--30 seen in the tests.
+
+\paragraph{The robust wrapper.} \code{TPS/stress/known\_knob\_robust.py} loads \code{my\_submission.py} unchanged and
+only sets \code{self.noise = 1.0} after \code{Flow.\_\_init\_\_} has run, so that the test on line 257 always chooses
+the robust mode: \code{step} 1\,nm, \code{smooth} 2, \code{two\_sided}.
+
+%===========================================================================================================
+\section{Limitations}
+
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{Exact knob steps.} The method is built on known changes. Hysteresis, jitter and drift during an
+  image group corrupt the derivative (previous section). Real correctors need the robust mode, and probably
+  repeated or averaged nudges and a hysteresis-aware order of operations (always approach a value from the same side).
+\item \textbf{The ray picture.} Eq.~\eqref{eq:shadow} is geometric optics. It fails in the flat centre (where
+  diffraction, not rays, decides what is seen), at caustics, and for strongly scattering films (Section~\ref{sec:lowkv}).
+  The $\pm40$\,nm trick and the robust fit hide most of this, not all of it.
+\item \textbf{Calibration.} The angle of each detector pixel must be known. The code measures the aperture's radius in
+  the image and divides the known aperture angle by it. An error here scales the aberrations (higher orders more).
+\item \textbf{The aberration list is fixed.} Only the ten coefficients of Eq.~\eqref{eq:W} are fitted. A real
+  corrector also has star aberration $S_3$ (third order, missing here), fifth-order terms ($C_5$, $A_5$, \dots) and
+  parasitic fourth-order ones. Missing terms do not disappear; they bias the ones that are fitted.
+\item \textbf{A still, thin specimen.} The film must not move or change between the images of one group (specimen
+  drift, contamination, beam damage would look like a knob change).
+\item \textbf{Dose.} Every image costs electrons. The robust mode handles shot noise down to about 5--10 electrons
+  per pixel in the authors' tests; below that it becomes unreliable.
+\item \textbf{The simulator is kinder than a microscope.} TEM-view's Ronchigram is \emph{fully coherent}: no finite
+  source and no energy spread. The next section asks what those would do.
+\end{enumerate}
+
+%===========================================================================================================
+\section{Finite source size and chromatic defocus spread}
+\label{sec:coherence}
+
+\subsection{Finite source size}
+The electron source is not a point. After demagnification it still has an effective size at the specimen of
+about $0.5$--$1.5$\,\AA{} (FWHM). Different points of the source produce probes \emph{shifted} by $\mathbf{s}$, and
+the detector adds their Ronchigrams up (they are mutually incoherent). Shifting the probe is the same as shifting
+the film the other way, so in the ray picture
+\begin{equation}
+I(\vth)=\int S(\mathbf{s})\,T\big(\nabla W(\vth)-\mathbf{s}\big)\,d^2s = (T*S)\big(\nabla W(\vth)\big),
+\end{equation}
+with $S$ the source distribution. \textbf{A finite source looks exactly like a blurrier film.} Since the method
+never needs to know the film, Eqs.~\eqref{eq:dI} and \eqref{eq:chain} still hold with $T$ replaced by $T*S$. What
+is lost is \emph{contrast}: film details smaller than the source are washed out, so the signal gets weaker and
+noise matters more. In angle space the blur is largest where the magnification is highest (near the flat centre).
+
+\subsection{Chromatic defocus spread}
+The electrons do not all have the same energy (spread $\Delta E\approx0.35$\,eV FWHM for a cold field emitter,
+$\approx0.8$\,eV for a Schottky emitter). Through the chromatic aberration $C_c$ (1.5--2.7\,mm) each energy is
+focused differently: an rms defocus spread
+\begin{equation}
+\sigma_\Delta \approx C_c\,\frac{\sigma_E}{E}\cdot\frac{1+E/mc^2}{1+E/2mc^2}.
+\end{equation}
+At 200\,kV this is about $1.3$\,nm (cold FEG) to $5.3$\,nm (Schottky), larger than the defocus precision we are
+aiming for ($0.69$\,nm)! A probe corrector corrects $C_3$, not $C_c$. The Ronchigram becomes an average over
+defocus values,
+\begin{equation}
+I(\vth)=\int g(\delta)\,T\big(\nabla W(\vth)+\delta\,\vth\big)\,d\delta,
+\end{equation}
+which is \emph{not} a blurred film: the smear $\delta\,\vth$ points radially and grows with the angle, so speckle at
+the rim of the Ronchigram is smeared out radially (Fig.~\ref{fig:coh}, right). Because the spread is symmetric
+around the mean defocus, the average image still behaves, to first order, like the image at the mean defocus.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{coherence_effects.png}
+\caption{Our own Ronchigram simulation at 200\,kV (same physics as TEM-view plus the two effects).
+Top: an aligned probe with a known defocus of $-40$\,nm (what the method sees near the end). Bottom: a misaligned
+probe. A finite source (middle) blurs all speckle evenly; a chromatic spread (right) smears it radially, most at the
+rim. ``Contrast'' is the standard deviation of the normalised image.}
+\label{fig:coh}
+\end{figure}
+
+\subsection{What it does to the method: a simulation}
+TEM-view cannot simulate either effect, so we wrote a small Ronchigram simulator with the same physics and geometry
+plus incoherent sums over source points and over defocus (\code{TPS/docs/coherence\_sim.py}), and ran the
+unchanged DRF code on it (3 random misalignments, drawn like the challenge's, each with its own random film).
+$E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
+
+\begin{center}\small
+\input{tab_coherence200.tex}
+\end{center}
+
+\begin{keypoint}
+At 200\,kV neither a realistic source size nor a realistic energy spread hurts the method in the noise-free
+simulation: it is built on how the speckle \emph{moves}, not on how sharp it is. The real price is the lost
+contrast, which costs dose once shot noise is included (not simulated here).
+\end{keypoint}
+
+%===========================================================================================================
+\section{Low accelerating voltage}
+\label{sec:lowkv}
+
+Many materials are damaged by 200\,keV electrons, so microscopes are often run at 30--80\,kV. Three things change:
+\begin{itemize}[itemsep=1pt]
+\item the wavelength grows ($4.18$\,pm at 80\,kV, $6.98$\,pm at 30\,kV), so the units $u$ grow and the target is
+  easier in nanometres, but diffraction blurs the ray picture more;
+\item the film scatters more strongly: the phase it imprints scales with the interaction constant, $2.1\times$
+  larger at 30\,kV than at 200\,kV, so a film that is a weak phase object at 200\,kV (0.45\,rad rms) is not one at
+  30\,kV (0.95\,rad);
+\item the chromatic spread $\sigma_\Delta\propto\Delta E/E$ grows about $7\times$: $7.6$\,nm (cold FEG) to
+  $31$\,nm (Schottky) at 30\,kV.
+\end{itemize}
+
+\paragraph{TEM-view at 80\,kV} (its lowest voltage; coherent; seeds 1--10 through the scorer's restricted microscope):
+
+\begin{center}\small
+\input{tab_temview80.tex}
+\end{center}
+
+\paragraph{Our simulator at 30\,kV} (TEM-view does not offer 30\,kV):
+
+\begin{center}\small
+\input{tab_coherence30.tex}
+\end{center}
+
+\paragraph{Why 30\,kV is harder, even without any coherence effect.} In the coherent 30\,kV runs, the error that
+remains is almost entirely \emph{defocus} (e.g.\ $3.7\,u\approx7$\,nm of $C_1$, with a little $C_3$ compensating).
+To find the cause we ran the same three cases at 30\,kV with the film's phase reduced to its 200\,kV value:
+
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+30\,kV, coherent & final $E$ (3 cases) & scores \\
+\midrule
+film 0.95\,rad rms (realistic at 30\,kV) & 1.87, 3.38, 1.81 & 92, 53, 93 \\
+film 0.45\,rad rms (as at 200\,kV) & 1.42, 1.44, 1.28 & 98, 98, 99 \\
+\bottomrule
+\end{tabular}
+\end{center}
+So the longer wavelength alone costs little; the \textbf{strongly scattering film} is the problem. Its Ronchigram
+contains interference features that do not move like a shadow, and they bias the defocus. In practice: use a
+\emph{thinner} carbon film at low voltage.
+
+\paragraph{Coherence at 30\,kV.} A realistic source size and a cold-FEG energy spread do \emph{not} make things
+worse at 30\,kV; together they even gave slightly smaller errors than the fully coherent case (mean $E$ 1.5--1.7
+instead of 2.4). A plausible reason: partial coherence washes out exactly the interference features of the
+strongly scattering film that bias the defocus. With three cases per condition this is a hint, not a proof. The
+large energy spread of a Schottky emitter at 30\,kV ($\sigma_\Delta=31$\,nm, comparable to the $\pm40$\,nm defocus
+used in the end game) does hurt: mean $E$ 3.0 (plain) and 3.9 (robust), scores down to 25. At low voltage a
+cold FEG or a monochromator matters for this method too, not only for the final resolution.
+
+%===========================================================================================================
+\section{Summary}
+
+\begin{itemize}[itemsep=2pt]
+\item The Ronchigram is a shadow of the film distorted by $\nabla W$. Nudging a knob by a known amount reveals the
+  film's slope; the image's slope then gives all ten aberrations in one linear least-squares fit.
+\item In the ideal simulator this is fast (18--30 images) and accurate (score 100 on every seed tested).
+\item It relies on exact knob steps. Hysteresis and jitter break the plain method; the robust variant (larger,
+  two-sided steps, smoothing, averaging) tolerates moderate levels at 2--3$\times$ the images.
+\item A finite source and a chromatic energy spread do not bias it at 200\,kV in our noise-free simulation; they
+  cost contrast, i.e.\ dose.
+\item At 80\,kV (TEM-view) it works as at 200\,kV (scores 99--100). At 30\,kV the stronger scattering of the film
+  biases the defocus measurement (scores 53--99); a thinner film helps. A Schottky-sized energy spread at 30\,kV
+  hurts further; a cold-FEG spread and a realistic source size do not.
+\end{itemize}
+
+\paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in Section~\ref{sec:code}). Detailed derivation:
+\code{TPS/docs/known\_knob\_explained.pdf}. Stress test: \code{TPS/stress/}. Coherence and low-voltage
+simulations: \code{TPS/docs/coherence\_sim.py}, \code{TPS/docs/lowkv\_temview.py}, tables from
+\code{TPS/docs/make\_student\_tables.py}.
+
+\end{document}

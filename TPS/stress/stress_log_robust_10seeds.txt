@@ -1,0 +1,213 @@
+ideal        seed 31171  known-knob-robust score 100  phase_err    0.61  used  44   15.3s  
+ideal        seed 31171  known-knob  score 100  phase_err    0.78  used  26    9.0s  
+ideal        seed 146058  known-knob-robust score 100  phase_err    0.91  used  32   10.7s  
+ideal        seed 146058  known-knob  score 100  phase_err    0.81  used  26    9.7s  
+ideal        seed 287905  known-knob-robust score 100  phase_err    0.66  used  44   15.3s  
+ideal        seed 287905  known-knob  score 100  phase_err    0.72  used  26    9.6s  
+ideal        seed 353274  known-knob-robust score 100  phase_err    0.73  used  44   14.8s  
+ideal        seed 353274  known-knob  score 100  phase_err    0.74  used  26    8.9s  
+ideal        seed 356955  known-knob-robust score 100  phase_err    0.55  used  44   14.8s  
+ideal        seed 356955  known-knob  score 100  phase_err    0.67  used  26    9.4s  
+ideal        seed 476724  known-knob-robust score 100  phase_err    0.71  used  44   15.2s  
+ideal        seed 476724  known-knob  score 100  phase_err    0.73  used  26    8.9s  
+ideal        seed 730829  known-knob-robust score 100  phase_err    0.59  used  44   14.9s  
+ideal        seed 730829  known-knob  score 100  phase_err    0.88  used  26   10.1s  
+ideal        seed 887265  known-knob-robust score 100  phase_err    0.60  used  44   14.7s  
+ideal        seed 887265  known-knob  score 100  phase_err    0.72  used  26    9.6s  
+ideal        seed 932606  known-knob-robust score 100  phase_err    0.69  used  44   14.8s  
+ideal        seed 932606  known-knob  score 100  phase_err    0.92  used  26    8.9s  
+ideal        seed 971339  known-knob-robust score 100  phase_err    0.71  used  44   15.0s  
+ideal        seed 971339  known-knob  score 100  phase_err    1.07  used  26   10.2s  
+gain 2%      seed 31171  known-knob-robust score 100  phase_err    0.62  used  44   14.9s  
+gain 2%      seed 31171  known-knob  score 100  phase_err    0.39  used  26    9.5s  
+gain 2%      seed 146058  known-knob-robust score 100  phase_err    0.56  used  44   15.1s  
+gain 2%      seed 146058  known-knob  score 100  phase_err    0.74  used  26    8.9s  
+gain 2%      seed 287905  known-knob-robust score 100  phase_err    0.54  used  32   11.1s  
+gain 2%      seed 287905  known-knob  score 100  phase_err    0.64  used  26    9.8s  
+gain 2%      seed 353274  known-knob-robust score 100  phase_err    0.80  used  44   14.9s  
+gain 2%      seed 353274  known-knob  score 100  phase_err    0.98  used  18    6.2s  
+gain 2%      seed 356955  known-knob-robust score 100  phase_err    0.71  used  44   14.6s  
+gain 2%      seed 356955  known-knob  score 100  phase_err    0.57  used  26   10.0s  
+gain 2%      seed 476724  known-knob-robust score 100  phase_err    0.72  used  44   14.9s  
+gain 2%      seed 476724  known-knob  score 100  phase_err    0.61  used  26    8.9s  
+gain 2%      seed 730829  known-knob-robust score 100  phase_err    0.64  used  44   14.7s  
+gain 2%      seed 730829  known-knob  score 100  phase_err    0.99  used  26   10.1s  
+gain 2%      seed 887265  known-knob-robust score 100  phase_err    0.79  used  44   14.9s  
+gain 2%      seed 887265  known-knob  score 100  phase_err    0.87  used  26    9.8s  
+gain 2%      seed 932606  known-knob-robust score 100  phase_err    0.67  used  44   15.0s  
+gain 2%      seed 932606  known-knob  score 100  phase_err    0.76  used  26    8.9s  
+gain 2%      seed 971339  known-knob-robust score 100  phase_err    0.94  used  44   14.7s  
+gain 2%      seed 971339  known-knob  score 100  phase_err    0.77  used  30   11.2s  
+gain 5%      seed 31171  known-knob-robust score 100  phase_err    0.71  used  44   14.8s  
+gain 5%      seed 31171  known-knob  score 100  phase_err    0.56  used  26    9.5s  
+gain 5%      seed 146058  known-knob-robust score 100  phase_err    0.86  used  44   14.8s  
+gain 5%      seed 146058  known-knob  score 100  phase_err    0.70  used  26    8.8s  
+gain 5%      seed 287905  known-knob-robust score 100  phase_err    0.72  used  44   14.7s  
+gain 5%      seed 287905  known-knob  score 100  phase_err    0.65  used  26    9.9s  
+gain 5%      seed 353274  known-knob-robust score 100  phase_err    0.64  used  32   10.8s  
+gain 5%      seed 353274  known-knob  score 100  phase_err    0.59  used  26    8.8s  
+gain 5%      seed 356955  known-knob-robust score 100  phase_err    0.78  used  32   10.7s  
+gain 5%      seed 356955  known-knob  score 100  phase_err    0.62  used  26    9.6s  
+gain 5%      seed 476724  known-knob-robust score 100  phase_err    0.67  used  44   14.4s  
+gain 5%      seed 476724  known-knob  score 100  phase_err    0.59  used  26    8.8s  
+gain 5%      seed 730829  known-knob-robust score 100  phase_err    0.74  used  44   14.6s  
+gain 5%      seed 730829  known-knob  score 100  phase_err    0.97  used  26    9.5s  
+gain 5%      seed 887265  known-knob-robust score 100  phase_err    0.68  used  44   14.7s  
+gain 5%      seed 887265  known-knob  score 100  phase_err    0.64  used  26    8.8s  
+gain 5%      seed 932606  known-knob-robust score 100  phase_err    0.95  used  44   14.6s  
+gain 5%      seed 932606  known-knob  score 100  phase_err    0.94  used  26    9.3s  
+gain 5%      seed 971339  known-knob-robust score 100  phase_err    0.77  used  44   14.8s  
+gain 5%      seed 971339  known-knob  score 100  phase_err    0.95  used  30   10.8s  
+hyst 0.2u    seed 31171  known-knob-robust score  83  phase_err    2.28  used  44   14.6s  
+hyst 0.2u    seed 31171  known-knob  score   0  phase_err   15.64  used  42   14.9s  
+hyst 0.2u    seed 146058  known-knob-robust score  83  phase_err    2.31  used  44   14.6s  
+hyst 0.2u    seed 146058  known-knob  score   4  phase_err    6.41  used  46   16.1s  
+hyst 0.2u    seed 287905  known-knob-robust score  97  phase_err    1.53  used  56   18.2s  
+hyst 0.2u    seed 287905  known-knob  score  21  phase_err    4.73  used  42   15.4s  
+hyst 0.2u    seed 353274  known-knob-robust score  48  phase_err    3.58  used  56   19.2s  
+hyst 0.2u    seed 353274  known-knob  score   0  phase_err   13.20  used  46   16.2s  
+hyst 0.2u    seed 356955  known-knob-robust score  82  phase_err    2.35  used  44   14.8s  
+hyst 0.2u    seed 356955  known-knob  score   0  phase_err   12.62  used  46   16.0s  
+hyst 0.2u    seed 476724  known-knob-robust score  99  phase_err    1.33  used  32   10.3s  
+hyst 0.2u    seed 476724  known-knob  score   0  phase_err   12.15  used  46   16.1s  
+hyst 0.2u    seed 730829  known-knob-robust score  88  phase_err    2.09  used  44   15.0s  
+hyst 0.2u    seed 730829  known-knob  score  27  phase_err    4.43  used  42   14.6s  
+hyst 0.2u    seed 887265  known-knob-robust score  92  phase_err    1.88  used  44   14.6s  
+hyst 0.2u    seed 887265  known-knob  score   0  phase_err   11.43  used  42   15.4s  
+hyst 0.2u    seed 932606  known-knob-robust score  92  phase_err    1.88  used  92   29.7s  
+hyst 0.2u    seed 932606  known-knob  score   6  phase_err    6.00  used  46   16.2s  
+hyst 0.2u    seed 971339  known-knob-robust score  90  phase_err    1.99  used  44   14.5s  
+hyst 0.2u    seed 971339  known-knob  score   2  phase_err    6.89  used  46   16.1s  
+hyst 0.5u    seed 31171  known-knob-robust score  27  phase_err    4.41  used  92   31.9s  
+hyst 0.5u    seed 31171  known-knob  score   0  phase_err   55.10  used  42   14.5s  
+hyst 0.5u    seed 146058  known-knob-robust score   3  phase_err    6.71  used  68   23.2s  
+hyst 0.5u    seed 146058  known-knob  score   0  phase_err   15.98  used  46   16.9s  
+hyst 0.5u    seed 287905  known-knob-robust score  12  phase_err    5.39  used  92   30.0s  
+hyst 0.5u    seed 287905  known-knob  score   0  phase_err    9.81  used  42   15.5s  
+hyst 0.5u    seed 353274  known-knob-robust score  41  phase_err    3.83  used  92   30.0s  
+hyst 0.5u    seed 353274  known-knob  score   0  phase_err   60.73  used  46   16.3s  
+hyst 0.5u    seed 356955  known-knob-robust score  57  phase_err    3.23  used  92   29.7s  
+hyst 0.5u    seed 356955  known-knob  score   0  phase_err  116.41  used  42   14.8s  
+hyst 0.5u    seed 476724  known-knob-robust score  33  phase_err    4.15  used  56   18.2s  
+hyst 0.5u    seed 476724  known-knob  score   0  phase_err   58.85  used  42   14.4s  
+hyst 0.5u    seed 730829  known-knob-robust score  42  phase_err    3.81  used  92   32.1s  
+hyst 0.5u    seed 730829  known-knob  score   0  phase_err   12.74  used  42   14.7s  
+hyst 0.5u    seed 887265  known-knob-robust score  77  phase_err    2.52  used  92   31.4s  
+hyst 0.5u    seed 887265  known-knob  score   0  phase_err   28.17  used  42   14.6s  
+hyst 0.5u    seed 932606  known-knob-robust score  68  phase_err    2.86  used  92   29.7s  
+hyst 0.5u    seed 932606  known-knob  score   0  phase_err   21.87  used  42   15.4s  
+hyst 0.5u    seed 971339  known-knob-robust score  45  phase_err    3.70  used  92   30.8s  
+hyst 0.5u    seed 971339  known-knob  score   0  phase_err  105.97  used  42   15.0s  
+jitter 0.1u  seed 31171  known-knob-robust score  98  phase_err    1.37  used  92   30.4s  
+jitter 0.1u  seed 31171  known-knob  score  17  phase_err    5.00  used  42   14.7s  
+jitter 0.1u  seed 146058  known-knob-robust score  99  phase_err    1.30  used  92   30.3s  
+jitter 0.1u  seed 146058  known-knob  score   7  phase_err    5.92  used  46   16.5s  
+jitter 0.1u  seed 287905  known-knob-robust score  95  phase_err    1.69  used  92   29.9s  
+jitter 0.1u  seed 287905  known-knob  score   8  phase_err    5.74  used  42   14.5s  
+jitter 0.1u  seed 353274  known-knob-robust score  99  phase_err    1.36  used  56   18.3s  
+jitter 0.1u  seed 353274  known-knob  score   0  phase_err   20.19  used  46   16.0s  
+jitter 0.1u  seed 356955  known-knob-robust score  98  phase_err    1.40  used  56   18.6s  
+jitter 0.1u  seed 356955  known-knob  score   0  phase_err   45.83  used  42   14.1s  
+jitter 0.1u  seed 476724  known-knob-robust score 100  phase_err    0.60  used  92   30.3s  
+jitter 0.1u  seed 476724  known-knob  score   1  phase_err    7.17  used  46   16.0s  
+jitter 0.1u  seed 730829  known-knob-robust score  80  phase_err    2.43  used  92   30.1s  
+jitter 0.1u  seed 730829  known-knob  score   0  phase_err   17.11  used  42   14.5s  
+jitter 0.1u  seed 887265  known-knob-robust score  99  phase_err    1.29  used  44   14.6s  
+jitter 0.1u  seed 887265  known-knob  score   0  phase_err   21.71  used  46   16.0s  
+jitter 0.1u  seed 932606  known-knob-robust score 100  phase_err    0.66  used  92   29.8s  
+jitter 0.1u  seed 932606  known-knob  score   3  phase_err    6.54  used  42   15.0s  
+jitter 0.1u  seed 971339  known-knob-robust score 100  phase_err    0.96  used  68   22.2s  
+jitter 0.1u  seed 971339  known-knob  score   0  phase_err   10.77  used  46   16.4s  
+jitter 0.3u  seed 31171  known-knob-robust score  83  phase_err    2.30  used  92   31.7s  
+jitter 0.3u  seed 31171  known-knob  score   0  phase_err   10.90  used  42   14.9s  
+jitter 0.3u  seed 146058  known-knob-robust score  10  phase_err    5.54  used  92   30.7s  
+jitter 0.3u  seed 146058  known-knob  score   0  phase_err   17.18  used  46   15.6s  
+jitter 0.3u  seed 287905  known-knob-robust score  55  phase_err    3.31  used  92   29.3s  
+jitter 0.3u  seed 287905  known-knob  score   0  phase_err   23.47  used  42   14.2s  
+jitter 0.3u  seed 353274  known-knob-robust score   1  phase_err    7.49  used  92   29.5s  
+jitter 0.3u  seed 353274  known-knob  score   0  phase_err   70.56  used  46   15.5s  
+jitter 0.3u  seed 356955  known-knob-robust score  62  phase_err    3.08  used  92   29.3s  
+jitter 0.3u  seed 356955  known-knob  score   0  phase_err   31.02  used  46   15.4s  
+jitter 0.3u  seed 476724  known-knob-robust score  16  phase_err    5.04  used  92   29.4s  
+jitter 0.3u  seed 476724  known-knob  score   0  phase_err   20.27  used  54   18.1s  
+jitter 0.3u  seed 730829  known-knob-robust score  90  phase_err    1.99  used  92   29.3s  
+jitter 0.3u  seed 730829  known-knob  score   0  phase_err   45.73  used  42   14.2s  
+jitter 0.3u  seed 887265  known-knob-robust score  78  phase_err    2.49  used  92   29.2s  
+jitter 0.3u  seed 887265  known-knob  score   0  phase_err   36.44  used  42   14.2s  
+jitter 0.3u  seed 932606  known-knob-robust score  11  phase_err    5.46  used  92   29.3s  
+jitter 0.3u  seed 932606  known-knob  score   0  phase_err   28.09  used  54   18.2s  
+jitter 0.3u  seed 971339  known-knob-robust score   3  phase_err    6.74  used  92   30.0s  
+jitter 0.3u  seed 971339  known-knob  score   0  phase_err   35.75  used  50   17.1s  
+drift 0.01u  seed 31171  known-knob-robust score  98  phase_err    1.46  used  44   14.4s  
+drift 0.01u  seed 31171  known-knob  score   1  phase_err    7.29  used  42   14.9s  
+drift 0.01u  seed 146058  known-knob-robust score 100  phase_err    1.08  used  44   14.9s  
+drift 0.01u  seed 146058  known-knob  score   7  phase_err    5.94  used  42   14.4s  
+drift 0.01u  seed 287905  known-knob-robust score 100  phase_err    0.53  used  56   18.3s  
+drift 0.01u  seed 287905  known-knob  score   2  phase_err    6.93  used  42   14.4s  
+drift 0.01u  seed 353274  known-knob-robust score  99  phase_err    1.26  used  44   14.3s  
+drift 0.01u  seed 353274  known-knob  score 100  phase_err    0.53  used  46   15.8s  
+drift 0.01u  seed 356955  known-knob-robust score  98  phase_err    1.38  used  44   14.4s  
+drift 0.01u  seed 356955  known-knob  score   1  phase_err    7.30  used  42   14.4s  
+drift 0.01u  seed 476724  known-knob-robust score 100  phase_err    0.78  used  32   10.7s  
+drift 0.01u  seed 476724  known-knob  score   5  phase_err    6.22  used  42   15.4s  
+drift 0.01u  seed 730829  known-knob-robust score  98  phase_err    1.39  used  44   14.3s  
+drift 0.01u  seed 730829  known-knob  score   5  phase_err    6.17  used  42   14.8s  
+drift 0.01u  seed 887265  known-knob-robust score  99  phase_err    1.23  used  44   14.4s  
+drift 0.01u  seed 887265  known-knob  score   7  phase_err    5.93  used  42   14.7s  
+drift 0.01u  seed 932606  known-knob-robust score 100  phase_err    0.79  used  56   18.9s  
+drift 0.01u  seed 932606  known-knob  score   7  phase_err    5.84  used  42   14.6s  
+drift 0.01u  seed 971339  known-knob-robust score  99  phase_err    1.25  used  44   14.9s  
+drift 0.01u  seed 971339  known-knob  score   7  phase_err    5.86  used  42   14.6s  
+drift 0.03u  seed 31171  known-knob-robust score 100  phase_err    0.95  used  44   15.2s  
+drift 0.03u  seed 31171  known-knob  score  89  phase_err    2.03  used  42   14.9s  
+drift 0.03u  seed 146058  known-knob-robust score  99  phase_err    1.27  used  56   19.5s  
+drift 0.03u  seed 146058  known-knob  score   2  phase_err    6.81  used  42   15.2s  
+drift 0.03u  seed 287905  known-knob-robust score 100  phase_err    1.17  used  56   19.0s  
+drift 0.03u  seed 287905  known-knob  score  79  phase_err    2.45  used  42   14.7s  
+drift 0.03u  seed 353274  known-knob-robust score  98  phase_err    1.39  used  44   15.2s  
+drift 0.03u  seed 353274  known-knob  score  92  phase_err    1.88  used  42   14.8s  
+drift 0.03u  seed 356955  known-knob-robust score 100  phase_err    1.12  used  56   19.1s  
+drift 0.03u  seed 356955  known-knob  score  53  phase_err    3.39  used  42   14.6s  
+drift 0.03u  seed 476724  known-knob-robust score 100  phase_err    1.04  used  56   18.8s  
+drift 0.03u  seed 476724  known-knob  score  53  phase_err    3.40  used  42   14.7s  
+drift 0.03u  seed 730829  known-knob-robust score 100  phase_err    0.96  used  68   22.5s  
+drift 0.03u  seed 730829  known-knob  score  90  phase_err    1.97  used  42   14.6s  
+drift 0.03u  seed 887265  known-knob-robust score  99  phase_err    1.27  used  56   19.3s  
+drift 0.03u  seed 887265  known-knob  score  79  phase_err    2.46  used  42   14.7s  
+drift 0.03u  seed 932606  known-knob-robust score  90  phase_err    1.96  used  92   30.1s  
+drift 0.03u  seed 932606  known-knob  score  90  phase_err    1.96  used  42   14.7s  
+drift 0.03u  seed 971339  known-knob-robust score  99  phase_err    1.33  used  44   14.9s  
+drift 0.03u  seed 971339  known-knob  score  93  phase_err    1.83  used  42   14.9s  
+mix          seed 31171  known-knob-robust score  98  phase_err    1.42  used  92   30.9s  
+mix          seed 31171  known-knob  score   0  phase_err   15.82  used  46   16.3s  
+mix          seed 146058  known-knob-robust score  71  phase_err    2.77  used  92   30.6s  
+mix          seed 146058  known-knob  score   0  phase_err    9.40  used  46   17.5s  
+mix          seed 287905  known-knob-robust score  74  phase_err    2.65  used  92   34.7s  
+mix          seed 287905  known-knob  score   0  phase_err    8.34  used  42   16.7s  
+mix          seed 353274  known-knob-robust score  73  phase_err    2.70  used  92   31.7s  
+mix          seed 353274  known-knob  score   2  phase_err    7.04  used  42   16.4s  
+mix          seed 356955  known-knob-robust score  81  phase_err    2.37  used  92   33.1s  
+mix          seed 356955  known-knob  score   0  phase_err   12.59  used  46   19.2s  
+mix          seed 476724  known-knob-robust score  70  phase_err    2.78  used  92   35.4s  
+mix          seed 476724  known-knob  score   0  phase_err   12.83  used  42   18.0s  
+mix          seed 730829  known-knob-robust score  86  phase_err    2.15  used  92   33.9s  
+mix          seed 730829  known-knob  score   2  phase_err    7.10  used  42   15.6s  
+mix          seed 887265  known-knob-robust score  95  phase_err    1.71  used  92   32.5s  
+mix          seed 887265  known-knob  score   0  phase_err   12.96  used  42   16.9s  
+mix          seed 932606  known-knob-robust score  84  phase_err    2.24  used  92   32.7s  
+mix          seed 932606  known-knob  score   0  phase_err    9.27  used  46   17.9s  
+mix          seed 971339  known-knob-robust score  73  phase_err    2.70  used  92   35.2s  
+mix          seed 971339  known-knob  score   0  phase_err   10.21  used  46   18.8s  
+
+mean score per condition (oracle = best possible with these knobs)
+condition         oracle known-knob-robust  known-knob
+ideal              100.0       100.0       100.0
+gain 2%             26.8       100.0       100.0
+gain 5%              0.0       100.0       100.0
+hyst 0.2u           99.7        85.4         6.0
+hyst 0.5u           74.4        40.5         0.0
+jitter 0.1u        100.0        96.8         3.6
+jitter 0.3u         95.2        40.9         0.0
+drift 0.01u        100.0        99.1        14.2
+drift 0.03u        100.0        98.5        72.0
+mix                 26.0        80.5         0.4

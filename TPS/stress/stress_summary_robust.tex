@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Stress test, re-run: known-knob and its robust variant on 10 random seeds}
+\author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
+\date{16 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Summary.}
+Forcing known-knob into its robust mode (two-sided $1$\,nm knob steps, more smoothing, averaging) makes it
+tolerate realistic knob imperfections. With ideal knobs and with knob gain errors, both variants score 100 on every
+seed. Under hysteresis, jitter and drift, plain known-knob collapses (mean 0--14, except one drift level), while the robust
+variant keeps a mean of 85--99 at the moderate levels and 80.5 when all imperfections act together. At the strong
+levels of hysteresis ($0.5\,u$) and jitter ($0.3\,u$) it drops to about 40, well below what a perfect tuner could
+reach. It needs 42--92 acquisitions instead of 26 (budget 150).
+
+\medskip\noindent\textbf{Important correction.} The wrapper \code{TPS/stress/known\_knob\_robust.py} did not force
+the robust mode any more after commit \code{af217a7}: \code{my\_submission.py} now stores the measured noise as an
+instance attribute in \code{Flow.\_\_init\_\_}, which shadowed the wrapper's class-level patch. Both variants then ran
+identically (26 acquisitions, identical results). The wrapper now sets the noise level after the original
+\code{\_\_init\_\_}; robust mode is active again (42--92 acquisitions). Robust results produced after \code{af217a7}
+with the old wrapper are plain known-knob results.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Setup}
+
+\begin{itemize}\itemsep1pt
+\item \textbf{Tuners.} \emph{known-knob}: \code{known\_knob\_alignment/my\_submission.py} at commit \code{e983cb2}
+  (unchanged); it switches to robust mode only if two images at the start differ by more than 2\,\% per pixel.
+  \emph{known-knob robust}: the same file with that switch forced on (\code{TPS/stress/known\_knob\_robust.py}).
+\item \textbf{Imperfect knobs} (\code{TPS/stress/stress\_test.py}, unchanged): knob gain error, direction-dependent
+  hysteresis, random setting jitter, and a creep of $C_1$ and $A_1$ per acquisition. Sizes in $u$, the knob change
+  that adds $\pi/4$ of phase at 30\,mrad ($C_1$, $A_1$: $0.69$\,nm; $B_2$: $11.6$\,nm; $A_2$: $34.7$\,nm; $C_3$, $A_3$:
+  $1.54\,\mu$m). \emph{mix}: gain 2\,\%, hysteresis $0.2\,u$, jitter $0.1\,u$, drift $0.01\,u$ together.
+\item \textbf{Oracle.} The true correction (from \code{reveal()}, test harness only) applied once through the same
+  imperfect knobs: a reference for what one perfect, open-loop correction would score.
+\item \textbf{Seeds.} 10 seeds drawn at random from 1000--999999 and used for nothing else:
+  31171, 146058, 287905, 353274, 356955, 476724, 730829, 887265, 932606, 971339. 200 episodes, no errors.
+\end{itemize}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{stress_scores_robust.png}
+\caption{Mean corrector score per condition (bars), worst seed (triangles) and oracle (grey marks).}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & oracle & \multicolumn{3}{c}{known-knob robust} & \multicolumn{2}{c}{known-knob (plain)} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-7}
+condition & mean & mean & worst & acquisitions & mean & worst \\
+\midrule
+ideal            & 100.0 & 100.0 & 100 & 42--44 & 100.0 & 100 \\
+gain 2\,\%       &  26.8 & 100.0 & 100 & 42--44 & 100.0 & 100 \\
+gain 5\,\%       &   0.0 & 100.0 & 100 & 42--44 & 100.0 & 100 \\
+hysteresis $0.2\,u$ &  99.7 &  85.4 &  48 & 44--92 &   6.0 &   0 \\
+hysteresis $0.5\,u$ &  74.4 &  40.5 &   3 & 86--92 &   0.0 &   0 \\
+jitter $0.1\,u$  & 100.0 &  96.8 &  80 & 44--92 &   3.6 &   0 \\
+jitter $0.3\,u$  &  95.2 &  40.9 &   1 & 92     &   0.0 &   0 \\
+drift $0.01\,u$  & 100.0 &  99.1 &  98 & 44--56 &  14.2 &   1 \\
+drift $0.03\,u$  & 100.0 &  98.5 &  90 & 44--92 &  72.0 &   2 \\
+mix              &  26.0 &  80.5 &  70 & 92     &   0.4 &   0 \\
+\bottomrule
+\end{tabular}
+\caption{Scores over the 10 seeds. Plain known-knob used 26--54 acquisitions.}
+\end{table}
+
+\paragraph{Reading the results.}
+\begin{itemize}\itemsep1pt
+\item \textbf{Gain errors do not matter} for either variant: both measure the remaining aberrations again after every
+  correction, so a knob that does 5\,\% more or less than commanded is corrected in the next round. The oracle applies
+  its correction only once, so a few percent of a large correction remains (26.8 and 0).
+\item \textbf{Hysteresis and jitter break plain known-knob.} Its $0.3$\,nm nudges are only $0.43\,u$; a hysteresis
+  offset of $0.2\,u$ ($0.14$\,nm) or a jitter of $0.1\,u$ ($0.07$\,nm) is a 20--50\,\% error of every nudge, and the
+  derivative of the image with respect to the knob is wrong by that much. The robust mode uses $1$\,nm steps in both
+  directions: the same offsets are 7--14\,\% of the step, a constant offset cancels in the two-sided difference, and
+  averaging reduces the random part. At the strong levels the remaining errors are still too large (mean about 40).
+\item \textbf{Drift.} The robust variant is almost unaffected (98.5--99.1). Plain known-knob is erratic: mean 14.2 at
+  $0.01\,u$ but 72.0 at $0.03\,u$, with single seeds anywhere between 1 and 100. We checked one explanation and
+  rejected it: plain known-knob does not switch itself into robust mode under drift (measured noise 0.1--0.3\,\%,
+  threshold 2\,\%). The non-monotonic mean is most likely chance in where a non-converging run stops; it does not mean
+  that more drift helps.
+\item \textbf{Cost.} The robust mode needs 42--44 acquisitions with perfect knobs and up to 92 when it does not
+  converge, still well within the budget of 150.
+\end{itemize}
+
+\paragraph{Caveats.} Ten seeds per condition is still a small sample: single episodes vary strongly (1--100 for the
+robust variant at jitter $0.3\,u$). The imperfection model is simple (one gain per component, a fixed hysteresis
+offset, Gaussian jitter, linear drift). TEM-view's Ronchigram is fully coherent: finite source size and chromatic
+defocus spread are not part of this test (see \code{TPS/docs/known\_knob\_for\_students.pdf}).
+
+\paragraph{Reproduce.}
+\begin{small}
+\begin{verbatim}
+PYTHONPATH=<kit>:TPS/stress python TPS/stress/stress_test.py \
+  --seeds 31171,146058,287905,353274,356955,476724,730829,887265,932606,971339 \
+  --methods known-knob-robust,known-knob \
+  --out TPS/stress/stress_results_robust_10seeds.json
+python TPS/stress/make_robust_figure.py
+\end{verbatim}
+\end{small}
+Log: \code{stress\_log\_robust\_10seeds.txt}.
+
+\end{document}
