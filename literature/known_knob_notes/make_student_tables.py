@@ -1,4 +1,4 @@
-"""Result tables for known_knob_for_students.tex, from the JSON files of coherence_sim.py and lowkv_temview.py.
+"""Result tables for drf_basics.tex, from the JSON files of coherence_sim.py and lowkv_temview.py.
 
     python literature/known_knob_notes/make_student_tables.py
 """
