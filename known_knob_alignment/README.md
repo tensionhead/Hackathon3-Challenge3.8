@@ -2,8 +2,7 @@
 
 Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 3). One file, `my_submission.py`;
 needs numpy and scipy. No training, no search over knob settings.
-
-Status: on its own branch for team discussion, not merged with the code on `main`. Scorer output is in `results/`.
+Scorer output is in `results/`.
 
 ## Results (official `evaluate.py`)
 
@@ -13,7 +12,7 @@ Status: on its own branch for team discussion, not merged with the code on `main
 | ours, 1-10 (development) | 99.0 | 100 | 99.5 | 10 / 26-30 |
 | ours, 100 unseen seeds | 99.0 (all 99) | 100 (all 100) | 99.5 | 10 / 18-30 |
 
-The budget is 60 / 150 acquisitions. An episode took at most 23 s with six scoring runs in parallel on one PC.
+The budget is 60 / 150 acquisitions. An episode took at most 18 s with seven scoring runs in parallel on one PC.
 
     set PYTHONUTF8=1        (Windows with a non-UTF-8 locale only: the scorer otherwise stops with UnicodeDecodeError)
     python evaluate.py my_submission.py --seeds 1-10
@@ -33,9 +32,14 @@ In the geometric picture, detector angle t shows the film at r(t) = grad W(t), w
 
 The film is never modelled; only its motion is used.
 
+Angles come from the image: the first two images give the center and radius of the aperture disc (half-height of the
+azimuthal mean), and the aperture angle (45 mrad) is given. The radius is measured to about 0.2 %. Both tasks start from the
+present knob readings, so the knobs need not be at zero. Tested with the aperture filling 80-93 % of the image width, 4-6 px off
+center, with 320-pixel images and with non-zero starting knobs (20 random cases each): mean 99.9-100, minimum 99.
+
 ### Noise
 
-Two images at the starting settings measure the noise. Above 2 % per pixel the steps become two-sided and larger (1 nm
+The same two starting images measure the noise. Above 2 % per pixel the steps become two-sided and larger (1 nm
 instead of 0.3 nm), the smoothing doubles, and if the corrections stop shrinking the last four results are averaged.
 Steps of 3 nm and more are worse: the image then moves too far for a derivative. Random films and aberrations, independent
 simulator, 40 cases not used to choose the settings (the images have mean intensity 1, so dose = electrons per pixel):
@@ -44,14 +48,14 @@ simulator, 40 cases not used to choose the settings (the images have mean intens
 | --- | --- | --- | --- |
 | no noise | 100 (100) | 100 (100) | 18-30 |
 | 1000 | 99.6 (93) | 100 (100) | 44 |
-| 100 | 20.8 (0) | 100 (99) | 32-56 |
-| 30 | 0 | 99.9 (98) | 44-56 |
-| 10 | 0 | 99.1 (89) | 44-68 |
-| 5 | 0 | 96.4 (79) | 44-92 |
-| 3 | 0 | 65.5 (0) | 44-92 |
+| 100 | 20.8 (0) | 100 (100) | 32-44 |
+| 30 | 0 | 99.7 (96) | 44-56 |
+| 10 | 0 | 99.1 (91) | 44-74 |
+| 5 | 0 | 94.8 (43) | 44-92 |
+| 3 | 0 | 71.7 (0) | 44-98 |
 
 The official simulator with the same Poisson noise added (seeds 201-212, adaptive version), mean (min): 100 (100) at 100
-electrons per pixel, 99.5 (97) at 30, 96.9 (88) at 10, 94.2 (68) at 5.
+electrons per pixel, 99.8 (99) at 30, 98.9 (94) at 10, 95.0 (89) at 5.
 
 ## TEM: focal series with the specimen eliminated
 
@@ -69,7 +73,7 @@ electrons per pixel, 99.5 (97) at 30, 96.9 (88) at 10, 94.2 (68) at 5.
 * Added Poisson noise (our test; the contest data has none): TEM stays at 99 down to 50 electrons per pixel, the lowest dose
   tested. The corrector becomes unreliable below about 5 electrons per pixel.
 * Tests with random films and random aberrations (independent simulator, 15 cases): mean 100.
-* The method assumes exact knob steps, no drift during the 4-image groups, and a known angular calibration. A real
+* The method assumes exact knob steps, no drift during the 4-image groups, and a known aperture angle. A real
   microscope has hysteresis and drift; we have not tested those.
 * The TEM part takes Cs from the given Scherzer focus and the focal spread from the acquisition metadata.
 * The carbon film of the simulator has a fixed seed. We do not use it.

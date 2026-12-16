@@ -12,7 +12,7 @@ import math
 
 import numpy as np
 import scipy.fft as sf
-from scipy.ndimage import gaussian_filter
+from scipy.ndimage import binary_fill_holes, gaussian_filter
 from scipy.optimize import least_squares
 
 
@@ -27,6 +27,13 @@ def align(tem, task):
 def polar(x, y, n):
     """n-fold vector -> (magnitude, angle in degrees)"""
     return float(math.hypot(x, y)), float(math.degrees(math.atan2(y, x)) / n)
+
+
+def knob(tem, name, n):
+    """the present knob setting as an n-fold vector (the knob reading, not the true aberration)"""
+    a = tem.aberrations()
+    t = math.radians(n * a[name + "a"])
+    return a[name] * math.cos(t), a[name] * math.sin(t)
 
 
 # ------------------------------------------------------------------------------------------- TEM: focus and stigmation
@@ -118,13 +125,13 @@ class FocalSeries:
 def align_tem(tem, target, first=(-80, -40, 0, 40, 80), second=(-60, -30, 0, 30, 60)):
     lam = tem.state()["wavelength_pm"] / 100
     Cs = (10 * target / 1.2) ** 2 / lam  # Scherzer focus = -1.2 sqrt(Cs lambda)
-    knob, stig = 0.0, np.zeros(2)
+    focus, stig = float(tem.state()["defocus_nm"]), np.array(knob(tem, "A1", 2))
 
     def measure(offsets, q=None):
         ims, off = [], []
         for o in offsets:
-            tem.set(defocus_nm=round(knob + o, 1))
-            off.append(tem.state()["defocus_nm"] - knob)  # as set: the knob has a range and a step
+            tem.set(defocus_nm=round(focus + o, 1))
+            off.append(tem.state()["defocus_nm"] - focus)  # as set: the knob has a range and a step
             a = tem.acquire()
             ims.append(np.asarray(a.image, float))
         fs = FocalSeries(ims, off, a.calibration["pixel_A"], lam, Cs, a.meta["optics"]["focal_spread_A"])
@@ -133,10 +140,10 @@ def align_tem(tem, target, first=(-80, -40, 0, 40, 80), second=(-60, -30, 0, 30,
     q = None
     for offsets in (first, second):
         q = measure(offsets, q)
-        knob = round(knob + target - q[0], 1)
+        focus = round(focus + target - q[0], 1)
         stig = stig - q[1:3]
         tem.aberrations(A1=polar(*stig, 2))
-        tem.set(defocus_nm=knob)
+        tem.set(defocus_nm=focus)
         q = np.array([target, 0.0, 0.0, abs(q[3])])  # what the next series should find
 
 
@@ -150,17 +157,39 @@ def wavefront(x, y):
                      2500 * r2 * r2, 2500 * (x**4 - 6 * x * x * y * y + y**4), 1e4 * x * y * (x * x - y * y)])
 
 
+def find_aperture(image):
+    """center (x, y) and radius of the bright aperture disc, in pixels"""
+    a = gaussian_filter(image, 2.0)
+    disc = binary_fill_holes(a > 0.3 * a[a > 0.1 * a.max()].mean())
+    y, x = np.nonzero(disc)
+    cx, cy = x.mean(), y.mean()
+    # radius: where the azimuthal mean falls to half its value just inside the rim
+    R = np.hypot(*np.meshgrid(np.arange(a.shape[1]) - cx, np.arange(a.shape[0]) - cy))
+    guess = math.sqrt(disc.sum() / math.pi)
+    edges = np.arange(0.8 * guess, 1.15 * guess, 0.5)
+    i = np.digitize(R.ravel(), edges)
+    count = np.bincount(i, minlength=len(edges) + 1)[1:-1]
+    mean = np.bincount(i, image.ravel(), minlength=len(edges) + 1)[1:-1] / np.maximum(count, 1)
+    t = (edges[:-1] + edges[1:]) / 2
+    inside, outside = mean[t < 0.95 * guess].mean(), mean[t > 1.08 * guess].mean()
+    half = (inside + outside) / 2
+    j = np.flatnonzero(mean > half)[-1]
+    return cx, cy, float(t[j] + (mean[j] - half) / (mean[j] - mean[j + 1]) * (t[j + 1] - t[j]))
+
+
 class Flow:
     KNOBS = (0, 1, 2)  # C1, A1x, A1y
 
-    def __init__(self, tem, aperture, step=0.3, smooth=1.0, inner=0.004, width=256):
+    def __init__(self, tem, aperture, step=0.3, smooth=1.0, inner=0.004):
         self.tem, self.step, self.smooth, self.two_sided = tem, step, smooth, False
-        d = ((np.arange(width) + 0.5) / width * 2 - 1) * aperture * 1.08  # the detector's angular calibration
-        self.h = d[1] - d[0]
-        x, y = np.meshgrid(d, d)
+        a, b = (np.asarray(tem.acquire().image, float) for _ in range(2))  # two images at the starting settings
+        cx, cy, radius = find_aperture((a + b) / 2)
+        self.h = aperture / radius  # angle per pixel, from the known aperture angle
+        x, y = np.meshgrid((np.arange(a.shape[1]) - cx) * self.h, (np.arange(a.shape[0]) - cy) * self.h)
         W = wavefront(x, y)
         g = np.stack([np.stack(self.grad(w)) for w in W])  # shadow-image position, coefficient by coefficient
         self.mask = (np.hypot(x, y) < aperture * 0.955) & (np.hypot(x, y) > inner)
+        self.noise = float((a - b)[self.mask].std() / math.sqrt(2) / a[self.mask].mean())  # relative, per pixel
         self.G = g[list(self.KNOBS)][:, :, self.mask]
         self.H = np.stack([np.stack([self.grad(a)[0], self.grad(a)[1], self.grad(b)[1]]) for a, b in g])[:, :, self.mask]
         self.pinv = np.linalg.pinv(np.moveaxis(self.G, 2, 0))  # per pixel, 2 x 3
@@ -177,11 +206,6 @@ class Flow:
     def record(self, p):
         self.apply(p)
         return gaussian_filter(np.asarray(self.tem.acquire().image, float), self.smooth)
-
-    def noise(self):
-        """relative noise per pixel, from two images at the same settings"""
-        a, b = (np.asarray(self.tem.acquire().image, float)[self.mask] for _ in range(2))
-        return float((a - b).std() / math.sqrt(2) / a.mean())
 
     def estimate(self, knobs, bias=0.0):
         """the true aberrations at these knob settings, measured with an extra known defocus (4 or, two-sided, 6 acquisitions)"""
@@ -215,7 +239,9 @@ class Flow:
 
 def align_corrector(tem, target, aperture, bias=40.0):
     lam = tem.state()["wavelength_pm"] / 100
-    flow, knobs = Flow(tem, aperture), np.zeros(10)
+    flow = Flow(tem, aperture)
+    knobs = np.array([tem.state()["defocus_nm"], *knob(tem, "A1", 2), *knob(tem, "B2", 1), *knob(tem, "A2", 3),
+                      tem.aberrations().get("Cs_knob_um", 0.0), *knob(tem, "A3", 4)], float)
     r, f = np.meshgrid(np.arange(1, 25) / 24 * target, np.arange(72) / 72 * 2 * np.pi)
     rim = wavefront(r * np.cos(f), r * np.sin(f)) * 2 * np.pi / lam / (np.pi / 4)
     size = lambda q: abs(np.tensordot(q, rim, 1)).max()  # largest phase inside the target cone, in quarter waves
@@ -228,8 +254,7 @@ def align_corrector(tem, target, aperture, bias=40.0):
         return size(q)
 
     # clean images: small one-sided steps, few acquisitions. Noisy images: larger two-sided steps, more smoothing, averaging.
-    flow.apply(knobs)
-    noisy = flow.noise() > 0.02
+    noisy = flow.noise > 0.02
     if noisy:
         flow.step, flow.smooth, flow.two_sided = 1.0, 2.0, True
     # far from alignment: each solve removes ~90 % of the error (less in strong noise)
