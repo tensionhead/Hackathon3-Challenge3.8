@@ -1,0 +1,4 @@
+numpy
+scipy
+matplotlib
+git+https://github.com/Advanced-EM/TEM-view.git#subdirectory=tools/temview-py
