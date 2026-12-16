@@ -1,7 +1,7 @@
 """Your submission for Challenge 2: automatic alignment.
 
 Define align(tem, task). The scorer calls it once per episode, with the microscope already misaligned.
-  tem   the microscope (see the README for what it allows): set(), aberrations(), acquire(), analyze(),
+  tem   the microscope (see CHALLENGE.md for what it allows): set(), aberrations(), acquire(), analyze(),
         command(), state(), step(). score(), reveal() and challenge() are not available.
   task  {"id": "tem-focus-stig" or "corrector-ronch", "target": {...}, "task": "<the brief>", "budget": N}
 Return when you are done; the true optics at that moment are scored. Every acquire() or analyze() counts
