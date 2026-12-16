@@ -1,0 +1,149 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{Stress test: corrector alignment with imperfect knobs and drift}
+\author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Summary.}
+The scorer's simulator has perfect knobs: what a tuner commands is exactly what the optics get. A real
+microscope does not. We ran the team's three corrector tuners on a microscope whose knobs have calibration
+errors, hysteresis and setting jitter, and whose focus drifts. \emph{Known-knob}, which scores 100 in the
+official setting, is unaffected by calibration errors but drops to 0 under small hysteresis or jitter, at levels
+where a perfect tuner could still score about 100. The search-based tuners (\emph{strehl}, \emph{TPS hybrid})
+lose points but keep working. Drift hurts all three.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Setup}
+
+\paragraph{Tuners.}
+\begin{itemize}\itemsep0pt
+\item \textbf{known-knob} (\code{known\_knob\_alignment/my\_submission.py}): differential Ronchigram flow, i.e.\
+  $0.3$\,nm knob nudges and one linear solve for all aberrations; 18--30 acquisitions.
+\item \textbf{strehl} (\code{strehl/submission.py}): defocus-difference estimate with patch tracking, then a
+  parabolic line search on the image flatness.
+\item \textbf{TPS hybrid} (\code{TPS/MODEL/model\_tuner.py}): model-based estimate, TPS line search, $C_1$ flank
+  refinement.
+\end{itemize}
+
+\paragraph{Imperfect microscope.}
+\code{TPS/stress/stress\_test.py} wraps the scorer's restricted microscope (\code{tk.Sealed}, budget 150) so that
+the tuners use it unchanged. The microscope reports the \emph{commanded} knob values (a readback), while the optics
+receive
+\[
+k_\text{applied} = (1+g)\,k_\text{cmd} \;+\; h\,s \;+\; \varepsilon \;+\; d\,n_\text{acq},
+\]
+per knob component, with
+\begin{center}\small
+\begin{tabular}{llcc}
+\toprule
+effect & meaning & medium & heavy \\
+\midrule
+gain $g$ & calibration error, fixed per episode, random sign & 2\,\% & 5\,\% \\
+hysteresis $h$ & offset $\pm h$ by the direction $s$ the knob last moved & 0.2\,u & 0.5\,u \\
+jitter $\varepsilon$ & random setting error, new draw every time the knob is set & $\sigma=0.1$\,u & $\sigma=0.3$\,u \\
+drift $d$ & $C_1$ and $A_1$ creep with every acquisition $n_\text{acq}$ & 0.01\,u & 0.03\,u \\
+\bottomrule
+\end{tabular}
+\end{center}
+Sizes are in \textbf{u}, the knob change that adds $\pi/4$ of phase at 30\,mrad: $0.69$\,nm for $C_1$ and $A_1$,
+$11.6$\,nm for $B_2$, $34.7$\,nm for $A_2$, $1.54\,\mu$m for $C_3$ and $A_3$. For scale: jitter of 0.1\,u is
+$0.07$\,nm of defocus. Each effect is tested on its own, on seeds 1--5; all tuners see the same per-episode
+gains and hysteresis signs.
+
+\paragraph{Oracle.}
+For every condition the perfect knob values ($-$hidden misalignment, known only to the test harness) are
+commanded through the same imperfect knobs. Its score is the best any tuner could reach under that condition.
+Under ``ideal'' conditions the wrapper reproduces the official scores exactly.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Results}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{stress_scores.png}
+\caption{Mean corrector score over seeds 1--5 per condition. Grey marks: oracle (best possible). A missing bar
+means a score of 0 (known-knob under hysteresis and jitter, strehl under the heavier drift).}
+\label{fig:scores}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{lrrrr@{\hspace{2.2em}}rrr}
+\toprule
+ & \multicolumn{4}{c}{mean score} & \multicolumn{3}{c}{minimum score} \\
+condition & oracle & known-knob & strehl & TPS hybrid & known-knob & strehl & TPS hybrid \\
+\midrule
+ideal           & 100.0 & \textbf{100.0} & 64.8 & 58.4 & 100 & 18 & 26 \\
+gain 2\,\%      &  23.2 & \textbf{100.0} & 68.6 & 43.0 & 100 & 15 &  9 \\
+gain 5\,\%      &   0.6 & \textbf{100.0} & 81.0 & 65.2 & 100 &  5 & 17 \\
+hysteresis 0.2\,u &  99.8 &   0.0 & 40.8 & \textbf{45.6} &   0 &  1 & 10 \\
+hysteresis 0.5\,u &  75.6 &   0.0 &  8.6 &  \textbf{9.2} &   0 &  0 &  1 \\
+jitter 0.1\,u   & 100.0 &   0.0 & \textbf{77.0} & 36.4 &   0 &  1 & 17 \\
+jitter 0.3\,u   &  97.0 &   0.0 & \textbf{48.2} & 22.0 &   0 & 19 &  9 \\
+drift 0.01\,u   & 100.0 &  25.2 & \textbf{51.4} & 40.0 &   1 &  1 &  3 \\
+drift 0.03\,u   & 100.0 & \textbf{83.8} &  0.0 & 15.8 &  55 &  0 &  1 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+No tuner crashed, ran out of budget unexpectedly, or came near the 300\,s time limit (longest episode 49\,s).
+Known-knob used 26 acquisitions under ideal and gain conditions and 41--45 otherwise; the search-based tuners
+used most of the 150.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Findings}
+
+\begin{enumerate}
+\item \textbf{Calibration (gain) errors do not matter.} All three tuners are closed-loop: they re-measure the
+  optics after every correction. The oracle shows what open-loop setting would cost: a 2\,\% gain error on knob
+  values of up to $2500$\,nm already leaves almost nothing (23 points).
+\item \textbf{Known-knob fails under small hysteresis or jitter.} It derives the image motion from $0.3$\,nm
+  knob nudges. A random setting error of $0.07$\,nm (jitter 0.1\,u), or a direction-dependent offset, is a
+  20--50\,\% error in exactly the quantity it differentiates, so its estimates become wrong. It scores 0 on every
+  seed although the oracle reaches 97--100. The search-based tuners compare images rather than differentiate
+  them and keep scoring (strehl 77 and 48 under jitter, TPS hybrid 46 under light hysteresis).
+\item \textbf{Drift hurts all tuners.} Known-knob is non-monotonic (25 at the light, 84 at the heavier level).
+  A plausible explanation, not yet verified: its noise check (two images at the same settings) detects only the
+  heavier drift and then switches to its robust mode (two-sided $1$\,nm steps, more smoothing, averaging).
+\item \textbf{Heavy hysteresis (0.5\,u) defeats all tuners}; even the oracle loses a quarter of its score.
+\end{enumerate}
+
+\paragraph{Caveats.}
+Five seeds per condition is a small sample: single-episode scores vary strongly (e.g.\ 18--99 for strehl under
+ideal conditions), so differences of 10--20 points between tuners are not significant. The imperfection model is
+simple and not calibrated on a real instrument; effects are tested one at a time, while a real microscope has all
+of them at once.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Consequences and next steps}
+
+Known-knob remains the right submission for the leaderboard: the scoring simulator has perfect knobs. For the
+criterion ``code that would transfer to a real microscope'' the stress test points to two improvements:
+\begin{itemize}
+\item[\textbf{A.}] \textbf{Robust steps for known-knob.} Use larger, two-sided knob steps (its existing noisy
+  mode) whenever knob precision is uncertain, so that setting errors are a small fraction of the step. Test: force
+  that mode under jitter and hysteresis.
+\item[\textbf{B.}] \textbf{An image-based safety net.} Keep a correction only if a model-free image metric (TPS
+  smoothness or flatness) confirms that it improved the Ronchigram; otherwise fall back to a search.
+\end{itemize}
+
+\vspace{1ex}\noindent\small
+Reproduce: \code{PYTHONPATH=<kit>:TPS/stress python TPS/stress/stress\_test.py -{}-seeds 1-5}; figure:
+\code{python TPS/stress/make\_stress\_figure.py}. Raw results: \code{TPS/stress/stress\_results.json}.
+
+\end{document}

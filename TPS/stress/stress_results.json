@@ -1,0 +1,1802 @@
+[
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 26,
+  "seconds": 2.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "strehl",
+  "score": 23,
+  "phase_error": 4.61,
+  "used": 148,
+  "seconds": 26.5,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 98,
+  "phase_error": 1.45,
+  "used": 124,
+  "seconds": 24.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.83,
+  "used": 26,
+  "seconds": 3.5,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "strehl",
+  "score": 90,
+  "phase_error": 1.98,
+  "used": 149,
+  "seconds": 25.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 49,
+  "phase_error": 3.53,
+  "used": 96,
+  "seconds": 18.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.8,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "strehl",
+  "score": 99,
+  "phase_error": 1.22,
+  "used": 150,
+  "seconds": 25.2,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 26,
+  "phase_error": 4.49,
+  "used": 119,
+  "seconds": 23.5,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.06,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.63,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "strehl",
+  "score": 18,
+  "phase_error": 4.95,
+  "used": 149,
+  "seconds": 26.8,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 82,
+  "phase_error": 2.33,
+  "used": 122,
+  "seconds": 23.8,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 1.03,
+  "used": 26,
+  "seconds": 4.2,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "strehl",
+  "score": 94,
+  "phase_error": 1.74,
+  "used": 148,
+  "seconds": 33.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 37,
+  "phase_error": 4,
+  "used": 98,
+  "seconds": 21.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 1,
+  "method": "oracle",
+  "score": 12,
+  "phase_error": 5.36,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.83,
+  "used": 26,
+  "seconds": 4.8,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 1,
+  "method": "strehl",
+  "score": 15,
+  "phase_error": 5.12,
+  "used": 148,
+  "seconds": 35.4,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 92,
+  "phase_error": 1.87,
+  "used": 148,
+  "seconds": 30.5,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 2,
+  "method": "oracle",
+  "score": 2,
+  "phase_error": 6.95,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.85,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 2,
+  "method": "strehl",
+  "score": 41,
+  "phase_error": 3.82,
+  "used": 148,
+  "seconds": 32.7,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 59,
+  "phase_error": 3.18,
+  "used": 148,
+  "seconds": 29.1,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 3,
+  "method": "oracle",
+  "score": 21,
+  "phase_error": 4.74,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.91,
+  "used": 26,
+  "seconds": 4.7,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 3,
+  "method": "strehl",
+  "score": 99,
+  "phase_error": 1.27,
+  "used": 148,
+  "seconds": 33.5,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 32,
+  "phase_error": 4.2,
+  "used": 147,
+  "seconds": 28.2,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 4,
+  "method": "oracle",
+  "score": 68,
+  "phase_error": 2.86,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.78,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 4,
+  "method": "strehl",
+  "score": 90,
+  "phase_error": 1.97,
+  "used": 149,
+  "seconds": 34.5,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 23,
+  "phase_error": 4.62,
+  "used": 145,
+  "seconds": 27.9,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 5,
+  "method": "oracle",
+  "score": 13,
+  "phase_error": 5.27,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 1.05,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 5,
+  "method": "strehl",
+  "score": 98,
+  "phase_error": 1.4,
+  "used": 149,
+  "seconds": 35.0,
+  "error": null
+ },
+ {
+  "cond": "gain 2%",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 9,
+  "phase_error": 5.65,
+  "used": 125,
+  "seconds": 24.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 1,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 14.4,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.71,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 1,
+  "method": "strehl",
+  "score": 5,
+  "phase_error": 6.23,
+  "used": 148,
+  "seconds": 26.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 77,
+  "phase_error": 2.54,
+  "used": 148,
+  "seconds": 28.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 2,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 13.73,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 1.11,
+  "used": 26,
+  "seconds": 3.9,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 2,
+  "method": "strehl",
+  "score": 100,
+  "phase_error": 0.41,
+  "used": 148,
+  "seconds": 32.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 40,
+  "phase_error": 3.87,
+  "used": 148,
+  "seconds": 28.4,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 3,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 12.34,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.81,
+  "used": 26,
+  "seconds": 3.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 3,
+  "method": "strehl",
+  "score": 100,
+  "phase_error": 0.82,
+  "used": 149,
+  "seconds": 33.1,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 17,
+  "phase_error": 5,
+  "used": 148,
+  "seconds": 28.8,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 4,
+  "method": "oracle",
+  "score": 3,
+  "phase_error": 6.6,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.86,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 4,
+  "method": "strehl",
+  "score": 100,
+  "phase_error": 1.15,
+  "used": 148,
+  "seconds": 35.3,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 100,
+  "phase_error": 1.03,
+  "used": 145,
+  "seconds": 35.1,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 5,
+  "method": "oracle",
+  "score": 0,
+  "phase_error": 15.18,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.93,
+  "used": 26,
+  "seconds": 4.6,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 5,
+  "method": "strehl",
+  "score": 100,
+  "phase_error": 1.08,
+  "used": 149,
+  "seconds": 41.9,
+  "error": null
+ },
+ {
+  "cond": "gain 5%",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 92,
+  "phase_error": 1.86,
+  "used": 148,
+  "seconds": 29.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 99,
+  "phase_error": 1.32,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.76,
+  "used": 46,
+  "seconds": 6.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 1,
+  "phase_error": 7.38,
+  "used": 148,
+  "seconds": 26.9,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 10,
+  "phase_error": 5.52,
+  "used": 123,
+  "seconds": 24.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.86,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 12.36,
+  "used": 46,
+  "seconds": 6.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 45,
+  "phase_error": 3.67,
+  "used": 148,
+  "seconds": 25.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 11,
+  "phase_error": 5.44,
+  "used": 124,
+  "seconds": 26.3,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.84,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 11.26,
+  "used": 46,
+  "seconds": 6.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 59,
+  "phase_error": 3.18,
+  "used": 149,
+  "seconds": 28.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 86,
+  "phase_error": 2.17,
+  "used": 148,
+  "seconds": 30.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 1.06,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 9.57,
+  "used": 42,
+  "seconds": 6.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 5,
+  "phase_error": 6.14,
+  "used": 150,
+  "seconds": 29.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 37,
+  "phase_error": 3.98,
+  "used": 116,
+  "seconds": 26.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.98,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 10.96,
+  "used": 46,
+  "seconds": 6.9,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 94,
+  "phase_error": 1.74,
+  "used": 149,
+  "seconds": 35.3,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.2u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 84,
+  "phase_error": 2.25,
+  "used": 148,
+  "seconds": 32.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 50,
+  "phase_error": 3.51,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 48.35,
+  "used": 46,
+  "seconds": 7.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 35,
+  "phase_error": 4.08,
+  "used": 150,
+  "seconds": 29.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 14,
+  "phase_error": 5.22,
+  "used": 148,
+  "seconds": 31.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 87,
+  "phase_error": 2.13,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 42.36,
+  "used": 46,
+  "seconds": 7.7,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 13.1,
+  "used": 148,
+  "seconds": 27.1,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 2,
+  "phase_error": 6.86,
+  "used": 148,
+  "seconds": 30.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 87,
+  "phase_error": 2.1,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 33.97,
+  "used": 42,
+  "seconds": 6.4,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 1,
+  "phase_error": 7.46,
+  "used": 150,
+  "seconds": 29.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 1,
+  "phase_error": 7.22,
+  "used": 148,
+  "seconds": 31.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 74,
+  "phase_error": 2.64,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 21.63,
+  "used": 42,
+  "seconds": 6.8,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 13.62,
+  "used": 149,
+  "seconds": 31.2,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 6,
+  "phase_error": 6.01,
+  "used": 123,
+  "seconds": 27.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 80,
+  "phase_error": 2.42,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 42.86,
+  "used": 42,
+  "seconds": 6.6,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 7,
+  "phase_error": 5.95,
+  "used": 148,
+  "seconds": 30.5,
+  "error": null
+ },
+ {
+  "cond": "hyst 0.5u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 23,
+  "phase_error": 4.65,
+  "used": 148,
+  "seconds": 33.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 14.53,
+  "used": 42,
+  "seconds": 6.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 1,
+  "phase_error": 7.76,
+  "used": 150,
+  "seconds": 31.7,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 17,
+  "phase_error": 4.98,
+  "used": 130,
+  "seconds": 28.8,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.43,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 17.51,
+  "used": 46,
+  "seconds": 7.4,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 99,
+  "phase_error": 1.24,
+  "used": 150,
+  "seconds": 29.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 38,
+  "phase_error": 3.93,
+  "used": 118,
+  "seconds": 24.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.5,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 14.09,
+  "used": 42,
+  "seconds": 6.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 100,
+  "phase_error": 1.1,
+  "used": 149,
+  "seconds": 25.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 55,
+  "phase_error": 3.32,
+  "used": 121,
+  "seconds": 25.7,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.46,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 17.51,
+  "used": 42,
+  "seconds": 6.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 93,
+  "phase_error": 1.78,
+  "used": 150,
+  "seconds": 34.8,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 42,
+  "phase_error": 3.8,
+  "used": 148,
+  "seconds": 28.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.57,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 16.16,
+  "used": 42,
+  "seconds": 6.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 92,
+  "phase_error": 1.87,
+  "used": 149,
+  "seconds": 50.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.1u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 30,
+  "phase_error": 4.28,
+  "used": 117,
+  "seconds": 33.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 90,
+  "phase_error": 2,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 16.42,
+  "used": 46,
+  "seconds": 6.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 66,
+  "phase_error": 2.94,
+  "used": 150,
+  "seconds": 35.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 43,
+  "phase_error": 3.75,
+  "used": 144,
+  "seconds": 28.3,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 99,
+  "phase_error": 1.35,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 9.42,
+  "used": 46,
+  "seconds": 6.9,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 19,
+  "phase_error": 4.89,
+  "used": 150,
+  "seconds": 26.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 15,
+  "phase_error": 5.11,
+  "used": 148,
+  "seconds": 28.8,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 96,
+  "phase_error": 1.6,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 14.64,
+  "used": 42,
+  "seconds": 6.2,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 68,
+  "phase_error": 2.87,
+  "used": 150,
+  "seconds": 33.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 23,
+  "phase_error": 4.66,
+  "used": 148,
+  "seconds": 28.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.75,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 66.31,
+  "used": 42,
+  "seconds": 6.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 40,
+  "phase_error": 3.88,
+  "used": 148,
+  "seconds": 34.5,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 20,
+  "phase_error": 4.78,
+  "used": 148,
+  "seconds": 29.6,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.81,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 0,
+  "phase_error": 44.98,
+  "used": 42,
+  "seconds": 6.1,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 48,
+  "phase_error": 3.56,
+  "used": 148,
+  "seconds": 26.8,
+  "error": null
+ },
+ {
+  "cond": "jitter 0.3u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 9,
+  "phase_error": 5.61,
+  "used": 123,
+  "seconds": 25.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.63,
+  "used": 46,
+  "seconds": 7.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 1,
+  "phase_error": 7.75,
+  "used": 149,
+  "seconds": 28.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 39,
+  "phase_error": 3.91,
+  "used": 148,
+  "seconds": 31.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 15,
+  "phase_error": 5.11,
+  "used": 42,
+  "seconds": 6.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 76,
+  "phase_error": 2.56,
+  "used": 150,
+  "seconds": 28.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 87,
+  "phase_error": 2.13,
+  "used": 120,
+  "seconds": 26.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 8,
+  "phase_error": 5.73,
+  "used": 42,
+  "seconds": 6.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 38,
+  "phase_error": 3.95,
+  "used": 149,
+  "seconds": 27.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 3,
+  "phase_error": 6.72,
+  "used": 126,
+  "seconds": 36.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.06,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 2,
+  "phase_error": 6.94,
+  "used": 42,
+  "seconds": 6.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 59,
+  "phase_error": 3.19,
+  "used": 150,
+  "seconds": 30.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 27,
+  "phase_error": 4.42,
+  "used": 125,
+  "seconds": 30.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 1,
+  "phase_error": 7.26,
+  "used": 42,
+  "seconds": 6.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 83,
+  "phase_error": 2.31,
+  "used": 148,
+  "seconds": 34.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.01u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 44,
+  "phase_error": 3.7,
+  "used": 100,
+  "seconds": 20.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 1,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 55,
+  "phase_error": 3.32,
+  "used": 42,
+  "seconds": 6.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 1,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 11.87,
+  "used": 148,
+  "seconds": 27.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 1,
+  "method": "tps-hybrid",
+  "score": 58,
+  "phase_error": 3.23,
+  "used": 127,
+  "seconds": 24.2,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.46,
+  "used": 38,
+  "seconds": 5.6,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 2,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 9.87,
+  "used": 148,
+  "seconds": 25.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 2,
+  "method": "tps-hybrid",
+  "score": 4,
+  "phase_error": 6.36,
+  "used": 123,
+  "seconds": 24.4,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 93,
+  "phase_error": 1.83,
+  "used": 42,
+  "seconds": 6.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 3,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 9.61,
+  "used": 148,
+  "seconds": 25.8,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 3,
+  "method": "tps-hybrid",
+  "score": 11,
+  "phase_error": 5.42,
+  "used": 120,
+  "seconds": 23.1,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.06,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 91,
+  "phase_error": 1.93,
+  "used": 42,
+  "seconds": 6.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 4,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 13.61,
+  "used": 148,
+  "seconds": 28.3,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 4,
+  "method": "tps-hybrid",
+  "score": 1,
+  "phase_error": 7.23,
+  "used": 128,
+  "seconds": 26.2,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 80,
+  "phase_error": 2.42,
+  "used": 42,
+  "seconds": 6.5,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 5,
+  "method": "strehl",
+  "score": 0,
+  "phase_error": 9.27,
+  "used": 148,
+  "seconds": 35.7,
+  "error": null
+ },
+ {
+  "cond": "drift 0.03u",
+  "seed": 5,
+  "method": "tps-hybrid",
+  "score": 5,
+  "phase_error": 6.14,
+  "used": 120,
+  "seconds": 24.2,
+  "error": null
+ }
+]
