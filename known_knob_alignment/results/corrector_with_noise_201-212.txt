@@ -1,0 +1,4 @@
+official sim, e/px 100 score mean 100.0 min 100 acq 44-44
+official sim, e/px 30 score mean 99.5 min 97 acq 44-44
+official sim, e/px 10 score mean 96.9 min 88 acq 44-62
+official sim, e/px 5 score mean 94.2 min 68 acq 44-80
