@@ -30,6 +30,8 @@ METHODS = {
     "known-knob": ROOT / "known_knob_alignment" / "my_submission.py",
     "strehl": ROOT / "strehl" / "submission.py",
     "tps-hybrid": ROOT / "TPS" / "MODEL" / "model_tuner.py",
+    "known-knob-robust": ROOT / "TPS" / "stress" / "known_knob_robust.py",
+    "merged": ROOT / "TPS" / "merged" / "merged_tuner.py",
 }
 FOLD = (2, 1, 3, 4)  # A1, B2, A2, A3
 LAM_NM = 2.5079e-3
@@ -44,6 +46,7 @@ CONDITIONS = {
     "hyst 0.2u": dict(hyst=0.2), "hyst 0.5u": dict(hyst=0.5),
     "jitter 0.1u": dict(jitter=0.1), "jitter 0.3u": dict(jitter=0.3),
     "drift 0.01u": dict(drift=0.01), "drift 0.03u": dict(drift=0.03),
+    "mix": dict(gain=0.02, hyst=0.2, jitter=0.1, drift=0.01),   # all at once, medium levels
 }
 
 
@@ -153,7 +156,7 @@ def seeds(spec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="1-5")
-    ap.add_argument("--methods", default=",".join(METHODS))
+    ap.add_argument("--methods", default="known-knob,strehl,tps-hybrid")
     ap.add_argument("--conditions", default=",".join(CONDITIONS))
     ap.add_argument("--out", default=str(Path(__file__).with_name("stress_results.json")))
     a = ap.parse_args()

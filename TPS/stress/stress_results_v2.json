@@ -1,0 +1,282 @@
+[
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.01,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.66,
+  "used": 42,
+  "seconds": 5.1,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 1,
+  "method": "merged",
+  "score": 64,
+  "phase_error": 3,
+  "used": 147,
+  "seconds": 34.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.83,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.51,
+  "used": 42,
+  "seconds": 5.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 2,
+  "method": "merged",
+  "score": 61,
+  "phase_error": 3.1,
+  "used": 147,
+  "seconds": 32.4,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.05,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.8,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.59,
+  "used": 42,
+  "seconds": 5.2,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 3,
+  "method": "merged",
+  "score": 78,
+  "phase_error": 2.48,
+  "used": 147,
+  "seconds": 33.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.06,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.63,
+  "used": 26,
+  "seconds": 3.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.62,
+  "used": 42,
+  "seconds": 5.3,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 4,
+  "method": "merged",
+  "score": 90,
+  "phase_error": 1.96,
+  "used": 147,
+  "seconds": 35.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.07,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 1.03,
+  "used": 26,
+  "seconds": 3.6,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.77,
+  "used": 42,
+  "seconds": 5.4,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 5,
+  "method": "merged",
+  "score": 50,
+  "phase_error": 3.5,
+  "used": 146,
+  "seconds": 41.4,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 6,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.02,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 6,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 26,
+  "seconds": 3.5,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 6,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 42,
+  "seconds": 5.9,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 6,
+  "method": "merged",
+  "score": 64,
+  "phase_error": 3,
+  "used": 146,
+  "seconds": 42.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 7,
+  "method": "oracle",
+  "score": 100,
+  "phase_error": 0.08,
+  "used": 0,
+  "seconds": 0.0,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 7,
+  "method": "known-knob",
+  "score": 100,
+  "phase_error": 0.9,
+  "used": 30,
+  "seconds": 4.4,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 7,
+  "method": "known-knob-robust",
+  "score": 100,
+  "phase_error": 0.76,
+  "used": 42,
+  "seconds": 5.7,
+  "error": null
+ },
+ {
+  "cond": "ideal",
+  "seed": 7,
+  "method": "merged",
+  "score": 87,
+  "phase_error": 2.13,
+  "used": 146,
+  "seconds": 41.4,
+  "error": null
+ }
+]
