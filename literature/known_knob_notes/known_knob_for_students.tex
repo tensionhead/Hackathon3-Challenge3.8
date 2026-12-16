@@ -165,7 +165,7 @@ solve, 18--30 images per tuning. In the challenge simulator it scores 100 on eve
 
 The code has a second mode, originally meant for noisy (low-dose) images. It switches on automatically when two
 images taken at the same settings differ by more than 2\,\% per pixel, or can be forced on
-(\code{TPS/stress/known\_knob\_robust.py}). It changes three things:
+(\code{stress\_test/known\_knob\_robust.py}). It changes three things:
 \begin{enumerate}[itemsep=1pt]
 \item \textbf{Larger, two-sided nudges}: $\pm1$\,nm instead of $+0.3$\,nm. The derivative becomes
   $\big[I(p+\delta)-I(p-\delta)\big]/2\delta$. A two-sided (central) difference is more accurate, and any constant
@@ -181,7 +181,7 @@ corrector has \emph{hysteresis} (the reached value depends on the direction you 
 With $\delta=0.3$\,nm, a hysteresis of $0.14$\,nm ($0.2\,u$) is a 46\,\% error; with $\delta=1$\,nm it is 14\,\%,
 and the constant part cancels in the two-sided difference.
 
-\paragraph{Stress test} (\code{TPS/stress/stress\_summary\_robust.pdf}; 10 random seeds per condition, mean score):
+\paragraph{Stress test} (\code{stress\_test/stress\_summary\_robust.pdf}; 10 random seeds per condition, mean score):
 
 \begin{center}\small
 \begin{tabular}{lccc}
@@ -345,9 +345,9 @@ before the nudges (\code{p[0] += bias}); the fitted defocus then contains the bi
 A typical plain run, 2 coarse rounds plus 2 end-game rounds, needs $2+2\cdot4+2\cdot8=26$ images, in the range of
 18--30 seen in the tests.
 
-\paragraph{The robust wrapper.} \code{TPS/stress/known\_knob\_robust.py} loads \code{my\_submission.py} unchanged and
-only sets \code{self.noise = 1.0} after \code{Flow.\_\_init\_\_} has run, so that the test on line 257 always chooses
-the robust mode: \code{step} 1\,nm, \code{smooth} 2, \code{two\_sided}.
+\paragraph{The robust wrapper.} \code{stress\_test/known\_knob\_robust.py} loads \code{my\_submission.py} unchanged and
+replaces \code{Flow.noise} by a read-only property that always returns 1.0 (a property on the class wins over the
+value \code{\_\_init\_\_} stores), so that the test on line 257 always chooses the robust mode: \code{step} 1\,nm, \code{smooth} 2, \code{two\_sided}.
 
 %===========================================================================================================
 \section{Limitations}
@@ -418,7 +418,7 @@ rim. ``Contrast'' is the standard deviation of the normalised image.}
 
 \subsection{What it does to the method: a simulation}
 TEM-view cannot simulate either effect, so we wrote a small Ronchigram simulator with the same physics and geometry
-plus incoherent sums over source points and over defocus (\code{TPS/docs/coherence\_sim.py}), and ran the
+plus incoherent sums over source points and over defocus (\code{literature/known\_knob\_notes/coherence\_sim.py}), and ran the
 unchanged DRF code on it (3 random misalignments, drawn like the challenge's, each with its own random film).
 $E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
 
@@ -501,9 +501,9 @@ cold FEG or a monochromator matters for this method too, not only for the final 
   hurts further; a cold-FEG spread and a realistic source size do not.
 \end{itemize}
 
-\paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in Section~\ref{sec:code}). Detailed derivation:
-\code{TPS/docs/known\_knob\_explained.pdf}. Stress test: \code{TPS/stress/}. Coherence and low-voltage
-simulations: \code{TPS/docs/coherence\_sim.py}, \code{TPS/docs/lowkv\_temview.py}, tables from
-\code{TPS/docs/make\_student\_tables.py}.
+\paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in
+Section~\ref{sec:code}). Stress test: \code{stress\_test/}. In this folder (\code{literature/known\_knob\_notes/}):
+the detailed derivation \code{known\_knob\_explained.pdf}, the coherence and low-voltage simulations
+\code{coherence\_sim.py} and \code{lowkv\_temview.py}, and the tables from \code{make\_student\_tables.py}.
 
 \end{document}

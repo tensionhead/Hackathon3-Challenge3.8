@@ -1,6 +1,6 @@
 """Figure for stress_summary_robust.pdf: known-knob vs its robust variant under knob imperfections (10 random seeds).
 
-    python TPS/stress/make_robust_figure.py
+    python stress_test/make_robust_figure.py
 """
 import json
 import statistics

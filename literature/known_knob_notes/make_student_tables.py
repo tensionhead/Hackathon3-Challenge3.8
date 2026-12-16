@@ -1,6 +1,6 @@
 """Result tables for known_knob_for_students.tex, from the JSON files of coherence_sim.py and lowkv_temview.py.
 
-    python TPS/docs/make_student_tables.py
+    python literature/known_knob_notes/make_student_tables.py
 """
 import json
 import statistics

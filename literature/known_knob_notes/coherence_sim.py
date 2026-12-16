@@ -11,8 +11,8 @@ Other voltages (TEM-view itself only offers 80, 200 and 300 kV): the wavelength 
 the film phase scales with the interaction constant sigma(V) (x 2.12 at 30 kV: 0.95 rad rms, no longer a weak
 phase object). The score keeps the challenge's definition (pi/4 at 30 mrad) with that voltage's wavelength.
 
-    python TPS/docs/coherence_sim.py figure                   # coherence_effects.png (200 kV)
-    python TPS/docs/coherence_sim.py test [cases] [200|30]    # known-knob plain and robust -> coherence_results[_30kV].json
+    python literature/known_knob_notes/coherence_sim.py figure                   # coherence_effects.png (200 kV)
+    python literature/known_knob_notes/coherence_sim.py test [cases] [200|30]    # known-knob plain and robust -> coherence_results[_30kV].json
 """
 import json
 import math

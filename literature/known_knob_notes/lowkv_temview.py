@@ -1,7 +1,7 @@
 """Known-knob (plain and robust) on TEM-view's corrector task at another voltage, through the scorer's sealed
 microscope. TEM-view offers 80, 200 and 300 kV; the Ronchigram there is coherent.
 
-    PYTHONPATH=<kit> python TPS/docs/lowkv_temview.py 80 1-10      # -> lowkv_temview_80kV.json
+    PYTHONPATH=<kit> python literature/known_knob_notes/lowkv_temview.py 80 1-10      # -> lowkv_temview_80kV.json
 """
 import importlib.util
 import json
