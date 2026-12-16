@@ -1,6 +1,7 @@
-"""Run the line-search tuner locally with the scorer's restricted microscope, logging the TRUE score per pass.
+"""Run a corrector tuner locally with the scorer's restricted microscope, logging the TRUE score per pass.
 
     PYTHONPATH=../TEM-view-hackathon-2026-main/kit python TPS/run_line_search.py --seeds 1-5
+    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python TPS/run_line_search.py --tuner TPS/MODEL/model_tuner.py
 """
 import argparse
 import statistics
@@ -11,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import temview_kit as tk  # noqa: E402
 
-from line_search import align  # noqa: E402
+import importlib.util  # noqa: E402
 
 BUDGET = 150
 
@@ -27,12 +28,18 @@ def seeds(spec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--seeds", default="1-5")
+    ap.add_argument("--tuner", default=str(Path(__file__).with_name("line_search.py")),
+                    help="file defining align(tem, task, log=None)")
     ap.add_argument("--sat", type=float, help="override line_search.SATURATED")
     ap.add_argument("-q", "--quiet", action="store_true", help="only one line per seed")
     a = ap.parse_args()
     if a.sat is not None:
         import line_search
         line_search.SATURATED = a.sat
+    spec = importlib.util.spec_from_file_location("tuner", a.tuner)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    align = mod.align
     m = tk.connect()
     finals = []
     for s in seeds(a.seeds):
