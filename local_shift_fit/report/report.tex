@@ -274,6 +274,21 @@ loop stopped after iteration 3 with 48 acquisitions.}
 %-----------------------------------------------------------------------------------------------------------
 \section{Results}
 
+\paragraph{Before and after.} Figure~\ref{fig:beforeafter} shows what the alignment does to the Ronchigram itself,
+taken without the defocus bias. At the start the whole aperture is full of caustics and fine speckle, and the flat
+centre is 2--3\,mrad across. After the final iteration the centre is featureless out to the 30\,mrad circle (score
+100). Seeds 7 and 16 are flat after two iterations. Seed 2 is the slow case: its first correction leaves large
+low-order errors (broad fringes, still score 0), the third iteration reaches score 87, and five iterations are needed.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/before_after.pdf}
+\caption{Unbiased Ronchigrams of three seeds at the start, after the first and the second iteration, and at the
+end; panel titles give the acquisitions used so far and the score and flat-centre radius of the true optics. Dashed
+circle: 30\,mrad, the flat radius that scores 100. These snapshots are taken directly from the simulator, outside
+the method and its budget.}
+\label{fig:beforeafter}
+\end{figure}
+
 \paragraph{Twenty seeds, iteration by iteration.} Figure~\ref{fig:conv} shows the true optics after every
 iteration for seeds 1--20. All start at score 0 (phase error 73--363, flat centre 2.0--4.5\,mrad). After one iteration
 (12 acquisitions) the phase error is down by one to two orders of magnitude. After two iterations almost all seeds are

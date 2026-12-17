@@ -52,8 +52,10 @@ def mis_vector(rev):
     return c
 
 
-def run(m, seed, record_images=False):
-    """One episode with the method unchanged; returns a record of what happened."""
+def run(m, seed, record_images=False, record_ronch=False):
+    """One episode with the method unchanged; returns a record of what happened.
+    record_ronch: also take an unbiased Ronchigram at the start, after every iteration and at the end, directly
+    from the unrestricted microscope (outside the method and its budget; for the before/after figure only)."""
     m.set(kV=200)
     info = m.challenge("corrector-ronch", seed=seed)
     task = {"id": "corrector-ronch", "target": info["target"], "task": info["task"], "budget": 150}
@@ -62,6 +64,9 @@ def run(m, seed, record_images=False):
     rec = {"seed": seed, "truth": truth.tolist(), "iters": [], "fits": [], "start": m.score()}
     images = []
     holder = {}
+    snap = lambda: np.asarray(m.acquire().image, float)
+    if record_ronch:
+        rec["ronch"] = [snap()]
 
     class RecCorrector(csf.Corrector):
         def __init__(self, *a, **k):
@@ -91,6 +96,8 @@ def run(m, seed, record_images=False):
         sc = m.score()
         rec["iters"].append({"used": cor.used, "msg": msg, "score": sc, "knob": cor.knob.tolist(),
                              "resid": (truth + cor.knob).tolist()})
+        if record_ronch:
+            rec["ronch"].append(snap())
 
     csf.Corrector, csf.solve_symmetric = RecCorrector, rec_solve
     try:
@@ -99,6 +106,8 @@ def run(m, seed, record_images=False):
         csf.Corrector, csf.solve_symmetric = RecCorrector.__mro__[1], orig_solve
     rec["final"] = m.score()
     rec["used"] = tem.used
+    if record_ronch:
+        rec["ronch"].append(snap())
     m.end_challenge()
     return rec, images
 
@@ -281,6 +290,35 @@ def fig_eval500():
             ("episodes", "mean", "pct_100", "worst", "acq_mean", "acq_max", "time_mean_s")}}
 
 
+def fig_before_after(m, seeds=(7, 2, 16)):
+    """Unbiased Ronchigrams at the start, after the first two iterations and at the end, for a few seeds.
+    These seeds are run again with the extra snapshots; the scores in the panels are from that run."""
+    recs = [run(m, s, record_ronch=True)[0] for s in seeds]
+    fig, ax = plt.subplots(len(seeds), 4, figsize=(7.2, 1.95 * len(seeds) + 0.2))
+    out = []
+    for row, r in zip(ax, recs):
+        cy, cx, rpx = csf.find_disk(r["ronch"][-1])
+        r30 = 30 / 45 * rpx                    # 30 mrad, from the 45 mrad aperture
+        cols = [("start", 0, r["start"]), ("after iteration 1", r["iters"][0]["used"], r["iters"][0]["score"]),
+                ("after iteration 2", r["iters"][1]["used"], r["iters"][1]["score"]),
+                ("final", r["used"], r["final"])]
+        imgs = [r["ronch"][0], r["ronch"][1], r["ronch"][2], r["ronch"][-1]]
+        for a, img, (lab, used, sc) in zip(row, imgs, cols):
+            a.imshow(img, vmin=np.percentile(img, 1), vmax=np.percentile(img, 99.5))
+            a.add_patch(plt.Circle(((img.shape[1] - 1) / 2, (img.shape[0] - 1) / 2), r30, fill=False, ec=ORANGE,
+                                   lw=1, ls="--"))
+            a.set_title(f"{lab} ({used} acq.)\nscore {sc['score']}, flat {sc['flat_mrad']:.0f} mrad",
+                        fontweight="normal", fontsize=7.5)
+            a.set_xticks([]); a.set_yticks([]); a.grid(False)
+        row[0].set_ylabel(f"seed {r['seed']}", color=INK)
+        out.append({"seed": r["seed"], "used": r["used"], "start": r["start"], "final": r["final"],
+                    "iters": [{"used": it["used"], "score": it["score"]} for it in r["iters"]]})
+    fig.tight_layout()
+    fig.savefig(FIG / "before_after.pdf")
+    plt.close(fig)
+    return out
+
+
 def main():
     m = tk.connect()
     out = {}
@@ -296,6 +334,7 @@ def main():
     out["seeds"] = [{"seed": r["seed"], "used": r["used"], "start": r["start"]["score"], "final": r["final"]["score"],
                      "iters": len(r["iters"]), "start_metrics": r["start"], "final_metrics": r["final"]} for r in recs]
     fig_unbiased(m)
+    out["before_after"] = fig_before_after(m)
     m.close()
     out["eval500"] = fig_eval500()
     (HERE / "numbers.json").write_text(json.dumps(out, indent=1))
