@@ -1,10 +1,10 @@
-# Automatic alignment from known knob changes
+# Problem 3.8: Automatic alignment from known knob changes
 
-Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 3). One file, `known_knob_alignment/my_submission.py`
-(`submission.py` at the root is the entry point for `evaluate.py`);
-needs numpy and scipy. No training, no search over knob settings.
-Scorer output is in `known_knob_alignment/results/`. Other methods, reports and evaluation tools are on the
-branch `method-archive`.
+Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 3).
+Run with
+```
+python evaluate.py submission.py --seeds 1-10
+```
 
 ## Results (official `evaluate.py`)
 
