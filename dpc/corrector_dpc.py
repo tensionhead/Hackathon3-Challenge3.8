@@ -245,7 +245,10 @@ def solve_symmetric(pairs, geom, D_nm, centers, size=48, orient=(1, 1, 0), qmin=
 
 # --------------------------------------------------------------------------- episode logic
 
-def predicted_phase(c: np.ndarray, theta_max=0.03, lam=2.5079e-12) -> float:
+LAM_200KV = 2.5079e-12  # electron wavelength at 200 kV (m)
+
+
+def predicted_phase(c: np.ndarray, theta_max=0.03, lam=LAM_200KV) -> float:
     """Max |chi| of the aberration vector c inside theta_max, in units of pi/4."""
     r = np.linspace(0, theta_max, 16)[1:]
     ph = np.linspace(0, 2 * np.pi, 72, endpoint=False)
@@ -289,11 +292,18 @@ def align_corrector(tem, task, D=150.0, eps=10.0, size=48, max_iter=6, stop_phas
     budget = int(task.get("budget", 150) or 150)
     ap_mrad = float((task.get("target") or {}).get("aperture_mrad", 45))
     cor = Corrector(tem, budget)
-    lam = 2.5079e-12  # 200 kV; use the microscope's wavelength where it reports one (the stop rule is in pi/4)
+    lam = LAM_200KV  # use the microscope's wavelength where it reports one (the stop rule is in pi/4)
     try:
         lam = float(tem.state()["wavelength_pm"]) * 1e-12 or lam
     except Exception:
         pass
+    # The bias phase pi*D*theta^2/lambda falls with lambda: scale D with lambda to keep the same number of waves
+    # of bias as D at 200 kV (80 kV: 150 -> 250 nm). Never go below D, which is a geometric limit (the bias must
+    # outweigh the starting misalignment, or caustics appear). The knob steps eps stay fixed: scaling them
+    # with lambda made 80 kV worse (they act as a first-order probe, relative to D).
+    D = max(D, D * lam / LAM_200KV)
+    if log:
+        log(f"wavelength {lam * 1e12:.4f} pm, defocus bias D = {D:.0f} nm")
     perts = [knob_vector(defocus_nm=1.5 * eps), knob_vector(A1=(eps, 0)), knob_vector(A1=(eps, 45))]
     per_iter = 2 * 2 * len(perts)
     geom = centers = None

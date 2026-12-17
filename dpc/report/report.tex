@@ -91,7 +91,7 @@ the film, and the distortion \emph{is} the aberration gradient.
 
 \paragraph{Defocus bias.}
 At the start of an episode the Ronchigram is a tangle of caustics (Figure~\ref{fig:bias}, left), and a patch cannot
-be followed from one image to the next. The method therefore always adds a large known defocus $D = \pm150$\,nm, so
+be followed from one image to the next. The method therefore always adds a large known defocus $\pm D$, with $D=150$\,nm at 200\,kV (Section~\ref{sec:lambda}), so
 the total gradient is $D\,w + \nabla W(w)$. When $|D|$ is large compared with the aberration-induced Hessian, the map
 $w\mapsto x$ is one-to-one over the aperture: the whole Ronchigram becomes a slightly distorted shadow image
 (Figure~\ref{fig:bias}, middle and right), and every patch shows a distinct, trackable piece of the film.
@@ -156,6 +156,59 @@ $+D$ and averages the two estimates. Figure~\ref{fig:first} shows the effect on 
 signs are $-4.4$ and $+5.9$\,nm and average to $+0.7$\,nm, and B2 and Im\,A2 behave the same way. An error that has
 the same sign at both biases (here Re\,A2, $-35$\,nm out of $-183$\,nm) does not cancel. It is removed by the next
 iteration, because each iteration measures the remaining error afresh.
+
+\subsection{Scaling the bias with the wavelength}\label{sec:lambda}
+The bias is chosen by its phase, not by its size in nm. A defocus $D$ adds the phase
+\begin{equation}
+\chi_D(\theta) = \frac{2\pi}{\lambda}\,\frac{D\,\theta^2}{2} = \frac{\pi D\,\theta^2}{\lambda},
+\end{equation}
+which \emph{falls} as the wavelength grows: at 30\,mrad, 150\,nm is about 27 waves at 200\,kV but only 16 at 80\,kV.
+The ray picture ($x=\nabla W$) does not depend on $\lambda$, so the wave-optical speckle bias of the previous section
+is the only part of the measurement that does. With a fixed $D=150$\,nm, this bias grows at low voltage and leaves a
+systematic residual (at 80\,kV C1 $\approx -1.4$\,nm on every seed, score about 92). The method therefore keeps the
+bias phase the same as 150\,nm at 200\,kV, but never goes below 150\,nm:
+\begin{equation}
+D = \max\!\left(150\,\mathrm{nm},\; 150\,\mathrm{nm}\cdot\frac{\lambda}{\lambda_{200\,\mathrm{kV}}}\right),
+\qquad \lambda_{200\,\mathrm{kV}} = 2.5079\,\mathrm{pm}.
+\label{eq:Dlambda}
+\end{equation}
+This gives 150\,nm at 200 and 300\,kV, 250\,nm at 80\,kV, 291\,nm at 60\,kV and 417\,nm at 30\,kV. The wavelength is
+read from the microscope (\code{state()["wavelength\_pm"]}); without that reading the method assumes 200\,kV.
+
+Two limits shape this rule:
+\begin{itemize}
+\item \textbf{The lower limit is geometric and does not depend on $\lambda$.} The bias must outweigh the starting
+misalignment, or caustics stay in the aperture (previous paragraph). Smaller biases diverged at every voltage tested:
+75\,nm at 80\,kV and 100\,nm at 300\,kV scored 0 on all seeds. This is why eq.~\eqref{eq:Dlambda} does not shrink $D$
+below 150\,nm at 300\,kV.
+\item \textbf{There is also an upper limit.} 400\,nm at 80\,kV diverged as well; the cause was not investigated.
+\end{itemize}
+The knob steps (15\,nm defocus, 10\,nm A1) are \emph{not} scaled. They act as a first-order probe relative to $D$,
+and scaling them by $\lambda$ made 80\,kV worse (mean 85 instead of 99 at $D=250$\,nm, two seeds diverged).
+
+Table~\ref{tab:lambda} shows the effect in TEM-view (fully coherent, 20 random seeds, official scorer with only the
+high tension changed).
+\begin{table}[h]
+\centering
+\caption{DPC with a fixed bias and with eq.~\eqref{eq:Dlambda}, TEM-view, the same 20 random seeds per row. At 200 and 300\,kV the rule gives the fixed 150\,nm.}
+\label{tab:lambda}
+\begin{tabular}{lrrrrr}
+\toprule
+high tension, bias & mean & min & at 100 & images & C1 (median) \\
+\midrule
+300\,kV, 150\,nm (both) & 100.0 & 100 & 20/20 & 50 & $+0.32$\,nm \\
+200\,kV, 150\,nm (both) & 100.0 & 100 & 20/20 & 50 & $-0.58$\,nm \\
+80\,kV, fixed 150\,nm & 91.6 & 88 & 0/20 & 63 & $-1.38$\,nm \\
+80\,kV, rule: 250\,nm & 99.0 & 97 & 4/20 & 52 & $-0.52$\,nm \\
+\bottomrule
+\end{tabular}
+\end{table}
+On the partially coherent coherence simulator (\code{coherence\_lowkv/coherence\_sim.py}: cold FEG, 0.7\,\AA{}
+source, 30\,e/px Poisson noise) the effect is larger. At 30\,kV the fixed 150\,nm bias aligned only 2 of 10 seeds
+(mean 41.5, scores 4--99). The scaled bias of 417\,nm raised the mean to 70.6 (scores 43--94, 5 of 10 at 75 or
+more) and improved 8 of the 10 seeds; none diverged. With the scaled bias, 60\,kV (291\,nm) averaged 98.0 (minimum 94) and 80\,kV
+(250\,nm) 99.5 (minimum 97, 7 of 10 at 100), on the same 10 seeds. These two voltages were not run with the fixed
+bias on this simulator. All 30 episodes used the maximum of 72 acquisitions: the stop rule was never reached.
 
 %-----------------------------------------------------------------------------------------------------------
 \section{Measuring patch displacements}
@@ -239,7 +292,7 @@ values.}
 \code{align\_corrector} keeps an absolute knob vector $k$ (starting from the knob readings, with $C_s$ set
 explicitly) and runs:
 \begin{enumerate}
-\item For $D \in \{-150, +150\}$\,nm and each perturbation $p \in \{$defocus 15\,nm, A1 10\,nm at $0^\circ$, A1 10\,nm at
+\item For $\pm D$ (eq.~\eqref{eq:Dlambda}; $\pm150$\,nm at 200\,kV) and each perturbation $p \in \{$defocus 15\,nm, A1 10\,nm at $0^\circ$, A1 10\,nm at
 $45^\circ\}$: acquire at $k + D - p$ and $k + D + p$. That is $2\times3\times2 = 12$ acquisitions.
 \item Fit each bias separately (Section 4) and average the two estimates: $\hat c$.
 \item Correct: $k \leftarrow k - \hat c$.
@@ -327,7 +380,7 @@ the method as it stands.
 %-----------------------------------------------------------------------------------------------------------
 \section{Assumptions and limits}
 \begin{itemize}
-\item \textbf{The shadow image must be invertible.} The method relies on $D=\pm150$\,nm being large enough that
+\item \textbf{The shadow image must be invertible.} The method relies on $D$ (at least 150\,nm, eq.~\eqref{eq:Dlambda}) being large enough that
 $Dw+\nabla W$ has no caustics inside 85\,\% of the aperture. With much larger starting aberrations than in this
 task, the first iteration would see folded regions. The robust fit tolerates some, but would need a larger bias or
 an outer radius that starts small and grows.
