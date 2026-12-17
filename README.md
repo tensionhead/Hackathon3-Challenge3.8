@@ -1,6 +1,7 @@
 # Automatic alignment from known knob changes
 
-Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 3). One file, `known_knob_alignment/my_submission.py`;
+Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 3). One file, `known_knob_alignment/my_submission.py`
+(`submission.py` at the root is the entry point for `evaluate.py`);
 needs numpy and scipy. No training, no search over knob settings.
 Scorer output is in `known_knob_alignment/results/`. Other methods, reports and evaluation tools are on the
 branch `method-archive`.
@@ -16,7 +17,7 @@ branch `method-archive`.
 The budget is 60 / 150 acquisitions. An episode took at most 18 s with seven scoring runs in parallel on one PC.
 
     set PYTHONUTF8=1        (Windows with a non-UTF-8 locale only: the scorer otherwise stops with UnicodeDecodeError)
-    python evaluate.py known_knob_alignment/my_submission.py --seeds 1-10
+    python evaluate.py submission.py --seeds 1-10
 
 ## Corrector: differential Ronchigram flow
 
