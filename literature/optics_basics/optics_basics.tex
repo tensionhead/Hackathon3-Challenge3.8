@@ -1,0 +1,351 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\vth}{\boldsymbol{\theta}}
+\newcommand{\vx}{\mathbf{x}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Optics basics for probe correction:\\ the aberration function, rays, the Hessian, the flat region and the
+Ronchigram}
+\author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
+\date{17 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{What this note is for.}
+The corrector alignments in this repository (known-knob, local shift fit) rest on a handful of ideas from wave
+and ray optics. This note explains them from the start, independently of any method: what the aberration function
+$W$ is and why it is measured against a sphere; how $W$ decides where each ray lands; what the Hessian $H$ of $W$
+means; what the ``flat region'' is and why it is a different criterion from $H=0$; how all of this shows up in a
+Ronchigram; and what changing the high tension does. Figures~\ref{fig:gallery} and \ref{fig:voltage} are
+Ronchigrams from the TEM-view simulator with the optics set directly, so the settings are the true optics.
+
+\tableofcontents
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The probe and the reference sphere}
+
+A STEM probe is formed by a cone of electron waves converging on the specimen. The probe-forming aperture limits
+the cone to beam angles $\theta \le \alpha$ (here $\alpha = 45$\,mrad for the Ronchigram). We write a beam angle as
+a 2D vector $\vth = (\theta_x, \theta_y)$, or in polar form $(\theta, \varphi)$.
+
+\paragraph{The ideal wavefront is a sphere.} A perfect lens turns the incoming plane wave into a spherical wave that
+converges on a single point, the focus, which we place in the specimen plane. Every partial wave then arrives at
+the focus with the same phase and they add up constructively: the probe is as small as diffraction allows.
+
+\paragraph{The aberration function measures the deviation from that sphere.} A real lens produces a wavefront that
+deviates from the ideal sphere. The \textbf{aberration function} $W(\vth)$ is that deviation as an optical path
+length, as a function of the beam angle. Its phase is
+\begin{equation}
+\chi(\vth) = \frac{2\pi}{\lambda}\,W(\vth),
+\end{equation}
+with $\lambda$ the electron wavelength (2.51\,pm at 200\,kV, 4.18\,pm at 80\,kV).
+
+The key point: $W$ is \emph{not} the wavefront itself, it is the wavefront \emph{minus the reference sphere}.
+Perfect optics means $W = 0$ everywhere, even though the wavefront is curved. A slightly different sphere (focus
+shifted along the beam) or a sphere centred beside the focus (probe shifted sideways) are aberrations of particular,
+simple forms.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The aberration terms}
+
+$W$ is expanded in powers of $\theta$ and harmonics of $\varphi$. Up to third order, in the TEM-view (Krivanek)
+notation:
+\begin{equation}
+\begin{split}
+W ={}& \tfrac12 C_1\theta^2 + \tfrac12 A_1\theta^2\cos 2(\varphi-\varphi_{A1}) + B_2\theta^3\cos(\varphi-\varphi_{B2})\\
+  &+ \tfrac13 A_2\theta^3\cos 3(\varphi-\varphi_{A2}) + \tfrac14 C_3\theta^4 + \tfrac14 A_3\theta^4\cos 4(\varphi-\varphi_{A3}).
+\end{split}
+\label{eq:W}
+\end{equation}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll>{\raggedright\arraybackslash}p{7.2cm}}
+\toprule
+term & name & symmetry & what the wavefront does \\
+\midrule
+$C_1$ & defocus & round & a sphere of slightly different radius: focus above or below the specimen \\
+$A_1$ & two-fold astigmatism & 2-fold & different curvature in two perpendicular directions: two line foci \\
+$B_2$ & axial coma & 1-fold & one side of the cone focuses differently from the other \\
+$A_2$ & three-fold astigmatism & 3-fold & a three-lobed deviation \\
+$C_3 = C_s$ & spherical aberration & round & outer rays focus more strongly than inner ones \\
+$A_3$ & four-fold astigmatism & 4-fold & a four-lobed deviation \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The $\theta^n$ in front of each term decides how fast it grows towards the edge of the aperture: defocus and
+two-fold astigmatism grow as $\theta^2$, coma and three-fold astigmatism as $\theta^3$, $C_s$ and four-fold
+astigmatism as $\theta^4$. A few nm of defocus are therefore as harmful as several $\mu$m of $C_s$ at 30\,mrad. A
+further term, linear in $\vth$ ($W = \vx_0\cdot\vth$, ``tilt''), only shifts the probe sideways and is harmless.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Rays: where does each part of the cone land?}
+
+\paragraph{Rays are perpendicular to the wavefront.} In geometric optics a ray travels along the normal of the
+wavefront. If the wavefront deviates from the reference sphere by $W$, its normal is tilted relative to the
+sphere's normal by the slope of $W$ along the sphere. With the sphere's radius $R$, a point at beam angle
+$\vth$ sits at arc length $R\vth$ on the sphere, so the tilt angle is $\nabla_{\vth} W / R$. After travelling the
+distance $R$ to the specimen plane, the ray misses the focus by $R\cdot\nabla_{\vth}W/R$:
+\begin{equation}
+\boxed{\;\vx(\vth) = \nabla W(\vth)\;}
+\label{eq:ray}
+\end{equation}
+($\nabla$ always with respect to the beam angle). Equation~\eqref{eq:ray} is the bridge between the wavefront and
+the rays: the ray leaving the aperture at angle $\vth$ crosses the specimen plane at $\vx(\vth)$, measured from the
+nominal focus. Some examples:
+\begin{itemize}
+\item \textbf{Perfect optics:} $\nabla W = 0$, all rays pass through the focus (Figure~\ref{fig:rays}, left).
+\item \textbf{Defocus:} $\nabla W = C_1\vth$. The rays still meet in one point, but not in the specimen plane;
+there they are spread over a disc of radius $|C_1|\alpha$ (Figure~\ref{fig:rays}, middle).
+\item \textbf{Spherical aberration:} $\nabla W = C_s\theta^2\vth$. Near the axis the rays almost hit the focus;
+outer rays miss it by $C_s\theta^3$ and cross the axis earlier (Figure~\ref{fig:rays}, right).
+\item \textbf{Tilt:} $\nabla W = \vx_0$, every ray is shifted by the same amount: a sharp probe, just elsewhere.
+\end{itemize}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/rays.pdf}
+\caption{Rays of the probe cone (up to 30\,mrad) near the specimen plane, computed from $\vx = \nabla W$. Left:
+perfect optics, all rays through one point. Middle: defocus, all rays still meet in one point, but 20\,nm away from
+the specimen plane. Right: spherical aberration, the outer rays cross the axis before the inner ones: there is no
+single focus.}
+\label{fig:rays}
+\end{figure}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The Hessian $H$: curvature relative to the sphere}
+
+The map $\vth \mapsto \vx(\vth) = \nabla W(\vth)$ assigns a film position to every beam angle. How strongly does a
+small change of angle move the landing point? That is the Jacobian of the map, the matrix of second derivatives
+of $W$, the \textbf{Hessian}:
+\begin{equation}
+H(\vth) = \nabla\nabla W =
+\begin{pmatrix} \partial_x^2 W & \partial_x\partial_y W \\ \partial_x\partial_y W & \partial_y^2 W \end{pmatrix},
+\qquad d\vx = H\,d\vth .
+\end{equation}
+$H$ is the curvature of the wavefront \emph{in excess of the reference sphere}:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{lll}
+\toprule
+optics & $W$ & $H$ \\
+\midrule
+perfect & $0$ & $0$ \\
+tilt & $\vx_0\cdot\vth$ & $0$ (shifted probe, no blur) \\
+defocus $C_1$ & $\tfrac12 C_1\theta^2$ & $C_1\,I$, the same everywhere \\
+two-fold astigmatism $A_1$ at $0^\circ$ & $\tfrac12 A_1(\theta_x^2-\theta_y^2)$ & $\mathrm{diag}(A_1, -A_1)$, the same everywhere \\
+coma $B_2$, three-fold $A_2$ & cubic & linear in $\vth$ \\
+spherical aberration $C_s$ & $\tfrac14 C_s\theta^4$ & $C_s(\theta^2 I + 2\vth\vth^{\mathsf T})$, zero at the centre \\
+\bottomrule
+\end{tabular}
+\end{center}
+Defocus does not spoil the spherical shape of the wavefront; it changes the sphere's radius. Relative to the
+reference sphere this is a constant $H = C_1 I$.
+
+Figure~\ref{fig:landing} shows this map. Panel (a) is a grid in angle space: circles of constant beam angle and
+radial spokes. Panels (b)--(d) show where the rays on that grid land in the specimen plane. Where $H$ is small,
+neighbouring angles land close together and the mapped circles are bunched; where $H$ is large, they are spread out.
+
+\paragraph{Caustics.} Where $\det H = 0$, a small change of angle does not move the landing point at all, at least
+in one direction. Many rays then land on the same spot: a \textbf{caustic}. For a round $W = \tfrac12 C_1\theta^2 +
+\tfrac14 C_s\theta^4$ the landing point lies on the same spoke at the signed radius $\rho(\theta) = C_1\theta +
+C_s\theta^3$, and $H$ has two eigenvalues:
+\[
+\text{radial: } \frac{d\rho}{d\theta} = C_1 + 3C_s\theta^2, \qquad
+\text{tangential: } \frac{\rho}{\theta} = C_1 + C_s\theta^2 .
+\]
+With $C_s = 20\,\mu$m and $C_1 = -20$\,nm (panels d--f) both vanish somewhere in the aperture:
+\begin{itemize}
+\item at $\theta = 18.3$\,mrad the radial eigenvalue is zero. $\rho(\theta)$ has a turning point there
+(panel e), so all rays near that cone land at almost the same radius, 0.24\,nm: a ring-shaped caustic (orange in
+a, d, e).
+\item at $\theta = 31.6$\,mrad the tangential eigenvalue is zero: $\rho = 0$, the whole cone at that angle lands on
+the axis (dotted in e): a point caustic at the centre.
+\end{itemize}
+If the aperture is filled evenly, the density of landing points is proportional to $1/|\det H|$, which diverges on
+both caustics. Panel (f) shows this density: a bright ring at 0.24\,nm and a bright centre. In a Ronchigram these
+are the bright rings and streaks of a misaligned probe.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/landing.pdf}
+\caption{Where the rays land, $\vx = \nabla W$. Panel (a) is in angle space (beam angles $\vth$, mrad);
+(b)--(d) and (f) are in the film (specimen) plane (landing positions $\vx$, nm); (e) maps one onto the other.
+(a) Beam angles: circles from 5 to 45\,mrad (dark to yellow) and
+radial spokes. (b)--(d) Where the rays of grid (a) land in the specimen plane, each panel on its own scale.
+(b) Defocus with A1: a uniform but anisotropic scaling, since $H$ is constant. (c) $C_s$: the inner circles are bunched
+near the focus ($H\to 0$ at the centre) and spread out towards the edge. (d) $C_s$ with a defocus of $-20$\,nm: the
+mapped circles first grow, then shrink and grow again, so the map folds over itself; the rays at 18.3\,mrad (orange
+dashed in a and d) land on the fold. (e) Signed landing position $x$ against the beam angle $\theta_x$ for case (d). Its turning points
+at $\pm18.3$\,mrad (orange) are the radial caustic: neighbouring angles land at the same position, $\pm0.24$\,nm. It
+crosses zero at $\pm31.6$\,mrad (black, dotted): that whole cone lands on the axis, a point caustic. (f) Density of landing points for case (d), for
+an evenly filled aperture (logarithmic scale): the rays pile up in a bright ring at 0.24\,nm and in the centre, the
+two caustics.}
+\label{fig:landing}
+\end{figure}
+
+\paragraph{Local defocus and local astigmatism.} $H$ is symmetric, so at every beam angle it splits into an isotropic
+part $\tfrac12(\operatorname{tr}H)\,I$ and a traceless part. Locally, every small patch of the cone behaves like a
+lens with its own defocus and its own two-fold astigmatism. The way these local values vary across the aperture is
+what distinguishes the aberration terms: constant for $C_1$ and $A_1$, linear in $\vth$ for $B_2$ and $A_2$,
+quadratic for $C_s$ and $A_3$.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The flat region: a criterion on the value of the phase}
+
+\paragraph{The $\pi/4$ criterion.} A probe is as sharp as diffraction allows if all partial waves reach the focus
+nearly in phase. The criterion used in aberration correction (and by the challenge's score) is
+\begin{equation}
+|\chi(\vth)| \le \frac{\pi}{4}, \qquad\text{i.e.}\qquad |W(\vth)| \le \frac{\lambda}{8},
+\end{equation}
+stricter by a factor of two than Rayleigh's classical quarter-wave limit ($\lambda/4$). The set of angles where it
+holds is the \textbf{flat region}; its radius is the largest useful aperture. A larger flat region allows a larger
+aperture and therefore a smaller probe, $d \approx 0.61\,\lambda/\alpha$. The corrector challenge scores 100 when the
+flat region reaches about 30\,mrad.
+
+\paragraph{Size of the flat region.} For a single term the boundary follows directly:
+\begin{itemize}
+\item defocus or two-fold astigmatism ($W = \tfrac12 C\theta^2$ along a direction with effective defocus $C$):
+$\theta_{\mathrm{flat}} = \sqrt{\lambda / (4|C|)}$. With A1 the effective defocus is $C_1 \pm A_1$ along the two
+principal directions, so the flat region is an \emph{ellipse} with axis ratio $\sqrt{|C_1+A_1| / |C_1-A_1|}$.
+If $|A_1| = |C_1|$ one direction has no defocus at all, and the ellipse opens into a band.
+\item spherical aberration ($W = \tfrac14 C_s\theta^4$): $\theta_{\mathrm{flat}} = (\lambda / 2C_s)^{1/4}$,
+15.8\,mrad for $C_s = 20\,\mu$m at 200\,kV.
+\end{itemize}
+Terms can also compensate each other. A small negative defocus bends the $\theta^4$ curve of $C_s$ down near the
+axis and up again further out (Figure~\ref{fig:phase}): with $C_s = 20\,\mu$m and $C_1 = -5$\,nm the phase stays
+within $\pm\pi/4$ out to 24.6\,mrad instead of 15.8\,mrad. This is the idea behind Scherzer's defocus.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/phase_profiles.pdf}
+\caption{Phase $\chi$ along $\theta_x$ at 200\,kV, in units of $\pi/4$. Left: over the whole aperture. Right: zoom on the
+flat band $|\chi| \le \pi/4$ (grey). Defocus alone ($-20$\,nm) leaves the band at 5.6\,mrad, $C_s$ alone at 15.8\,mrad;
+$C_s$ with a balancing defocus of $-5$\,nm stays inside the band out to 24.6\,mrad.}
+\label{fig:phase}
+\end{figure}
+
+\paragraph{Flat region and $H = 0$ are different criteria.} The flat region is a condition on the \emph{value}
+of $W$, $H=0$ on its \emph{curvature}:
+\begin{center}\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{6.2cm}}
+\toprule
+ & flat region & $H \approx 0$ \\
+\midrule
+condition & $|W| \le \lambda/8$ (value) & second derivatives of $W$ vanish (curvature) \\
+depends on $\lambda$ & yes & no \\
+pure defocus $C_1$ & a small disc around the axis always exists & nowhere: $H = C_1 I$ everywhere \\
+aligned probe ($C_s$ left) & a large disc & near the axis, $H = C_s(\theta^2 I + 2\vth\vth^{\mathsf T})\to 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Even a bowl-shaped $W$ (pure defocus) starts at zero on the axis, so a small flat region always exists, while its
+curvature is the same everywhere. Only for a well-aligned probe, where the low-order terms are gone and the
+remaining $W$ starts with high powers of $\theta$, are $W$ and its curvature small \emph{together} near the axis: then
+the flat region and the region of small $H$ coincide.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The Ronchigram}
+
+\paragraph{What it is.} With the probe on a thin amorphous film, a camera far below the specimen records the
+convergent beam: each camera pixel corresponds to one beam angle $\vth$. That image is the Ronchigram. Its edge is the
+probe-forming aperture.
+
+\paragraph{The geometric picture: a shadow image.} The ray at angle $\vth$ crosses the film at
+$\vx = \nabla W(\vth)$ and picks up the film's transmission there, so the Ronchigram is
+\begin{equation}
+I(\vth) \approx T\bigl(\nabla W(\vth)\bigr),
+\end{equation}
+a shadow image of the film seen through the map of Figure~\ref{fig:landing}. Its local magnification is the inverse
+of $H$:
+\begin{itemize}
+\item $H \approx 0$: a range of angles sees the same film point, infinitely magnified. The Ronchigram is smooth and
+featureless there.
+\item $|H|$ large: neighbouring pixels see distant film points: strong demagnification, fine speckle.
+\item $\det H = 0$: the map folds; rays pile up in the bright rings and streaks typical of misaligned Ronchigrams.
+\end{itemize}
+Where the phase varies by only a fraction of a wave, the geometric picture no longer holds in detail: the partial
+waves interfere and the film's fine structure washes out. That is why a flat region looks flat in the Ronchigram.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/gallery.pdf}
+\caption{Ronchigrams from the TEM-view simulator, 200\,kV, the listed aberrations set directly and all others zero.
+Dashed: $|\chi| = \pi/4$, the edge of the flat region, computed from the settings. Perfect optics: flat everywhere.
+$C_s$ alone: a flat disc of 15.8\,mrad, finer speckle towards the edge. Defocus $-50$\,nm: $H$ is constant,
+the whole Ronchigram is a uniformly magnified shadow image with a tiny flat region (3.5\,mrad). Adding A1 stretches
+the shadow image in one direction. Defocus $-30$\,nm with A1 30\,nm: no defocus along one direction, so the flat
+region is a band and the Ronchigram shows straight fringes along it. $C_s$ with coma $B_2$: the flat region is pushed
+off-centre.}
+\label{fig:gallery}
+\end{figure}
+
+\paragraph{Reading the gallery.} Figure~\ref{fig:gallery} shows the main cases. The perfect probe gives a uniform
+disc: every angle sees the same film point. With $C_s$ alone, the centre is a flat disc whose size matches the
+$\pi/4$ circle, surrounded by speckle that gets finer towards the edge as $H$ grows. With defocus, $H = C_1 I$ is the
+same everywhere, so the Ronchigram is a shadow image with the same magnification everywhere and no visible flat
+centre; the $\pi/4$ disc is only 3.5\,mrad. Aligning a corrector means making the Ronchigram look like the
+top-left panel out to as large an angle as possible.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The high tension}
+
+The accelerating voltage enters through the wavelength alone: $\lambda = 2.51$\,pm at 200\,kV and $4.18$\,pm at
+80\,kV (relativistic). The aberrations themselves are lengths (nm, $\mu$m) and do not change with the voltage.
+Hence:
+\begin{itemize}
+\item \textbf{The ray picture does not change.} $\vx = \nabla W$ and $H$ do not contain $\lambda$: the shadow-image
+distortion, the stretching by A1, the caustics are the same at every voltage.
+\item \textbf{The phase does change.} $\chi = 2\pi W/\lambda$ is smaller at longer wavelength, so the same aberration
+amounts to fewer waves and the flat region grows: by $(\lambda_{80}/\lambda_{200})^{1/2} = 1.29$ for defocus and
+two-fold astigmatism ($3.5 \to 4.6$\,mrad at $-50$\,nm defocus), by only $(\lambda_{80}/\lambda_{200})^{1/4} = 1.14$ for
+$C_s$ ($15.8 \to 18.0$\,mrad at $20\,\mu$m).
+\item \textbf{The probe still gets larger.} The diffraction limit $0.61\,\lambda/\alpha$ grows with $\lambda$
+faster than the flat region does. For a $C_s$-limited probe, $d \approx 0.61\,\lambda/\theta_{\mathrm{flat}}
+\propto \lambda^{3/4} C_s^{1/4}$: with $C_s = 20\,\mu$m, about 97\,pm at 200\,kV and 142\,pm at 80\,kV. A larger
+flat region at low voltage does not make up for the longer wavelength.
+\end{itemize}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/voltage.pdf}
+\caption{The same optics at 200\,kV and 80\,kV (simulator, true settings). The large-scale structure of each pair is
+the same, since the ray map does not depend on $\lambda$; the flat region (dashed, $|\chi| = \pi/4$) is larger at
+80\,kV: 15.8 vs.\ 18.0\,mrad for $C_s = 20\,\mu$m, an ellipse 1.29 times larger for $C_1=-50$\,nm, $A_1 = 20$\,nm.}
+\label{fig:voltage}
+\end{figure}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Summary}
+\begin{itemize}
+\item $W$ is the deviation of the wavefront from the ideal sphere; perfect optics means $W = 0$. The phase is
+$\chi = 2\pi W/\lambda$.
+\item A ray at beam angle $\vth$ lands at $\vx = \nabla W(\vth)$ in the specimen plane.
+\item The Hessian $H = \nabla\nabla W$ is the curvature in excess of the sphere: the Jacobian of the landing map and the
+inverse of the Ronchigram's local magnification. Defocus gives a constant $H$, $C_s$ an $H$ that vanishes at the
+centre, and $\det H = 0$ marks caustics.
+\item The flat region $|\chi| \le \pi/4$ is a criterion on the value of $W$; $H \approx 0$ one on its curvature. They
+coincide only for a well-aligned probe.
+\item The Ronchigram is a shadow image of the film through the map $\vx = \nabla W$; flat where $H\approx 0$, fine
+speckle where $|H|$ is large, bright caustics where $\det H = 0$.
+\item The voltage changes $\lambda$ only: the ray picture stays, the phase and the flat region scale with $\lambda$,
+and the probe gets larger at lower voltage.
+\end{itemize}
+
+\medskip\noindent
+Figures: \code{literature/optics\_basics/make\_figures.py} (schematics computed from $W$; Ronchigrams from the
+TEM-view simulator via \code{temview\_kit}, run with \code{PYTHONPATH} pointing at the kit).
+
+\end{document}
