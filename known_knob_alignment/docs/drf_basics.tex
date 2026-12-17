@@ -953,6 +953,69 @@ used in the end game) does hurt: mean $E$ 3.0 (plain) and 3.9 (robust), scores d
 cold FEG or a monochromator matters for this method too, not only for the final resolution.
 
 %===========================================================================================================
+\section{A realistic microscope: all effects together}
+\label{sec:realistic}
+
+The previous sections tested one effect at a time. Here all of them act together, at 200\,kV and at 30\,kV, as on a
+real instrument with a cold field-emission gun:
+
+\begin{center}\small
+\begin{tabular}{lcc}
+\toprule
+& 200\,kV & 30\,kV \\
+\midrule
+effective source size (FWHM) & 0.7\,\AA & 0.7\,\AA \\
+chromatic defocus spread $\sigma_\Delta$ ($C_c=1.5$\,mm, $\Delta E=0.35$\,eV FWHM) & 1.3\,nm & 7.6\,nm \\
+shot noise & 30\,e/px & 30\,e/px \\
+film phase (rms) & 0.45\,rad & 0.95\,rad \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Test.} Our simulator (\code{coherence\_lowkv/coherence\_sim.py}) with these settings; 10 random seeds per
+voltage, each with its own film and its own starting aberrations drawn like the challenge's; budget 150 images; no knob
+imperfections. At 30\,e/px the method measures about 18\,\% noise per pixel and therefore runs in its robust mode
+(Section~\ref{sec:noise}). The score keeps the challenge's definition with the wavelength of each voltage, so at 30\,kV
+1\,nm of defocus is $0.52\times\pi/4$ (at 200\,kV: $1.43\times\pi/4$). Script and full report:
+\code{method\_comparison/compare\_realistic.py} and \code{realistic\_report.pdf}, which also compares a second method
+not discussed here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{realistic_microscope.png}
+\caption{DRF on a realistic microscope (source 0.7\,\AA, cold-FEG energy spread, 30\,e/px). Top: what the method sees,
+first seed, at the start and for an aligned probe at $C_1=-40$\,nm (end game). Bottom left: score per seed.
+Bottom right: phase error within 30\,mrad before and after, per seed. The starting errors are smaller at 30\,kV because
+$\pi/4$ is a longer path difference there.}
+\label{fig:realistic}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{rcccccc}
+\toprule
+kV & mean score & median & min & aligned ($\ge75$) & final $E$: mean (range) & images \\
+\midrule
+200 & 100 & 100 & 100 & 10/10 & 0.85 (0.53--1.15) & 44 \\
+30 & 90.6 & 92.5 & 78 & 10/10 & 1.74 (0.35--2.51) & 44--56 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Results.} At 200\,kV the method scores 100 on every seed with 44 images, as with noise alone
+(Section~\ref{sec:noise}); the source size and energy spread change nothing. The residual is spread evenly over $C_1$, $A_1$,
+$B_2$ and $A_2$ (median $\lesssim0.35\times\pi/4$ each). At 30\,kV it aligns every seed (scores 78--100) but reaches 100
+only on two. What is left is almost entirely defocus: 2--5\,nm of $C_1$ with a random sign (median $1.6\times\pi/4$), while
+the astigmatisms stay as small as at 200\,kV. The end game measures $C_1$ from the speckle motion at $\pm40$\,nm extra
+defocus; a strongly scattering film (Section~\ref{sec:lowkv}) and a 7.6\,nm chromatic spread presumably make that
+measurement less precise. Which of the two dominates was not separated in these runs.
+
+\begin{keypoint}
+On a realistic 200\,kV microscope (finite source, cold-FEG energy spread, 30\,e/px) the method is as good as in the ideal
+simulator: score 100 on every seed, 44 images. At 30\,kV it still aligns every seed (mean 90.6); the remaining error is a
+few nanometres of defocus.
+\end{keypoint}
+
+%===========================================================================================================
 \section{Summary}
 
 \begin{itemize}[itemsep=2pt]
@@ -965,6 +1028,9 @@ cold FEG or a monochromator matters for this method too, not only for the final 
   switch it already fails at 100 electrons per pixel, because a $0.3$\,nm nudge changes the image less than the noise.
 \item Fewer pixels (Section~\ref{sec:pixels}): binned down to $64\times64$ (30 pixels across the aperture radius) it
   still scores 100 on every seed, with 30--42 images. At $42\times42$ one seed of 12 fails, at $32\times32$ eleven.
+\item On a realistic microscope (Section~\ref{sec:realistic}: 0.7\,\AA{} source, cold-FEG energy spread, 30\,e/px, our
+  simulator) it scores 100 on all 10 seeds at 200\,kV with 44 images. At 30\,kV it aligns all 10 (mean 90.6); a few
+  nanometres of defocus remain.
 \item Larger apertures (Section~\ref{sec:aperture}, our simulator, 256 pixels): as submitted it works up to 75\,mrad and
   fails from 90\,mrad on, because the unresolved outer region dominates the fit. With the fit restricted to 45\,mrad it
   scores 100 on every case up to 150\,mrad.
