@@ -1,11 +1,11 @@
-"""Figures and numbers for the local-shift-fit report (report.tex).
+"""Figures and numbers for the DPC report (report.tex).
 
-Runs the unchanged method (corrector_shift_fit.align_corrector) on the TEM-view simulator and records what it does
+Runs the unchanged method (corrector_dpc.align_corrector) on the TEM-view simulator and records what it does
 through hooks: the acquired images, the inputs and outputs of every fit, and after every iteration the score of the
 true optics (score/reveal are used here for the report only; the submission never sees them).
 
     source ../.venv/bin/activate
-    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python local_shift_fit/report/make_figures.py
+    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python dpc/report/make_figures.py
 """
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ import temview_kit as tk
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE.parent))
-import corrector_shift_fit as csf  # noqa: E402
+import corrector_dpc as csf  # noqa: E402
 
 FIG = HERE / "figures"
 FIG.mkdir(exist_ok=True)
@@ -273,7 +273,7 @@ def fig_convergence(recs):
 
 
 def fig_eval500():
-    d = json.load(open(ROOT / "eval500_results.json"))["solutions"]["local_shift_fit"]
+    d = json.load(open(ROOT / "eval500_results.json"))["solutions"]["local_shift_fit"]  # stored under the method's old name
     used = np.array([e["used"] for e in d["episodes_detail"]])
     fig, ax = plt.subplots(figsize=(4.2, 2.2))
     vals, counts = np.unique(used, return_counts=True)

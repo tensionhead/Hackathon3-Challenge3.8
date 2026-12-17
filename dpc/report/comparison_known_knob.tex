@@ -18,7 +18,7 @@
 \newcommand{\vg}{\mathbf{g}}
 \setlist{itemsep=2pt,topsep=4pt}
 
-\title{Known-knob vs.\ local shift fit:\\ how the two corrector alignments work}
+\title{Known-knob vs.\ Differential Patch Correlation:\\ how the two corrector alignments work}
 \author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
 \date{17 December 2026}
 
@@ -31,15 +31,15 @@ Both methods rest on the same physics and the same strategy. The Ronchigram is a
 by the gradient of the aberration function. Both nudge known knobs, eliminate the unknown film, and solve one linear
 least-squares problem for all ten coefficients. They differ in \emph{what} they measure and \emph{how} it becomes
 an equation. Both get their information from the local Hessian $H$ of the aberration function. Known-knob reads tiny
-intensity changes at every pixel and uses $H$ at each pixel, to first order in the knob step. Local shift fit tracks
+intensity changes at every pixel and uses $H$ at each pixel, to first order in the knob step. Differential Patch Correlation (DPC) tracks
 where the same film patch appears after large symmetric knob steps and uses differences of the gradient $\nabla W$
 between the two positions, i.e.\ $H$ integrated exactly along the measured displacement, so its equation holds for any
-step size. Known-knob is cheaper in acquisitions; local shift fit avoids small, precise knob steps.
+step size. Known-knob is cheaper in acquisitions; DPC avoids small, precise knob steps.
 
 \medskip\noindent
 Sources: \code{known\_knob\_alignment/docs/known\_knob\_explained.tex} and
 \code{known\_knob\_alignment/my\_submission.py} for known-knob; \code{local\_shift\_fit/report/report.pdf} and
-\code{local\_shift\_fit/corrector\_shift\_fit.py} for local shift fit.
+\code{dpc/corrector\_dpc.py} for DPC.
 
 %-----------------------------------------------------------------------------------------------------------
 \section{The common ground}
@@ -125,7 +125,7 @@ A3 & $\tfrac14\mathrm{Re}(A_3\bar\omega^4)$ & quadratic in $\vth$ \\
 At a single point, $H$ has only three numbers. The ten coefficients are separated by how $H$ \emph{varies} across
 the aperture: C1 and A1 give an $H$ that is the same everywhere, B2 and A2 make it vary linearly with angle, C3 and
 A3 quadratically. Both methods fit the ten coefficients to the whole field $H(\vth)$, measured at thousands of pixels
-(known-knob) or hundreds of patches (local shift fit).
+(known-knob) or hundreds of patches (DPC).
 
 \subsection{Why both methods nudge exactly C1, A1$_x$ and A1$_y$}
 Both methods use the same three probe knobs: defocus and two-fold astigmatism at $0^\circ$ and $45^\circ$
@@ -166,7 +166,7 @@ The two methods use these pushes in different ways:
 \item \textbf{Known-knob} needs them to span the plane in step~1: three equations
 $\partial I/\partial p_j = \vG_j\cdot\mathbf{w}$ per pixel determine the two-component film gradient $\mathbf{w}$.
 $H$ then enters in step~2 as $\nabla_{\vth} I = H\,\mathbf{w}$.
-\item \textbf{Local shift fit} watches the response to each push directly: a known push $2\vg$ on the film appears
+\item \textbf{DPC} watches the response to each push directly: a known push $2\vg$ on the film appears
 as a measured shift $\Delta\vth \approx -2H^{-1}\vg$ on the Ronchigram. Three pushes in independent directions give
 up to six numbers per patch for the three entries of $H$.
 \end{itemize}
@@ -232,9 +232,9 @@ to larger, two-sided steps when it is high.
 \end{itemize}
 
 %-----------------------------------------------------------------------------------------------------------
-\section{Local shift fit: tracking film patches}
+\section{DPC: tracking film patches}
 
-Local shift fit nudges C1 by $\pm15$\,nm and A1 by $\pm10$\,nm at $0^\circ$ and at $45^\circ$. These steps move
+DPC nudges C1 by $\pm15$\,nm and A1 by $\pm10$\,nm at $0^\circ$ and at $45^\circ$. These steps move
 film features by up to about 20 pixels. For each perturbation it takes one image at $-\delta$ and one at $+\delta$,
 and cross-correlates $48\times48$-pixel windows of the two to find \emph{where the same film feature appears} in each.
 
@@ -293,7 +293,7 @@ Both methods therefore determine the Hessian field $H(\vth)$ of the shadow map a
 coefficients to it:
 \begin{itemize}
 \item \textbf{Known-knob} reaches $H$ \emph{indirectly}, through intensity derivatives, to first order in the step.
-\item \textbf{Local shift fit} reaches it \emph{directly}, from measured displacements, and fits the exact
+\item \textbf{DPC} reaches it \emph{directly}, from measured displacements, and fits the exact
 gradient difference \eqref{eq:lsfdiff}, i.e.\ $H$ integrated along each measured step, rather than its
 linearisation \eqref{eq:lin}.
 \end{itemize}
@@ -305,7 +305,7 @@ linearisation \eqref{eq:lin}.
 \renewcommand{\arraystretch}{1.25}
 \begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.9cm}>{\raggedright\arraybackslash}p{5.9cm}}
 \toprule
- & known-knob & local shift fit \\
+ & known-knob & DPC \\
 \midrule
 measures & intensity derivatives at every pixel & patch displacements, $\sim$300 patches per perturbation \\
 equation uses & $H$ at each pixel (first order in the step) & $H$ integrated along the measured step: $\nabla W$ differences (exact) \\
@@ -320,15 +320,14 @@ main assumption & first-order Taylor expansion in the step & each patch moves ri
 \end{tabular}
 \end{center}
 
-\paragraph{In short.} Known-knob is cheaper in acquisitions, but it relies on small and precise knob steps. Local
-shift fit spends about twice the acquisitions on large, symmetric steps that should be less sensitive to how
+\paragraph{In short.} Known-knob is cheaper in acquisitions, but it relies on small and precise knob steps. DPC spends about twice the acquisitions on large, symmetric steps that should be less sensitive to how
 precisely the knobs move.
 
 \paragraph{What is measured and what is not.} On 500 random seeds under hackathon conditions
 (\code{eval500\_report.pdf}) both methods average a score of 100: known-knob with 26.4 acquisitions (one episode
-at 98), local shift fit with 50.1 (all 500 at 100). Known-knob's sensitivity to knob errors is measured
+at 98), DPC with 50.1 (all 500 at 100). Known-knob's sensitivity to knob errors is measured
 (\code{stress\_test/}): plain known-knob collapses under hysteresis, jitter and drift, and its robust variant keeps
-a mean score of 40--100 depending on the condition (10 seeds). Local shift fit has not yet been run through the same stress test, so its
+a mean score of 40--100 depending on the condition (10 seeds). DPC has not yet been run through the same stress test, so its
 robustness to knob errors in the table above is an expectation from the step sizes, not a result.
 
 \end{document}

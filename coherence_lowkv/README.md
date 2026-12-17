@@ -16,7 +16,7 @@ It is used by
 
 * `coherence_sim.py test ...`: known-knob plain vs robust → `coherence_results[_30kV].json`, `tab_coherence*.tex`
 * `coherence_sim.py figure`: `coherence_effects.png`
-* `method_comparison/compare_realistic.py`: known_knob_robust vs corrector_shift_fit on a "realistic"
+* `method_comparison/compare_realistic.py`: known_knob_robust vs DPC (`dpc/corrector_dpc.py`) on a "realistic"
   microscope (source + chromatic spread + Poisson noise), 200 and 30 kV
 * `method_comparison/make_ronchigram_figure.py`: Ronchigrams for each condition
 * `method_comparison/compare_tem_view_ronchigram.py`: check of the coherent case against TEM-view itself

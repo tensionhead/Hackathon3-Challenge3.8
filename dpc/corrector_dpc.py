@@ -1,6 +1,6 @@
-"""Corrector-Ronchigram alignment by local shift analysis (challenge 2, corrector-ronch).
+"""Corrector-Ronchigram alignment by Differential Patch Correlation (DPC; challenge 2, corrector-ronch).
 
-The method itself; `submission.py` next to this file is the thin entry point for evaluate.py.
+Patches of Ronchigrams taken at +/- knob perturbations are cross-correlated; their shifts give the aberrations.
 
 Physics
 -------

@@ -15,7 +15,7 @@
 \newcommand{\bw}{\bar w}
 \setlist{itemsep=2pt,topsep=4pt}
 
-\title{Corrector alignment by local shift fitting:\\ how the \code{local\_shift\_fit} method works}
+\title{Corrector alignment by Differential Patch Correlation:\\ how the DPC method works}
 \author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
 \date{17 December 2026}
 
@@ -303,14 +303,14 @@ scale). Right: radius of the flat Ronchigram centre; the dashed line is the 30\,
 \end{figure}
 
 \paragraph{500 seeds.} The 500-seed comparison (\code{eval500\_report.pdf}, official \code{evaluate.py}, random seeds
-1000--999999) gave local shift fit a score of 100 on all 500 episodes, using 50.1 acquisitions on average (at most 72)
+1000--999999) gave DPC a score of 100 on all 500 episodes, using 50.1 acquisitions on average (at most 72)
 and 18.7\,s on average (on a shared machine). Figure~\ref{fig:eval} shows how many iterations the episodes needed.
 Known-knob alignment, the other solution in the repository, also averages 100 with fewer acquisitions (26.4), but had
 one episode at 98. Ronchigram shift search averaged 80.
 
 \begin{figure}[h]
 \centering\includegraphics[width=0.6\textwidth]{figures/eval500_used.pdf}
-\caption{Acquisitions used by local shift fit on 500 random seeds; each bar is a number of iterations
+\caption{Acquisitions used by DPC on 500 random seeds; each bar is a number of iterations
 (12 acquisitions each). All 500 episodes scored 100.}
 \label{fig:eval}
 \end{figure}
@@ -371,8 +371,8 @@ function in \code{corrector\_shift\_fit.py} & role \\
 \begin{verbatim}
 source ../.venv/bin/activate
 PYTHONPATH=../TEM-view-hackathon-2026-main/kit \
-    python local_shift_fit/report/make_figures.py
-cd local_shift_fit/report && latexmk -pdf report.tex
+    python dpc/report/make_figures.py
+cd dpc/report && latexmk -pdf report.tex
 \end{verbatim}
 
 \end{document}

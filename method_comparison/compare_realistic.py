@@ -1,4 +1,4 @@
-"""known_knob_robust vs corrector_shift_fit on the corrector task with a realistic (partially coherent, noisy) probe.
+"""known_knob_robust vs DPC (Differential Patch Correlation) on the corrector task with a realistic (partially coherent, noisy) probe.
 
 TEM-view's Ronchigram is fully coherent and only offers 80/200/300 kV, so this uses the stand-alone simulator
 coherence_lowkv/coherence_sim.py (same geometry as TEM-view, own random film and random hidden
@@ -28,9 +28,9 @@ import numpy as np  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "coherence_lowkv"))
-sys.path.insert(0, str(ROOT / "local_shift_fit"))
+sys.path.insert(0, str(ROOT / "dpc"))
 import coherence_sim as cs  # noqa: E402  (also imports known_knob_alignment/my_submission.py as `my_submission`)
-import corrector_shift_fit as csf  # noqa: E402
+import corrector_dpc as csf  # noqa: E402
 
 BUDGET = 150
 MICROSCOPES = {
@@ -61,7 +61,7 @@ def _known_knob_robust():
 
 METHODS = {
     "known_knob_robust": _known_knob_robust,
-    "corrector_shift_fit": lambda: (lambda tem: csf.align_corrector(
+    "dpc": lambda: (lambda tem: csf.align_corrector(
         tem, {"id": "corrector-ronch", "budget": BUDGET, "target": {"aperture_mrad": 45, "flat_mrad": 30}})),
 }
 _optics = {}

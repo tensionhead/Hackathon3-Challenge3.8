@@ -21,15 +21,15 @@ main = json.loads((HERE / "realistic_results.json").read_text())
 fix_path = HERE / "realistic_results_shiftfit_lamfix_30kV.json"
 rows = [dict(r) for r in main["rows"]]
 for r in rows:  # the main run used the old stop rule (200 kV wavelength); at 200 kV that is the correct one
-    if r["method"] == "corrector_shift_fit":
+    if r["method"] in ("corrector_shift_fit", "dpc"):  # stored results use the old name
         r["method"] = "shift_fit_old" if r["kv"] == 30 else "shift_fit"
 if fix_path.exists():
     rows += [dict(r, method="shift_fit") for r in json.loads(fix_path.read_text())["rows"]]
 
-LABEL = {"known_knob_robust": "known\\_knob\\_robust", "shift_fit": "corrector\\_shift\\_fit",
-         "shift_fit_old": "corrector\\_shift\\_fit (old stop rule)"}
-PLOT_LABEL = {"known_knob_robust": "known_knob\nrobust", "shift_fit": "corrector_shift\nfit",
-              "shift_fit_old": "corrector_shift\nfit (old stop)"}
+LABEL = {"known_knob_robust": "known\\_knob\\_robust", "shift_fit": "DPC",
+         "shift_fit_old": "DPC (old stop rule)"}
+PLOT_LABEL = {"known_knob_robust": "known_knob\nrobust", "shift_fit": "DPC",
+              "shift_fit_old": "DPC\n(old stop)"}
 COLOR = {"known_knob_robust": "#257de0", "shift_fit": "#f47230", "shift_fit_old": "#00b894"}
 ORDER = {200: ["known_knob_robust", "shift_fit"], 30: ["known_knob_robust", "shift_fit", "shift_fit_old"]}
 SHOW = {200: ["known_knob_robust", "shift_fit"], 30: ["known_knob_robust", "shift_fit"]}  # figure, per-seed table
@@ -102,7 +102,7 @@ seeds = main["seeds"]
 cols = [(kv, m) for kv in (200, 30) for m in SHOW[kv] if sel(kv, m)]
 per_seed = ["\\begin{tabular}{r" + "r" * len(cols) + "}", "\\toprule",
             "& " + " & ".join(f"\\multicolumn{{1}}{{c}}{{{kv} kV}}" for kv, m in cols) + " \\\\",
-            "seed & " + " & ".join({"known_knob_robust": "KK", "shift_fit": "SF", "shift_fit_old": "SF old"}[m]
+            "seed & " + " & ".join({"known_knob_robust": "KK", "shift_fit": "DPC", "shift_fit_old": "DPC old"}[m]
                                    for kv, m in cols) + " \\\\", "\\midrule"]
 for s in seeds:
     cells = []
