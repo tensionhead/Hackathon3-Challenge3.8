@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+\title{known\_knob\_robust vs corrector\_shift\_fit on a realistic microscope:\\
+noise, finite source and chromatic defocus at 200 kV and 30 kV}
+\author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
+\date{17 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Summary.}
+We compared the two corrector tuners on 10 random seeds per voltage. The microscope has Poisson noise
+(30 electrons per pixel), a finite effective source (0.7\,\AA{} FWHM) and the chromatic defocus spread of a cold field-emission gun.
+The knobs are perfect: this is not a stress test.
+At 200\,kV both methods align every seed. known\_knob\_robust scores 100 on all of them with 44 acquisitions;
+corrector\_shift\_fit averages 99.1 (minimum 97) with 72.
+At 30\,kV the chromatic spread is about six times larger and the film is a strong phase object. known\_knob\_robust
+still aligns all 10 seeds (mean 90.6, minimum 78, 44--56 acquisitions). corrector\_shift\_fit aligns only 2 of 10
+(mean 41.5, minimum 4) and always runs to its iteration limit.
+Correcting the wavelength used in corrector\_shift\_fit's stop rule changes nothing, because that rule is never reached.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Setup}
+
+\paragraph{Simulator.}
+TEM-view's Ronchigram is fully coherent and offers only 80, 200 and 300\,kV. So we used the standalone
+simulator \code{literature/known\_knob\_notes/coherence\_sim.py}, documented in the README next to it.
+Its coherent core is ported from TEM-view (\code{js/techniques.js}, \textcopyright{} 2026 Roberto dos Reis,
+PolyForm Noncommercial License 1.0.0): a 512$^2$ grid, sampling $\lambda/(2\cdot 65\,\text{mrad})$, a 45\,mrad aperture,
+probe $\times$ phase film, and a 256$^2$ detector over $\pm1.08\times$ the aperture.
+We added three things:
+\begin{itemize}
+  \item an incoherent sum over source points ($4\times4$ Gauss--Hermite probe shifts) and over defocus offsets
+        (5 Gauss--Hermite nodes);
+  \item the relativistic wavelength, with the film phase scaled by the interaction constant: 0.45\,rad rms at
+        200\,kV, 0.95\,rad at 30\,kV;
+  \item Poisson noise.
+\end{itemize}
+Each seed draws its own film and its own hidden misalignment, with the same distribution as TEM-view's task.
+
+\paragraph{Check against TEM-view.}
+For the coherent case at 200\,kV we compared aligned Ronchigrams with TEM-view itself, run headless through
+its Python package (Fig.~\ref{fig:tv}). The radial power spectra (speckle size) overlap over six decades. The
+contrast at $C_1=\pm40$\,nm differs by about 8\,\% (0.51 vs 0.55), and the aligned probe gives the same flat disc.
+The films are different realisations, so the individual speckles differ
+(details in \code{method\_comparison/README\_ronchigram\_comparison.md}).
+
+\paragraph{Microscope.}\leavevmode\nopagebreak
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& 200\,kV & 30\,kV \\
+\midrule
+wavelength & 2.508\,pm & 6.979\,pm \\
+chromatic defocus $\sigma_{C_1}$ (cold FEG, $C_c=1.5$\,mm, $\Delta E=0.35$\,eV FWHM) & 1.3\,nm & 7.6\,nm \\
+effective source size (FWHM) & 0.7\,\AA & 0.7\,\AA \\
+dose & 30\,e/px & 30\,e/px \\
+film phase (rms) & 0.45\,rad & 0.95\,rad \\
+\bottomrule
+\end{tabular}
+\end{center}
+Fig.~\ref{fig:ronch} shows how each effect changes the Ronchigram. At 200\,kV the coherence effects are mild:
+the contrast of an aligned probe at $C_1=-40$\,nm falls from 0.56 to 0.50. At 30\,kV the chromatic blur dominates
+and the contrast falls from 0.88 to 0.54.
+
+\paragraph{Methods.} Both are run unchanged.
+\begin{itemize}
+  \item \code{known\_knob\_robust}: \code{known\_knob\_alignment/my\_submission.py} with its noisy branch forced on
+        (two-sided 1\,nm knob steps, more smoothing, averaging), as in \code{stress\_test/known\_knob\_robust.py}.
+  \item \code{corrector\_shift\_fit}: \code{local\_shift\_fit/corrector\_shift\_fit.py}. It measures local patch
+        shifts under $\pm$ defocus and $\pm$ two-fold astigmatism perturbations around a $\pm150$\,nm defocus bias.
+        Each iteration takes 12 acquisitions, with at most 6 iterations. It stops when the predicted correction falls
+        below $0.25\times\pi/4$ at 30\,mrad.
+\end{itemize}
+Its stop rule originally used the 200\,kV wavelength at every voltage. For this report it was changed to read
+\code{wavelength\_pm} from the microscope, and the 30\,kV runs were repeated with the change.
+
+\paragraph{Score.} As in TEM-view: $E$ is the largest $|\chi|$ inside 30\,mrad, in units of $\pi/4$, using the wavelength
+of that voltage (24 radii $\times$ 72 angles). The score is 100 if $E\le1$, otherwise
+$\operatorname{round}(100\,e^{-((E-1)/3)^2})$. TEM-view calls a score of 75 or more ``aligned''.
+The budget is 150 acquisitions. There is no time limit, because the partial-coherence simulator itself takes
+3--7\,s per image.
+
+\paragraph{Seeds.} 10 seeds drawn from \code{numpy.random.default\_rng(20261217)}, the same for both
+methods and both voltages: \code{\input{seeds_inline.tex}}.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Results}
+
+\begin{table}[h]
+\centering\small
+\input{tab_summary.tex}
+\caption{Scores over 10 seeds. ``aligned'': score $\ge 75$. $E$: final phase error in $\pi/4$.
+s/episode is the wall time with 8 episodes running in parallel.}
+\label{tab:summary}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{realistic_scores.png}
+\caption{Score per seed; the black bar is the median. The dotted line is TEM-view's ``aligned'' threshold.}
+\label{fig:scores}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\input{tab_terms.tex}
+\caption{What is left: the median over seeds of each residual aberration's phase at 30\,mrad, alone, in units of
+$\pi/4$. At 30\,kV, 1\,nm of $C_1$ is $0.52\times\pi/4$; at 200\,kV it is $1.43\times\pi/4$.}
+\label{tab:terms}
+\end{table}
+
+\paragraph{200 kV.} Both methods align every seed. known\_knob\_robust ends with smaller residuals ($E=0.85$ vs 1.11)
+and uses 44 acquisitions on every seed, against 72 for corrector\_shift\_fit. In both cases the residual is spread over $C_1$,
+$A_1$, $B_2$ and $A_2$, each $\lesssim 0.35\times\pi/4$.
+
+\paragraph{30 kV.} known\_knob\_robust aligns all seeds but rarely reaches 100.
+Its residual is almost entirely defocus: 2--5\,nm of $C_1$, with a random sign from seed to seed
+($1.6\times\pi/4$ median), while $A_1$, $A_2$ and $A_3$ stay as small as at 200\,kV.
+Its last step measures $C_1$ from the speckle motion at $\pm40$\,nm added defocus. With a 7.6\,nm rms chromatic
+spread and a strong-phase film, this measurement is presumably less precise.
+corrector\_shift\_fit leaves residuals of about $1\times\pi/4$ in $A_1$, $B_2$ and $A_2$ in addition to $C_1$.
+On every seed it uses all 6 iterations (72 acquisitions), so its corrections never shrink below the threshold;
+its patch tracking does not converge on these Ronchigrams.
+
+\paragraph{Stop rule.} With the correct wavelength the 30\,kV results are identical, seed by seed, to the
+runs with the 200\,kV value (Table~\ref{tab:summary}). The change only matters when the method actually converges.
+At 30\,kV the same predicted correction gives $2.8\times$ less phase, so the method would stop earlier.
+
+\begin{table}[h]
+\centering\small
+\input{tab_seeds.tex}
+\caption{Score (acquisitions) per seed. KK: known\_knob\_robust. SF: corrector\_shift\_fit with the corrected stop rule
+(at 30\,kV identical to the old rule).}
+\end{table}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Limitations}
+\begin{itemize}
+  \item One microscope configuration per voltage: a cold FEG, a 0.7\,\AA{} source and 30\,e/px. A Schottky gun would
+        give $\sigma_{C_1}\approx 5$\,nm at 200\,kV and $\approx 31$\,nm at 30\,kV, which has not been tested here.
+  \item Single-slice phase film; no detector MTF, read noise or inelastic background. Only defocus is spread
+        chromatically.
+  \item Perfect knobs, no drift. Knob imperfections are covered by the separate stress test
+        (\code{stress\_test/}), where known\_knob\_robust was also the more tolerant variant.
+  \item 10 seeds per cell. The 200\,kV difference (100 vs 99.1) is small. The 30\,kV difference
+        (10/10 vs 2/10 aligned) is large compared with the spread between seeds.
+  \item Both methods were developed on TEM-view at 200\,kV; neither was tuned for 30\,kV.
+\end{itemize}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Reproduce}
+\noindent From the repository root, with \code{P=.venv/bin/python} and \code{M=method\_comparison}:
+{\footnotesize
+\begin{verbatim}
+$P $M/compare_realistic.py --seeds 10 --dose 30 --jobs 8
+$P $M/compare_realistic.py --seeds 10 --dose 30 --jobs 8 --kv 30 --methods corrector_shift_fit \
+     --out $M/realistic_results_shiftfit_lamfix_30kV.json
+$P $M/make_ronchigram_figure.py
+$P $M/compare_tem_view_ronchigram.py     # needs Node 20 and the temview package
+$P $M/make_report.py                     # tables, score figure, this PDF
+\end{verbatim}}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{ronchigrams_conditions.png}
+\caption{Ronchigrams of the first seed for each condition: a misaligned start and an aligned probe with
+$C_1=-40$\,nm, at 200\,kV (top) and 30\,kV (bottom). The columns build up to the realistic microscope used in this comparison.}
+\label{fig:ronch}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=\linewidth]{ronchigram_temview_vs_ours_200kV.png}
+\caption{Check of the simulator: aligned coherent Ronchigrams at 200\,kV from TEM-view (top) and
+\code{coherence\_sim.py} (middle) at $C_1=-40$, 0 and $+40$\,nm, with radial power spectra and the contrast near the aperture edge.}
+\label{fig:tv}
+\end{figure}
+
+\end{document}

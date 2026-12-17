@@ -1,0 +1,49 @@
+seeds: [1997546381, 218629499, 797906850, 902393421, 1415907271, 1956850848, 1841603112, 305154232, 1842433467, 971081196]
+microscopes: {200: {'kv': 200, 'source_fwhm_A': 0.7, 'chrom_sigma_nm': 1.3}, 30: {'kv': 30, 'source_fwhm_A': 0.7, 'chrom_sigma_nm': 7.64}} dose 30.0 e/px
+ 30 kV seed  797906850 known_knob_robust    E   2.05 score  88 used  44  281.6s 
+ 30 kV seed  218629499 known_knob_robust    E   1.89 score  92 used  44  299.1s 
+ 30 kV seed 1997546381 known_knob_robust    E   1.82 score  93 used  56  367.3s 
+ 30 kV seed  902393421 known_knob_robust    E   1.80 score  93 used  56  375.7s 
+ 30 kV seed  797906850 corrector_shift_fit  E   4.90 score  19 used  72  490.9s 
+ 30 kV seed 1997546381 corrector_shift_fit  E   6.41 score   4 used  72  494.5s 
+ 30 kV seed  902393421 corrector_shift_fit  E   1.30 score  99 used  72  494.7s 
+ 30 kV seed  218629499 corrector_shift_fit  E   2.47 score  79 used  72  506.0s 
+ 30 kV seed 1415907271 known_knob_robust    E   2.21 score  85 used  44  265.7s 
+ 30 kV seed 1956850848 known_knob_robust    E   0.35 score 100 used  56  329.5s 
+ 30 kV seed 1415907271 corrector_shift_fit  E   3.24 score  57 used  72  448.0s 
+ 30 kV seed 1841603112 known_knob_robust    E   1.49 score  97 used  44  270.1s 
+ 30 kV seed 1842433467 known_knob_robust    E   2.40 score  80 used  44  271.0s 
+ 30 kV seed 1956850848 corrector_shift_fit  E   5.86 score   7 used  72  455.2s 
+ 30 kV seed  305154232 known_knob_robust    E   2.51 score  78 used  56  360.4s 
+ 30 kV seed 1841603112 corrector_shift_fit  E   3.91 score  39 used  72  466.1s 
+ 30 kV seed  305154232 corrector_shift_fit  E   4.68 score  22 used  72  470.2s 
+ 30 kV seed  971081196 known_knob_robust    E   0.93 score 100 used  44  281.5s 
+200 kV seed 1997546381 known_knob_robust    E   0.62 score 100 used  44  282.3s 
+200 kV seed  218629499 known_knob_robust    E   0.76 score 100 used  44  284.8s 
+ 30 kV seed 1842433467 corrector_shift_fit  E   3.26 score  57 used  72  474.0s 
+ 30 kV seed  971081196 corrector_shift_fit  E   4.22 score  32 used  72  477.3s 
+200 kV seed  797906850 known_knob_robust    E   1.15 score 100 used  44  294.7s 
+200 kV seed 1997546381 corrector_shift_fit  E   1.30 score  99 used  72  480.0s 
+200 kV seed  902393421 known_knob_robust    E   0.67 score 100 used  44  308.8s 
+200 kV seed  218629499 corrector_shift_fit  E   1.50 score  97 used  72  505.7s 
+200 kV seed 1415907271 known_knob_robust    E   1.04 score 100 used  44  301.5s 
+200 kV seed  797906850 corrector_shift_fit  E   0.92 score 100 used  72  499.3s 
+200 kV seed 1956850848 known_knob_robust    E   0.79 score 100 used  44  296.3s 
+200 kV seed  902393421 corrector_shift_fit  E   1.35 score  99 used  72  501.6s 
+200 kV seed 1841603112 known_knob_robust    E   0.53 score 100 used  44  283.0s 
+200 kV seed 1415907271 corrector_shift_fit  E   0.88 score 100 used  72  488.6s 
+200 kV seed  305154232 known_knob_robust    E   0.88 score 100 used  44  292.6s 
+200 kV seed 1956850848 corrector_shift_fit  E   0.88 score 100 used  72  477.3s 
+200 kV seed 1842433467 known_knob_robust    E   0.88 score 100 used  44  276.2s 
+200 kV seed 1841603112 corrector_shift_fit  E   1.56 score  97 used  72  437.1s 
+200 kV seed  971081196 known_knob_robust    E   1.14 score 100 used  44  219.9s 
+200 kV seed  305154232 corrector_shift_fit  E   0.79 score 100 used  72  422.3s 
+200 kV seed 1842433467 corrector_shift_fit  E   1.23 score  99 used  72  340.0s 
+200 kV seed  971081196 corrector_shift_fit  E   0.67 score 100 used  72  275.9s 
+
+summary (dose 30 e/px, source 0.7 A, cold-FEG chromatic spread)
+  kV method                 mean median  min  E mean      acq   s/ep fails
+ 200 known_knob_robust     100.0  100.0  100    0.85  44-44    284.0 0
+ 200 corrector_shift_fit    99.1   99.5   97    1.11  72-72    442.8 0
+  30 known_knob_robust      90.6   92.5   78    1.74  44-56    310.2 0
+  30 corrector_shift_fit    41.5   35.5    4    4.03  72-72    477.7 0

@@ -1,0 +1,24 @@
+{
+ "TEM-view C1=-40": {
+  "contrast": 0.5070301938152051,
+  "mean_freq_per_mrad": 0.07534058136658771
+ },
+ "TEM-view C1=+0": {
+  "contrast": 0.1382672984111846
+ },
+ "TEM-view C1=+40": {
+  "contrast": 0.5067656715668026,
+  "mean_freq_per_mrad": 0.07597561297234467
+ },
+ "coherence_sim C1=-40": {
+  "contrast": 0.5500873015242916,
+  "mean_freq_per_mrad": 0.0737054915110731
+ },
+ "coherence_sim C1=+0": {
+  "contrast": 0.11969786394110465
+ },
+ "coherence_sim C1=+40": {
+  "contrast": 0.555293045340638,
+  "mean_freq_per_mrad": 0.07469622505152615
+ }
+}
