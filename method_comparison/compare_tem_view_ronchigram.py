@@ -18,7 +18,7 @@ import numpy as np  # noqa: E402
 import temview as tv  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[0] / "known_knob_alignment" / "docs"))
+sys.path.insert(0, str(HERE.parents[0] / "coherence_lowkv"))
 import coherence_sim as cs  # noqa: E402
 
 C1S = (-40.0, 0.0, 40.0)

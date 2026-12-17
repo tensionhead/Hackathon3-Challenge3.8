@@ -1,7 +1,7 @@
 """known_knob_robust vs corrector_shift_fit on the corrector task with a realistic (partially coherent, noisy) probe.
 
 TEM-view's Ronchigram is fully coherent and only offers 80/200/300 kV, so this uses the stand-alone simulator
-known_knob_alignment/docs/coherence_sim.py (same geometry as TEM-view, own random film and random hidden
+coherence_lowkv/coherence_sim.py (same geometry as TEM-view, own random film and random hidden
 aberrations per seed, same distribution as TEM-view's corrector-ronch). No knob imperfections (no stress test).
 
 Microscope ("realistic", both voltages): cold FEG, Cc = 1.5 mm, dE = 0.35 eV FWHM -> chromatic defocus sigma
@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT / "known_knob_alignment" / "docs"))
+sys.path.insert(0, str(ROOT / "coherence_lowkv"))
 sys.path.insert(0, str(ROOT / "local_shift_fit"))
 import coherence_sim as cs  # noqa: E402  (also imports known_knob_alignment/my_submission.py as `my_submission`)
 import corrector_shift_fit as csf  # noqa: E402

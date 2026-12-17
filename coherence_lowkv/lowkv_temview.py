@@ -1,7 +1,7 @@
 """Known-knob (plain and robust) on TEM-view's corrector task at another voltage, through the scorer's sealed
 microscope. TEM-view offers 80, 200 and 300 kV; the Ronchigram there is coherent.
 
-    PYTHONPATH=<kit> python known_knob_alignment/docs/lowkv_temview.py 80 1-10      # -> lowkv_temview_80kV.json
+    PYTHONPATH=<kit> python coherence_lowkv/lowkv_temview.py 80 1-10      # -> lowkv_temview_80kV.json
 """
 import importlib.util
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 import temview_kit as tk
 
 HERE = Path(__file__).resolve().parent
-spec = importlib.util.spec_from_file_location("kk", HERE.parents[1] / "known_knob_alignment" / "my_submission.py")
+spec = importlib.util.spec_from_file_location("kk", HERE.parent / "known_knob_alignment" / "my_submission.py")
 kk = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(kk)
 ORIG = kk.Flow.__init__

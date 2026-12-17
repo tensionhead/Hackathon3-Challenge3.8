@@ -1,7 +1,7 @@
 # Ronchigram check: `coherence_sim.py` vs TEM-view (200 kV, coherent, aligned)
 
-`known_knob_alignment/docs/coherence_sim.py` is our port of TEM-view's Ronchigram, extended with partial coherence
-and other voltages (see `known_knob_alignment/docs/README_coherence_sim.md`). Before trusting it for the realistic-microscope
+`coherence_lowkv/coherence_sim.py` is our port of TEM-view's Ronchigram, extended with partial coherence
+and other voltages (see `coherence_lowkv/README.md`). Before trusting it for the realistic-microscope
 comparison, we checked that its coherent case matches TEM-view itself.
 
 ![TEM-view vs coherence_sim](ronchigram_temview_vs_ours_200kV.png)

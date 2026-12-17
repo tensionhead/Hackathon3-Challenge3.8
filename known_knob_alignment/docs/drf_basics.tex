@@ -408,7 +408,7 @@ around the mean defocus, the average image still behaves, to first order, like t
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{coherence_effects.png}
+\includegraphics[width=\linewidth]{../../coherence_lowkv/coherence_effects.png}
 \caption{Our own Ronchigram simulation at 200\,kV (same physics as TEM-view plus the two effects).
 Top: an aligned probe with a known defocus of $-40$\,nm (what the method sees near the end). Bottom: a misaligned
 probe. A finite source (middle) blurs all speckle evenly; a chromatic spread (right) smears it radially, most at the
@@ -418,12 +418,12 @@ rim. ``Contrast'' is the standard deviation of the normalised image.}
 
 \subsection{What it does to the method: a simulation}
 TEM-view cannot simulate either effect, so we wrote a small Ronchigram simulator with the same physics and geometry
-plus incoherent sums over source points and over defocus (\code{known\_knob\_alignment/docs/coherence\_sim.py}), and ran the
+plus incoherent sums over source points and over defocus (\code{coherence\_lowkv/coherence\_sim.py}), and ran the
 unchanged DRF code on it (3 random misalignments, drawn like the challenge's, each with its own random film).
 $E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
 
 \begin{center}\small
-\input{tab_coherence200.tex}
+\input{../../coherence_lowkv/tab_coherence200.tex}
 \end{center}
 
 \begin{keypoint}
@@ -450,13 +450,13 @@ Many materials are damaged by 200\,keV electrons, so microscopes are often run a
 \paragraph{TEM-view at 80\,kV} (its lowest voltage; coherent; seeds 1--10 through the scorer's restricted microscope):
 
 \begin{center}\small
-\input{tab_temview80.tex}
+\input{../../coherence_lowkv/tab_temview80.tex}
 \end{center}
 
 \paragraph{Our simulator at 30\,kV} (TEM-view does not offer 30\,kV):
 
 \begin{center}\small
-\input{tab_coherence30.tex}
+\input{../../coherence_lowkv/tab_coherence30.tex}
 \end{center}
 
 \paragraph{Why 30\,kV is harder, even without any coherence effect.} In the coherent 30\,kV runs, the error that
@@ -502,8 +502,8 @@ cold FEG or a monochromator matters for this method too, not only for the final 
 \end{itemize}
 
 \paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in
-Section~\ref{sec:code}). Stress test: \code{stress\_test/}. In this folder (\code{known\_knob\_alignment/docs/}):
-the detailed derivation \code{known\_knob\_explained.pdf}, the coherence and low-voltage simulations
-\code{coherence\_sim.py} and \code{lowkv\_temview.py}, and the tables from \code{make\_student\_tables.py}.
+Section~\ref{sec:code}). Stress test: \code{stress\_test/}. Detailed derivation: \code{known\_knob\_explained.pdf} in this folder (\code{known\_knob\_alignment/docs/}).
+Coherence and low-voltage simulations: \code{coherence\_sim.py} and \code{lowkv\_temview.py}, with the tables from
+\code{make\_student\_tables.py}, in \code{coherence\_lowkv/}.
 
 \end{document}
