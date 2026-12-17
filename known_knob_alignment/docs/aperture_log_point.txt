@@ -1,0 +1,154 @@
+ 45 mrad case  0 score 100 E     0.83 used  30     6s 
+ 45 mrad case  6 score 100 E     0.98 used  30     7s 
+ 60 mrad case  0 score 100 E     0.56 used  34    10s 
+ 45 mrad case  7 score 100 E     0.97 used  18     4s 
+ 60 mrad case  6 score 100 E     0.61 used  42    11s 
+ 45 mrad case  1 score 100 E     0.63 used  26     5s 
+ 75 mrad case  6 score   0 E   196.57 used  42    14s 
+ 45 mrad case  8 score 100 E     0.46 used  26     5s 
+ 90 mrad case  6 score   0 E   334.62 used  42    17s 
+ 90 mrad case  0 score   0 E   271.63 used  42    17s 
+ 45 mrad case  2 score 100 E     0.82 used  26     6s 
+ 75 mrad case  0 score   0 E     8.90 used  50    18s 
+ 60 mrad case  7 score 100 E     0.64 used  26     7s 
+ 60 mrad case  1 score 100 E     0.43 used  30     9s 
+ 45 mrad case  9 score 100 E     0.75 used  26     6s 
+ 45 mrad case  3 score 100 E     0.69 used  26     6s 
+ 60 mrad case  2 score 100 E     0.43 used  26     8s 
+ 75 mrad case  7 score 100 E     0.25 used  30    13s 
+ 60 mrad case  8 score 100 E     0.48 used  30    10s 
+ 45 mrad case 10 score 100 E     0.83 used  30     7s 
+ 45 mrad case  4 score 100 E     0.79 used  26     6s 
+ 90 mrad case  7 score   0 E    32.73 used  42    17s 
+ 45 mrad case 11 score 100 E     0.94 used  26     6s 
+ 45 mrad case  5 score 100 E     0.72 used  26     6s 
+ 90 mrad case  1 score   0 E   255.33 used  42    19s 
+ 60 mrad case  3 score 100 E     0.33 used  30    10s 
+ 60 mrad case  9 score 100 E     0.12 used  30    10s 
+ 75 mrad case  1 score  93 E     1.79 used  46    21s 
+ 60 mrad case  4 score 100 E     0.27 used  22     7s 
+ 75 mrad case  8 score 100 E     0.38 used  42    18s 
+ 60 mrad case 10 score 100 E     0.34 used  42    14s 
+ 90 mrad case  2 score   0 E    87.32 used  42    18s 
+ 90 mrad case  8 score   0 E   193.32 used  46    21s 
+ 75 mrad case  2 score 100 E     0.22 used  38    17s 
+ 60 mrad case 11 score 100 E     0.46 used  18     6s 
+ 60 mrad case  5 score 100 E     0.51 used  42    14s 
+ 75 mrad case  9 score 100 E     0.11 used  38    17s 
+120 mrad case  0 score   0 E   298.38 used  42    30s 
+120 mrad case  6 score   0 E   340.79 used  42    32s 
+ 75 mrad case  3 score 100 E     0.24 used  30    14s 
+ 90 mrad case  3 score   0 E    14.16 used  42    17s 
+ 90 mrad case  9 score   0 E   163.22 used  42    18s 
+ 75 mrad case 10 score   0 E   574.92 used  54    24s 
+ 75 mrad case  4 score 100 E     0.90 used  42    19s 
+ 90 mrad case  4 score   0 E   156.12 used  42    18s 
+ 90 mrad case 10 score   0 E   417.98 used  42    19s 
+ 75 mrad case 11 score 100 E     0.17 used  22    11s 
+150 mrad case  0 score   0 E   318.22 used  34    38s 
+120 mrad case  1 score   0 E   299.41 used  42    32s 
+120 mrad case  7 score   0 E   182.15 used  42    32s 
+ 90 mrad case 11 score 100 E     0.15 used  30    12s 
+ 75 mrad case  5 score   0 E   176.37 used  42    18s 
+ 90 mrad case  5 score   0 E   248.71 used  42    17s 
+150 mrad case  6 score   0 E   309.15 used  42    47s 
+120 mrad case  2 score   0 E   277.19 used  42    23s 
+120 mrad case  8 score   0 E   212.06 used  42    23s 
+150 mrad case  1 score   0 E   306.39 used  42    33s 
+150 mrad case  7 score   0 E   142.91 used  42    32s 
+120 mrad case  3 score   0 E   263.23 used  42    23s 
+120 mrad case  9 score   0 E   265.72 used  42    22s 
+150 mrad case  2 score   0 E   245.60 used  42    31s 
+120 mrad case  4 score   0 E   175.83 used  42    23s 
+120 mrad case 10 score   0 E   302.04 used  42    22s 
+150 mrad case  8 score   0 E   287.01 used  42    32s 
+120 mrad case  5 score   0 E   185.52 used  42    23s 
+120 mrad case 11 score   0 E   134.76 used  42    22s 
+150 mrad case  3 score   0 E   310.07 used  42    31s 
+150 mrad case  9 score   0 E   270.51 used  42    28s 
+150 mrad case  4 score   0 E   188.84 used  42    24s 
+150 mrad case 10 score   0 E   318.93 used  42    25s 
+150 mrad case  5 score   0 E   210.77 used  42    26s 
+150 mrad case 11 score   0 E   241.74 used  42    25s 
+
+mrad  grid mrad/px   mean  min aligned  images E median
+  45   512    0.38  100.0  100   12/12  18-30      0.80
+  60   592    0.51  100.0  100   12/12  18-42      0.44
+  75   752    0.63   66.1    0    8/12  22-54      0.64
+  90   896    0.76    8.3    0    1/12  30-46    178.27
+ 120  1184    1.01    0.0    0    0/12  42-42    264.47
+ 150  1488    1.27    0.0    0    0/12  34-42    278.76
+ 60 mrad fit within 45 mrad case  0 score 100 E     0.48 used  30     6s 
+ 60 mrad fit within 45 mrad case  6 score 100 E     0.59 used  34     7s 
+ 75 mrad fit within 45 mrad case  0 score 100 E     0.54 used  30     9s 
+ 90 mrad fit within 45 mrad case  0 score 100 E     0.45 used  34    10s 
+ 75 mrad fit within 45 mrad case  6 score 100 E     0.40 used  34    11s 
+ 60 mrad fit within 45 mrad case  1 score 100 E     0.31 used  30     8s 
+ 60 mrad fit within 45 mrad case  7 score 100 E     0.56 used  26     7s 
+ 90 mrad fit within 45 mrad case  6 score 100 E     0.24 used  50    15s 
+ 90 mrad fit within 45 mrad case  1 score 100 E     0.53 used  26     8s 
+ 75 mrad fit within 45 mrad case  7 score 100 E     0.74 used  26     8s 
+ 75 mrad fit within 45 mrad case  1 score 100 E     0.50 used  30    10s 
+ 60 mrad fit within 45 mrad case  2 score 100 E     0.21 used  26     7s 
+ 60 mrad fit within 45 mrad case  8 score 100 E     0.44 used  30     7s 
+ 90 mrad fit within 45 mrad case  7 score 100 E     0.50 used  26     8s 
+ 60 mrad fit within 45 mrad case  9 score 100 E     0.50 used  22     6s 
+ 60 mrad fit within 45 mrad case  3 score 100 E     0.30 used  26     7s 
+ 75 mrad fit within 45 mrad case  2 score 100 E     0.56 used  26     8s 
+ 90 mrad fit within 45 mrad case  2 score 100 E     0.46 used  30     9s 
+120 mrad fit within 45 mrad case  0 score   0 E   201.93 used  42    28s 
+120 mrad fit within 45 mrad case  6 score   0 E   236.77 used  42    28s 
+ 75 mrad fit within 45 mrad case  8 score 100 E     0.65 used  30    10s 
+ 90 mrad fit within 45 mrad case  8 score 100 E     0.52 used  30     9s 
+ 60 mrad fit within 45 mrad case  4 score 100 E     0.24 used  26     6s 
+ 75 mrad fit within 45 mrad case  3 score 100 E     0.37 used  22     8s 
+ 60 mrad fit within 45 mrad case 10 score 100 E     0.24 used  38     9s 
+ 90 mrad fit within 45 mrad case  3 score 100 E     0.35 used  30     9s 
+ 90 mrad fit within 45 mrad case  9 score 100 E     0.16 used  26     7s 
+ 75 mrad fit within 45 mrad case  9 score 100 E     0.25 used  30    11s 
+ 60 mrad fit within 45 mrad case 11 score 100 E     0.48 used  18     5s 
+ 60 mrad fit within 45 mrad case  5 score 100 E     0.59 used  30     7s 
+ 75 mrad fit within 45 mrad case  4 score 100 E     0.51 used  26     9s 
+ 90 mrad fit within 45 mrad case  4 score 100 E     0.43 used  30     8s 
+120 mrad fit within 45 mrad case  7 score 100 E     0.76 used  34    23s 
+ 90 mrad fit within 45 mrad case 10 score   0 E    34.32 used  50    15s 
+ 75 mrad fit within 45 mrad case  5 score 100 E     0.76 used  30    10s 
+ 75 mrad fit within 45 mrad case 10 score 100 E     0.18 used  42    14s 
+120 mrad fit within 45 mrad case  1 score   0 E   144.12 used  46    29s 
+ 90 mrad fit within 45 mrad case  5 score 100 E     0.29 used  42    12s 
+ 90 mrad fit within 45 mrad case 11 score 100 E     0.51 used  26     6s 
+ 75 mrad fit within 45 mrad case 11 score 100 E     0.37 used  26     8s 
+120 mrad fit within 45 mrad case  8 score 100 E     0.57 used  42    21s 
+120 mrad fit within 45 mrad case  2 score 100 E     0.38 used  38    18s 
+150 mrad fit within 45 mrad case  6 score   0 E   258.75 used  42    34s 
+150 mrad fit within 45 mrad case  0 score   0 E   311.68 used  42    35s 
+120 mrad fit within 45 mrad case  3 score 100 E     0.49 used  34    16s 
+120 mrad fit within 45 mrad case  9 score   0 E   116.47 used  42    19s 
+150 mrad fit within 45 mrad case  7 score  99 E     1.28 used  42    30s 
+150 mrad fit within 45 mrad case  1 score   0 E   233.14 used  42    31s 
+120 mrad fit within 45 mrad case  4 score 100 E     1.20 used  42    20s 
+120 mrad fit within 45 mrad case 10 score   0 E   393.55 used  42    20s 
+120 mrad fit within 45 mrad case 11 score 100 E     0.50 used  30    14s 
+120 mrad fit within 45 mrad case  5 score   0 E   132.72 used  42    19s 
+150 mrad fit within 45 mrad case  8 score   0 E   173.18 used  42    28s 
+150 mrad fit within 45 mrad case  2 score   0 E    13.05 used  42    29s 
+150 mrad fit within 45 mrad case  9 score   0 E   272.28 used  42    25s 
+150 mrad fit within 45 mrad case  3 score  32 E     4.20 used  42    24s 
+150 mrad fit within 45 mrad case 10 score   0 E   388.65 used  42    21s 
+150 mrad fit within 45 mrad case  4 score   0 E    29.78 used  42    20s 
+150 mrad fit within 45 mrad case 11 score 100 E     0.58 used  34     9s 
+150 mrad fit within 45 mrad case  5 score   0 E   175.50 used  46    14s 
+
+variant            mrad  grid mrad/px   mean  min aligned  images E median
+as submitted         45   512    0.38  100.0  100   12/12  18-30      0.80
+as submitted         60   592    0.51  100.0  100   12/12  18-42      0.44
+as submitted         75   752    0.63   66.1    0    8/12  22-54      0.64
+as submitted         90   896    0.76    8.3    0    1/12  30-46    178.27
+as submitted        120  1184    1.01    0.0    0    0/12  42-42    264.47
+as submitted        150  1488    1.27    0.0    0    0/12  34-42    278.76
+fit within 45 mrad   45   512    0.38  100.0  100   12/12  18-30      0.80
+fit within 45 mrad   60   592    0.51  100.0  100   12/12  18-38      0.46
+fit within 45 mrad   75   752    0.63  100.0  100   12/12  22-42      0.50
+fit within 45 mrad   90   896    0.76   91.7    0   11/12  26-50      0.46
+fit within 45 mrad  120  1184    1.01   50.0    0    6/12  30-46     58.84
+fit within 45 mrad  150  1488    1.27   19.2    0    2/12  34-46    174.34

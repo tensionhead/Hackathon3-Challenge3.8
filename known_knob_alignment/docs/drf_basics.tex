@@ -593,6 +593,79 @@ image) are enough for a score of 100 on every seed; at 15 pixels across the radi
 \end{keypoint}
 
 %===========================================================================================================
+\section{Performance versus the aperture size}
+\label{sec:aperture}
+
+The challenge uses a 45\,mrad Ronchigram aperture. A larger aperture shows more of the aberration function, which is
+attractive for measuring the higher orders. What happens if it is 60 to 150\,mrad, still with $256\times256$ pixels?
+
+\paragraph{Simulator.} TEM-view's aperture only goes up to 70\,mrad, so this test uses our port of its Ronchigram
+(\code{coherence\_lowkv/coherence\_sim.py}): coherent, 200\,kV, no noise, with the aperture as a parameter. The film grid
+is sampled as in TEM-view, $\Delta x=\lambda/2\theta_{\max}$ with $\theta_{\max}=\max(65\,\text{mrad},\,1.25\times$aperture$)$,
+but the number of grid points grows with $\theta_{\max}$ (512 at 45\,mrad, 1488 at 150\,mrad), so that the film patch
+(99\,\AA) and the angular sampling (0.25\,mrad) stay those of the 45\,mrad case. The image always has $256\times256$
+pixels over $\pm1.08$ times the aperture, so a pixel grows from 0.38\,mrad (45\,mrad) to 1.27\,mrad (150\,mrad). Each pixel
+is the \emph{mean over its area}, as on a camera (sub-sampled $2\times2$ to $6\times6$). The starting aberrations
+follow TEM-view's corrector task; the score is the challenge's ($|\chi|$ within 30\,mrad). 12 random cases per aperture.
+Script: \code{aperture\_study.py} in this folder.
+
+\paragraph{Two variants.} \emph{As submitted}: the fit uses every pixel inside $0.955\times$ the aperture.
+\emph{Fit within 45\,mrad}: the same code, but only pixels within $0.955\times45$\,mrad enter the fit; the images and
+their calibration are unchanged.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{aperture_study.png}
+\caption{The corrector method versus the aperture (our simulator, 12 cases, no noise, always $256\times256$ pixels).
+Top: the first image of one case. Middle: an aligned probe at $C_1=-40$\,nm, as in the end game. Dashed: the region used
+by the variant ``fit within 45\,mrad''. Bottom left: score per case (dots) and mean (line). Bottom right: images used.}
+\label{fig:aperture}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{rrcccc}
+\toprule
+& & \multicolumn{2}{c}{as submitted} & \multicolumn{2}{c}{fit within 45\,mrad} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+aperture (mrad) & mrad per pixel & mean score (aligned) & images & mean score (aligned) & images \\
+\midrule
+45 & 0.38 & 100 (12/12) & 18--30 & 100 (12/12) & 18--30 \\
+60 & 0.51 & 100 (12/12) & 18--34 & 100 (12/12) & 18--30 \\
+75 & 0.63 & 100 (12/12) & 22--46 & 100 (12/12) & 26--30 \\
+90 & 0.76 & 75.0 (9/12) & 22--58 & 100 (12/12) & 22--34 \\
+120 & 1.01 & 8.6 (1/12) & 22--50 & 100 (12/12) & 22--34 \\
+150 & 1.27 & 8.3 (1/12) & 34--42 & 100 (12/12) & 26--38 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Results.} As submitted, the method works up to 75\,mrad and fails from 90\,mrad on (one case in 12 aligned at
+120 and 150\,mrad). With the fit restricted to 45\,mrad it scores 100 on every case at every aperture, with about as many
+images as at 45\,mrad.
+
+\paragraph{Why the large aperture hurts.} The starting aberrations grow steeply with angle (coma as $\theta^3$, $C_3$ as
+$\theta^4$). At large angles the local magnification $H$ of the shadow image (Section~2) is so large that the film's speckle
+becomes much finer than a pixel and averages to a featureless grey (Fig.~\ref{fig:aperture}, top: the outer ring at
+120 and 150\,mrad). These pixels carry no information about the film slope, and Eq.~\eqref{eq:chain} does not hold for them.
+At 150\,mrad the 45\,mrad disc is only 9\,\% of the aperture, so the useless pixels are the large majority, and the robust
+fit (which can ignore a minority of bad pixels, not a majority) follows them. Restricting the fit to the inner region,
+where the texture is resolved, removes the problem. The inner region then has about 34 pixels in radius at 150\,mrad,
+above the about 30 pixels that Section~\ref{sec:pixels} found to be enough.
+
+\paragraph{The detector model matters.} TEM-view takes one interpolated value per pixel centre. That is fine at 45\,mrad
+(a pixel is 1.5 grid steps), but at 150\,mrad a pixel spans 5 grid steps, and point sampling turns speckle finer than a pixel
+into false, random structure (aliasing) instead of averaging it out. With point sampling both variants do worse (as
+submitted: 66.1 at 75\,mrad, 0 at 120 and 150\,mrad; fit within 45\,mrad: 91.7 at 90, 50.0 at 120 and 19.2 at 150\,mrad;
+\code{aperture\_results\_point.json}). A real camera integrates over its pixels, so the area-averaged results above are the
+relevant ones.
+
+\begin{keypoint}
+A larger aperture does not help the method by itself: at large angles the shadow image is not resolved, and from about
+90\,mrad on these pixels dominate the fit. Fitting only within 45\,mrad makes the method independent of the aperture
+(score 100 up to 150\,mrad). The challenge uses 45\,mrad, so the submitted code is not affected.
+\end{keypoint}
+
+%===========================================================================================================
 \section{From the equations to the code}
 \label{sec:code}
 
@@ -760,6 +833,8 @@ value \code{\_\_init\_\_} stores), so that the test on line 257 always chooses t
   per pixel in the authors' tests; below that it becomes unreliable.
 \item \textbf{Pixels.} The film's speckle must be resolved: at least about 30 pixels across the aperture radius
   (Section~\ref{sec:pixels}).
+\item \textbf{Aperture.} The fit uses the whole aperture. Above about 75\,mrad the unresolved outer region dominates
+  it and the method fails; the fit then has to be restricted to the inner 45\,mrad (Section~\ref{sec:aperture}).
 \item \textbf{The simulator is kinder than a microscope.} TEM-view's Ronchigram is \emph{fully coherent}: no finite
   source and no energy spread. The next section asks what those would do.
 \end{enumerate}
@@ -890,6 +965,9 @@ cold FEG or a monochromator matters for this method too, not only for the final 
   switch it already fails at 100 electrons per pixel, because a $0.3$\,nm nudge changes the image less than the noise.
 \item Fewer pixels (Section~\ref{sec:pixels}): binned down to $64\times64$ (30 pixels across the aperture radius) it
   still scores 100 on every seed, with 30--42 images. At $42\times42$ one seed of 12 fails, at $32\times32$ eleven.
+\item Larger apertures (Section~\ref{sec:aperture}, our simulator, 256 pixels): as submitted it works up to 75\,mrad and
+  fails from 90\,mrad on, because the unresolved outer region dominates the fit. With the fit restricted to 45\,mrad it
+  scores 100 on every case up to 150\,mrad.
 \item It relies on exact knob steps. Hysteresis and jitter break the plain method; the robust variant (larger,
   two-sided steps, smoothing, averaging) tolerates moderate levels at 2--3$\times$ the images.
 \item A finite source and a chromatic energy spread do not bias it at 200\,kV in our noise-free simulation; they

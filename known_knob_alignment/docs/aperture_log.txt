@@ -1,0 +1,146 @@
+ 45 mrad as submitted       case  0 score 100 E     0.61 used  26     8s 
+ 45 mrad as submitted       case  6 score 100 E     0.89 used  30     9s 
+ 60 mrad as submitted       case  0 score 100 E     0.57 used  30    12s 
+ 60 mrad as submitted       case  6 score 100 E     0.62 used  30    13s 
+ 45 mrad as submitted       case  7 score 100 E     0.97 used  18     6s 
+ 45 mrad as submitted       case  1 score 100 E     0.48 used  26     9s 
+ 75 mrad as submitted       case  0 score 100 E     0.30 used  26    17s 
+ 60 mrad as submitted       case  7 score 100 E     0.70 used  18     8s 
+ 75 mrad as submitted       case  6 score 100 E     0.17 used  34    22s 
+ 45 mrad as submitted       case  8 score 100 E     0.47 used  26     8s 
+ 60 mrad as submitted       case  1 score 100 E     0.58 used  30    12s 
+ 45 mrad as submitted       case  2 score 100 E     0.81 used  26     8s 
+ 90 mrad as submitted       case  6 score   0 E   144.87 used  42    30s 
+ 60 mrad as submitted       case  8 score 100 E     0.32 used  26    10s 
+ 45 mrad as submitted       case  9 score 100 E     0.73 used  26     8s 
+ 90 mrad as submitted       case  0 score 100 E     0.62 used  46    32s 
+ 45 mrad as submitted       case  3 score 100 E     0.68 used  26     8s 
+ 75 mrad as submitted       case  1 score 100 E     0.12 used  30    17s 
+ 60 mrad as submitted       case  2 score 100 E     0.28 used  26    11s 
+ 75 mrad as submitted       case  7 score 100 E     0.24 used  26    16s 
+ 45 mrad as submitted       case 10 score 100 E     1.04 used  30    10s 
+ 60 mrad as submitted       case  9 score 100 E     0.20 used  26    10s 
+ 45 mrad as submitted       case  4 score 100 E     0.79 used  26     8s 
+ 60 mrad as submitted       case  3 score 100 E     0.34 used  26    10s 
+ 45 mrad as submitted       case 11 score 100 E     0.94 used  26     8s 
+ 90 mrad as submitted       case  7 score 100 E     0.13 used  30    20s 
+ 45 mrad as submitted       case  5 score 100 E     0.66 used  26     8s 
+ 75 mrad as submitted       case  2 score 100 E     0.22 used  26    16s 
+ 90 mrad as submitted       case  1 score 100 E     0.31 used  30    21s 
+ 60 mrad as submitted       case  4 score 100 E     0.19 used  26     9s 
+ 60 mrad as submitted       case 10 score 100 E     0.22 used  34    13s 
+ 75 mrad as submitted       case  8 score 100 E     0.36 used  30    17s 
+ 60 mrad as submitted       case 11 score 100 E     0.47 used  18     7s 
+ 90 mrad as submitted       case  8 score 100 E     0.20 used  26    17s 
+ 60 mrad as submitted       case  5 score 100 E     0.49 used  30    12s 
+ 75 mrad as submitted       case  9 score 100 E     0.19 used  22    12s 
+ 75 mrad as submitted       case  3 score 100 E     0.25 used  30    18s 
+ 90 mrad as submitted       case  2 score 100 E     0.17 used  30    20s 
+ 90 mrad as submitted       case  9 score 100 E     0.34 used  26    17s 
+ 75 mrad as submitted       case  4 score 100 E     0.22 used  30    17s 
+ 90 mrad as submitted       case  3 score 100 E     0.21 used  22    15s 
+120 mrad as submitted       case  0 score   0 E   340.77 used  42    44s 
+ 75 mrad as submitted       case 10 score 100 E     0.41 used  46    27s 
+120 mrad as submitted       case  6 score   0 E   372.87 used  42    45s 
+ 75 mrad as submitted       case  5 score 100 E     0.43 used  42    24s 
+ 75 mrad as submitted       case 11 score 100 E     0.32 used  26    15s 
+ 90 mrad as submitted       case  4 score 100 E     0.67 used  42    27s 
+ 60 mrad fit within 45 mrad case  6 score 100 E     0.59 used  30     9s 
+ 60 mrad fit within 45 mrad case  0 score 100 E     0.33 used  30    10s 
+ 90 mrad as submitted       case 10 score   0 E   575.63 used  58    42s 
+ 60 mrad fit within 45 mrad case  7 score 100 E     0.56 used  26     9s 
+ 60 mrad fit within 45 mrad case  1 score 100 E     0.34 used  26     8s 
+ 60 mrad fit within 45 mrad case  8 score 100 E     0.45 used  26     8s 
+ 60 mrad fit within 45 mrad case  2 score 100 E     0.21 used  26     8s 
+120 mrad as submitted       case  1 score   0 E   366.67 used  42    44s 
+120 mrad as submitted       case  7 score   0 E   146.25 used  42    44s 
+150 mrad as submitted       case  0 score   0 E   297.22 used  42    79s 
+ 90 mrad as submitted       case 11 score 100 E     0.15 used  26    18s 
+150 mrad as submitted       case  6 score   0 E   299.15 used  42    75s 
+ 60 mrad fit within 45 mrad case  3 score 100 E     0.30 used  26     8s 
+ 60 mrad fit within 45 mrad case  9 score 100 E     0.35 used  26     9s 
+ 90 mrad as submitted       case  5 score   0 E   178.72 used  42    30s 
+ 60 mrad fit within 45 mrad case  4 score 100 E     0.25 used  26     9s 
+ 60 mrad fit within 45 mrad case 10 score 100 E     0.25 used  30    10s 
+ 75 mrad fit within 45 mrad case  0 score 100 E     0.37 used  30    14s 
+ 75 mrad fit within 45 mrad case  6 score 100 E     0.55 used  30    13s 
+ 60 mrad fit within 45 mrad case 11 score 100 E     0.49 used  18     6s 
+ 60 mrad fit within 45 mrad case  5 score 100 E     0.60 used  26     8s 
+ 75 mrad fit within 45 mrad case  1 score 100 E     0.47 used  30    14s 
+ 75 mrad fit within 45 mrad case  7 score 100 E     0.73 used  26    14s 
+ 90 mrad fit within 45 mrad case  0 score 100 E     0.45 used  30    17s 
+ 90 mrad fit within 45 mrad case  6 score 100 E     0.50 used  30    17s 
+ 75 mrad fit within 45 mrad case  8 score 100 E     0.64 used  26    12s 
+120 mrad as submitted       case  2 score   0 E    13.49 used  46    49s 
+ 75 mrad fit within 45 mrad case  2 score 100 E     0.56 used  26    14s 
+ 90 mrad fit within 45 mrad case  1 score 100 E     0.59 used  22    12s 
+120 mrad as submitted       case  8 score   0 E   158.85 used  46    51s 
+ 90 mrad fit within 45 mrad case  7 score 100 E     0.37 used  26    17s 
+ 75 mrad fit within 45 mrad case  3 score 100 E     0.44 used  26    13s 
+ 75 mrad fit within 45 mrad case  9 score 100 E     0.26 used  26    14s 
+ 90 mrad fit within 45 mrad case  2 score 100 E     0.43 used  26    16s 
+ 90 mrad fit within 45 mrad case  8 score 100 E     0.53 used  30    17s 
+ 75 mrad fit within 45 mrad case  4 score 100 E     0.52 used  26    14s 
+ 75 mrad fit within 45 mrad case 10 score 100 E     0.32 used  30    14s 
+150 mrad as submitted       case  1 score   0 E   315.33 used  42    74s 
+ 90 mrad fit within 45 mrad case  3 score 100 E     0.41 used  22    13s 
+150 mrad as submitted       case  7 score   0 E   205.59 used  42    78s 
+ 75 mrad fit within 45 mrad case 11 score 100 E     0.36 used  26    13s 
+ 75 mrad fit within 45 mrad case  5 score 100 E     0.75 used  26    14s 
+ 90 mrad fit within 45 mrad case  9 score 100 E     0.35 used  30    17s 
+120 mrad as submitted       case  3 score   3 E     6.72 used  42    45s 
+ 90 mrad fit within 45 mrad case  4 score 100 E     0.32 used  26    16s 
+120 mrad as submitted       case  9 score   0 E    94.40 used  50    54s 
+ 90 mrad fit within 45 mrad case  5 score 100 E     0.31 used  22    14s 
+ 90 mrad fit within 45 mrad case 10 score 100 E     0.43 used  34    20s 
+120 mrad fit within 45 mrad case  0 score 100 E     0.67 used  30    28s 
+120 mrad fit within 45 mrad case  6 score 100 E     0.24 used  34    34s 
+ 90 mrad fit within 45 mrad case 11 score 100 E     0.49 used  26    18s 
+120 mrad as submitted       case  4 score   0 E   324.96 used  42    43s 
+120 mrad fit within 45 mrad case  1 score 100 E     0.72 used  22    21s 
+120 mrad fit within 45 mrad case  7 score 100 E     0.71 used  26    27s 
+120 mrad as submitted       case 10 score   0 E   492.33 used  46    54s 
+150 mrad as submitted       case  2 score   0 E   328.90 used  42    83s 
+150 mrad fit within 45 mrad case  0 score 100 E     0.34 used  30    52s 
+120 mrad fit within 45 mrad case  2 score 100 E     0.51 used  26    25s 
+150 mrad as submitted       case  8 score   0 E   261.57 used  42    82s 
+120 mrad fit within 45 mrad case  8 score 100 E     0.58 used  30    31s 
+120 mrad as submitted       case  5 score   0 E   202.47 used  42    46s 
+120 mrad as submitted       case 11 score 100 E     0.15 used  22    23s 
+150 mrad fit within 45 mrad case  6 score 100 E     0.40 used  34    57s 
+120 mrad fit within 45 mrad case  3 score 100 E     0.64 used  30    26s 
+120 mrad fit within 45 mrad case  9 score 100 E     0.45 used  22    18s 
+150 mrad fit within 45 mrad case  1 score 100 E     0.26 used  30    47s 
+120 mrad fit within 45 mrad case  4 score 100 E     0.98 used  26    20s 
+150 mrad fit within 45 mrad case  7 score 100 E     0.43 used  26    36s 
+120 mrad fit within 45 mrad case 10 score 100 E     0.68 used  34    26s 
+150 mrad as submitted       case  3 score   0 E   192.91 used  42    67s 
+150 mrad as submitted       case  9 score   0 E   346.82 used  42    68s 
+120 mrad fit within 45 mrad case  5 score 100 E     0.71 used  30    25s 
+120 mrad fit within 45 mrad case 11 score 100 E     0.51 used  26    18s 
+150 mrad fit within 45 mrad case  2 score 100 E     0.39 used  30    39s 
+150 mrad fit within 45 mrad case  8 score 100 E     0.21 used  30    36s 
+150 mrad fit within 45 mrad case  3 score 100 E     0.49 used  30    33s 
+150 mrad as submitted       case 10 score   0 E   324.96 used  42    52s 
+150 mrad as submitted       case  4 score   0 E   287.89 used  42    58s 
+150 mrad fit within 45 mrad case  9 score 100 E     0.53 used  30    29s 
+150 mrad fit within 45 mrad case  4 score 100 E     0.69 used  34    28s 
+150 mrad as submitted       case 11 score 100 E     0.14 used  34    30s 
+150 mrad as submitted       case  5 score   0 E   278.69 used  42    35s 
+150 mrad fit within 45 mrad case 10 score 100 E     0.59 used  38    31s 
+150 mrad fit within 45 mrad case  5 score 100 E     0.37 used  30    17s 
+150 mrad fit within 45 mrad case 11 score 100 E     0.41 used  26    17s 
+
+variant            mrad  grid mrad/px   mean  min aligned  images E median
+as submitted         45   512    0.38  100.0  100   12/12  18-30      0.76
+as submitted         60   592    0.51  100.0  100   12/12  18-34      0.40
+as submitted         75   752    0.63  100.0  100   12/12  22-46      0.24
+as submitted         90   896    0.76   75.0    0    9/12  22-58      0.32
+as submitted        120  1184    1.01    8.6    0    1/12  22-50    180.66
+as submitted        150  1488    1.27    8.3    0    1/12  34-42    292.56
+fit within 45 mrad   45   512    0.38  100.0  100   12/12  18-30      0.76
+fit within 45 mrad   60   592    0.51  100.0  100   12/12  18-30      0.34
+fit within 45 mrad   75   752    0.63  100.0  100   12/12  26-30      0.49
+fit within 45 mrad   90   896    0.76  100.0  100   12/12  22-34      0.43
+fit within 45 mrad  120  1184    1.01  100.0  100   12/12  22-34      0.66
+fit within 45 mrad  150  1488    1.27  100.0  100   12/12  26-38      0.41
