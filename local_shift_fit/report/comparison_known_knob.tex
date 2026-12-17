@@ -30,10 +30,11 @@
 Both methods rest on the same physics and the same strategy. The Ronchigram is a shadow image of the film, distorted
 by the gradient of the aberration function. Both nudge known knobs, eliminate the unknown film, and solve one linear
 least-squares problem for all ten coefficients. They differ in \emph{what} they measure and \emph{how} it becomes
-an equation. Known-knob reads tiny intensity changes at every pixel and works through the local Hessian of the
-aberration function, to first order in the knob step. Local shift fit tracks where the same film patch appears after
-large symmetric knob steps and works through the gradient itself, with an equation that holds exactly for any step
-size. Known-knob is cheaper in acquisitions; local shift fit avoids small, precise knob steps.
+an equation. Both get their information from the local Hessian $H$ of the aberration function. Known-knob reads tiny
+intensity changes at every pixel and uses $H$ at each pixel, to first order in the knob step. Local shift fit tracks
+where the same film patch appears after large symmetric knob steps and uses differences of the gradient $\nabla W$
+between the two positions, i.e.\ $H$ integrated exactly along the measured displacement, so its equation holds for any
+step size. Known-knob is cheaper in acquisitions; local shift fit avoids small, precise knob steps.
 
 \medskip\noindent
 Sources: \code{known\_knob\_alignment/docs/known\_knob\_explained.tex} and
@@ -64,15 +65,145 @@ leading errors of the geometric picture have opposite signs at the two biases an
 \end{itemize}
 
 %-----------------------------------------------------------------------------------------------------------
+\section{The shared key quantity: the Hessian $H$}
+\label{sec:hessian}
+
+Both methods measure, one way or another, the \textbf{Hessian} of the aberration function: the full $2\times2$ matrix
+of its second derivatives at beam angle $\vth = (\theta_x, \theta_y)$,
+\begin{equation}
+H(\vth) = \begin{pmatrix} \partial_x^2 W & \partial_x\partial_y W \\ \partial_x\partial_y W & \partial_y^2 W
+\end{pmatrix}.
+\label{eq:H}
+\end{equation}
+When a defocus bias $D$ is applied, the total aberration function is $W_D = W + \tfrac12 D|\vth|^2$, and its Hessian
+contains $D\,I$ on top of the aberrations. $H$ has length units (nm), since $W$ is a length and $\vth$ is in radians.
+
+\subsection{What $H$ means physically}
+The Ronchigram maps beam angle to film position, $\vx = \nabla W(\vth)$. $H$ is the Jacobian of that map,
+\[
+d\vx = H\, d\vth ,
+\]
+i.e.\ how far one moves on the film when moving a little across the Ronchigram: the inverse of the local
+magnification of the shadow image.
+\begin{itemize}
+\item $H \approx 0$: a whole range of angles sees the same film point. This is the flat, featureless centre that the
+challenge asks to make large.
+\item $\det H = 0$: the map folds; the bright rings and streaks of a misaligned Ronchigram (caustics).
+\item $|H|$ large: strong demagnification, fine speckle.
+\end{itemize}
+
+\subsection{Local defocus and local astigmatism}
+Because $H$ is symmetric, it splits into an isotropic and a traceless part:
+\begin{equation}
+H = \underbrace{\tfrac12 (\operatorname{tr} H)\, I}_{\text{local defocus}}
+\;+\; \underbrace{\begin{pmatrix} a & b \\ b & -a \end{pmatrix}}_{\text{local two-fold astigmatism}} .
+\end{equation}
+Every small patch of the Ronchigram therefore behaves as if it had its own local defocus and its own local two-fold
+astigmatism. Table~\ref{tab:hess} lists the Hessian of each aberration term.
+
+\begin{table}[h]
+\centering\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lll}
+\toprule
+term & $W$ & $H$ \\
+\midrule
+defocus $C_1$ & $\tfrac12 C_1 r^2$ & $C_1\, I$ \ (the same everywhere) \\
+A1 at $0^\circ$ & $\tfrac12 A_1(\theta_x^2 - \theta_y^2)$ & $\mathrm{diag}(A_1, -A_1)$ \\
+A1 at $45^\circ$ & $A_1\,\theta_x\theta_y$ & $\begin{pmatrix} 0 & A_1 \\ A_1 & 0\end{pmatrix}$ \\
+B2 & $\mathrm{Re}(B_2\bar\omega)\,r^2$ & linear in $\vth$ \\
+A2 & $\tfrac13\mathrm{Re}(A_2\bar\omega^3)$ & linear in $\vth$ \\
+$C_3$ & $\tfrac14 C_3 r^4$ & $C_3\,(r^2 I + 2\,\vth\vth^{\mathsf T})$ \\
+A3 & $\tfrac14\mathrm{Re}(A_3\bar\omega^4)$ & quadratic in $\vth$ \\
+\bottomrule
+\end{tabular}
+\caption{Hessian of each aberration term ($r = |\vth|$, $\omega = \theta_x + i\theta_y$).}
+\label{tab:hess}
+\end{table}
+
+\subsection{How the field $H(\vth)$ encodes the ten coefficients}
+At a single point, $H$ has only three numbers. The ten coefficients are separated by how $H$ \emph{varies} across
+the aperture: C1 and A1 give an $H$ that is the same everywhere, B2 and A2 make it vary linearly with angle, C3 and
+A3 quadratically. Both methods fit the ten coefficients to the whole field $H(\vth)$, measured at thousands of pixels
+(known-knob) or hundreds of patches (local shift fit).
+
+\subsection{Why both methods nudge exactly C1, A1$_x$ and A1$_y$}
+Both methods use the same three probe knobs: defocus and two-fold astigmatism at $0^\circ$ and $45^\circ$
+($A_{1x}$ and $A_{1y}$). There are two reasons.
+
+\paragraph{Their Hessians span all of $H$.} The three probes add
+\[
+\delta\, I, \qquad \delta \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+\delta \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}
+\]
+to $H$: one isotropic and two traceless directions, a basis of all symmetric $2\times2$ matrices. They are the three
+independent ways to probe a local Hessian.
+
+\paragraph{Their pushes point in independent directions.} A nudge moves each ray's landing point on the film by
+$\vg = \delta\,\vG_j$ (Table~\ref{tab:push}). Defocus pushes radially (a uniform zoom of the film about the axis); A1
+stretches along one axis and squeezes along the perpendicular one, a saddle-shaped push. At every point at least two
+of the three pushes are independent, so they span the plane everywhere; any single knob would leave one direction
+unprobed somewhere.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+probe & push $\vg/\delta$ & on the $+x$ axis & on the $+y$ axis & on the $45^\circ$ diagonal \\
+\midrule
+defocus & $(\theta_x, \theta_y)$ & $\rightarrow$ & $\uparrow$ & $\nearrow$ \\
+A1 at $0^\circ$ & $(\theta_x, -\theta_y)$ & $\rightarrow$ & $\downarrow$ & $\searrow$ \\
+A1 at $45^\circ$ & $(\theta_y, \theta_x)$ & $\uparrow$ & $\rightarrow$ & $\nearrow$ \\
+\bottomrule
+\end{tabular}
+\caption{Direction in which each probe knob pushes the landing point on the film. On each line one pair of probes
+coincides, but the third is always independent.}
+\label{tab:push}
+\end{table}
+
+The two methods use these pushes in different ways:
+\begin{itemize}
+\item \textbf{Known-knob} needs them to span the plane in step~1: three equations
+$\partial I/\partial p_j = \vG_j\cdot\mathbf{w}$ per pixel determine the two-component film gradient $\mathbf{w}$.
+$H$ then enters in step~2 as $\nabla_{\vth} I = H\,\mathbf{w}$.
+\item \textbf{Local shift fit} watches the response to each push directly: a known push $2\vg$ on the film appears
+as a measured shift $\Delta\vth \approx -2H^{-1}\vg$ on the Ronchigram. Three pushes in independent directions give
+up to six numbers per patch for the three entries of $H$.
+\end{itemize}
+In both cases the Hessian is the link between the known knob change and the measured image change.
+
+%-----------------------------------------------------------------------------------------------------------
 \section{Known-knob: differential flow at every pixel}
 
-Known-knob nudges C1, A1$_x$ and A1$_y$ by a tiny $\delta = 0.3$\,nm (1\,nm in its noisy-image mode). For a motion
-much smaller than a speckle, the intensity change at each pixel is, to first order,
+Known-knob nudges C1, A1$_x$ and A1$_y$ by a tiny $\delta = 0.3$\,nm (1\,nm in its noisy-image mode).
+
+\paragraph{The known push $\vG_j$.} Let $p_j$ be the setting of knob $j$ and $W_j$ its basis function, so that
+changing the knob by $\delta$ adds $\delta\,W_j$ to the aberration function. Because $W$ is linear in the
+coefficients, the landing point of the ray at angle $\vth$ then moves from $\nabla W(\vth)$ to
+$\nabla W(\vth) + \delta\,\nabla W_j(\vth)$, whatever the other (unknown) aberrations are. The landing-point shift per
+unit knob change is
+\[
+\vG_j(\vth) = \nabla W_j(\vth) = \frac{\partial \vx}{\partial p_j}(\vth),
+\]
+the same push as in Table~\ref{tab:push}:
+\[
+\vG_{C_1} = (\theta_x,\ \theta_y), \qquad \vG_{A_{1x}} = (\theta_x,\ -\theta_y), \qquad \vG_{A_{1y}} = (\theta_y,\
+\theta_x).
+\]
+It depends only on the definition of the knob and on the angle of the pixel, not on the misalignment or the film,
+and is therefore known at every pixel once the angular calibration (aperture centre and radius) is known. In the
+code it is computed numerically: \code{wavefront(x, y)} evaluates the $W_k$ on the pixel grid and \code{np.gradient}
+takes their gradients; the rows for C1, A1$_x$ and A1$_y$ are the $\vG_j$.
+
+\paragraph{The intensity change.} Pixel $\vth$ shows the film at $\vx(\vth)$, $I(\vth) = T(\vx(\vth))$. After the nudge
+it shows the film at $\vx + \delta\,\vG_j$. The film itself has not changed, so for a shift much smaller than a speckle
+the intensity changes, to first order, by
 \begin{equation}
 \frac{\partial I}{\partial p_j}(\vth) = \vG_j(\vth)\cdot\nabla T .
 \label{eq:kk1}
 \end{equation}
-$\vG_j$ is known, $\nabla T$ (the film gradient at the point this pixel sees) is not.
+The left side is measured (image after the nudge minus image before, divided by $\delta$), $\vG_j$ is known, and
+$\nabla T$, the film gradient at the point this pixel sees, is the unknown.
 
 \paragraph{Step 1: the film gradient at every pixel.} Three knobs give three equations of the form
 \eqref{eq:kk1} per pixel for the two components of $\mathbf{w} = \nabla T$. They are solved with a per-pixel
@@ -114,8 +245,27 @@ $\vth_-$ in the $-$ image. Both rays land on the same film point:
 \label{eq:lsf}
 \end{equation}
 with $W_D$ the aberration function including the bias $D$, and $\vg = \delta\,\vG_j$ the known landing-point shift of
-the perturbation. Eliminating $\vx$ leaves an equation in $\nabla W$ at the two \emph{measured} positions, which is
-linear in $c$. A free constant offset per pair absorbs rigid image translations such as beam shift.
+the perturbation. Eliminating $\vx$ leaves
+\begin{equation}
+\nabla W_D(\vth_+) - \nabla W_D(\vth_-) \;=\; -\,\vg(\vth_+) - \vg(\vth_-) - \mathbf{o},
+\label{eq:lsfdiff}
+\end{equation}
+which is linear in $c$, with $\vth_\pm$ measured. A free constant offset $\mathbf{o}$ per pair absorbs rigid image
+translations such as beam shift.
+
+\paragraph{What this measures: $H$, not $\nabla W$.} The method never estimates the gradient $\nabla W$ itself.
+$\nabla W(\vth)$ is the absolute film position that a pixel sees, and the film is unknown: $\vx$ cancels, and
+anything that shifts $\nabla W$ by a constant would be absorbed by $\mathbf{o}$. Only the \emph{difference} of
+$\nabla W$ between two nearby points enters, and that difference is the Hessian integrated along the step:
+\begin{equation}
+\nabla W_D(\vth_+) - \nabla W_D(\vth_-) \;=\; \int_{\vth_-}^{\vth_+} H_D\, d\vth
+\;=\; H_D(\vth_c)\,\Delta\vth + O(\Delta\vth^3),
+\qquad \Delta\vth = \vth_+ - \vth_- .
+\end{equation}
+The error is third order, not second, because $\vth_+$ and $\vth_-$ are placed symmetrically about the patch centre
+$\vth_c$, so the second-order term cancels. The fit does not use this expansion: it writes the left side of
+\eqref{eq:lsfdiff} exactly, as a difference of the basis gradients at the two measured positions. The equation
+therefore stays valid for displacements of up to about 20 pixels (8\,mrad), over which $H$ varies.
 
 \paragraph{In practice.}
 \begin{itemize}
@@ -130,7 +280,7 @@ aperture, which patch tracking requires. Near alignment no special case is neede
 %-----------------------------------------------------------------------------------------------------------
 \section{The same quantity, reached in two ways}
 
-Linearise eq.~\eqref{eq:lsf} around a patch at $\vth$, with $\Delta\vth = \vth_+ - \vth_-$:
+Linearise eq.~\eqref{eq:lsfdiff} around a patch at $\vth$, with $\Delta\vth = \vth_+ - \vth_-$:
 \begin{equation}
 H(\vth)\,\Delta\vth \approx -2\,\vg(\vth).
 \label{eq:lin}
@@ -144,7 +294,8 @@ coefficients to it:
 \begin{itemize}
 \item \textbf{Known-knob} reaches $H$ \emph{indirectly}, through intensity derivatives, to first order in the step.
 \item \textbf{Local shift fit} reaches it \emph{directly}, from measured displacements, and fits the exact
-gradient form \eqref{eq:lsf} rather than its linearisation \eqref{eq:lin}.
+gradient difference \eqref{eq:lsfdiff}, i.e.\ $H$ integrated along each measured step, rather than its
+linearisation \eqref{eq:lin}.
 \end{itemize}
 
 %-----------------------------------------------------------------------------------------------------------
@@ -157,7 +308,7 @@ gradient form \eqref{eq:lsf} rather than its linearisation \eqref{eq:lin}.
  & known-knob & local shift fit \\
 \midrule
 measures & intensity derivatives at every pixel & patch displacements, $\sim$300 patches per perturbation \\
-equation uses & Hessian $H_k$ (local magnification) & gradient $\nabla W_k$ at measured positions \\
+equation uses & $H$ at each pixel (first order in the step) & $H$ integrated along the measured step: $\nabla W$ differences (exact) \\
 knob step & tiny (0.3\,nm; 1\,nm noisy mode); first order only valid for sub-speckle motion & large (10--15\,nm); equation exact for large motion \\
 starting Ronchigram & raw, with caustics; robust weights reject them & always biased $\pm150$\,nm so patches can be tracked \\
 near alignment & flat centre has no signal: adds $\pm40$\,nm bias & already biased: no special case \\
