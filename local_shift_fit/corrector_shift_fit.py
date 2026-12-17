@@ -289,6 +289,11 @@ def align_corrector(tem, task, D=150.0, eps=10.0, size=48, max_iter=6, stop_phas
     budget = int(task.get("budget", 150) or 150)
     ap_mrad = float((task.get("target") or {}).get("aperture_mrad", 45))
     cor = Corrector(tem, budget)
+    lam = 2.5079e-12  # 200 kV; use the microscope's wavelength where it reports one (the stop rule is in pi/4)
+    try:
+        lam = float(tem.state()["wavelength_pm"]) * 1e-12 or lam
+    except Exception:
+        pass
     perts = [knob_vector(defocus_nm=1.5 * eps), knob_vector(A1=(eps, 0)), knob_vector(A1=(eps, 45))]
     per_iter = 2 * 2 * len(perts)
     geom = centers = None
@@ -315,7 +320,7 @@ def align_corrector(tem, task, D=150.0, eps=10.0, size=48, max_iter=6, stop_phas
             break
         c = np.mean(ests, axis=0)
         cor.knob = cor.knob - c
-        ph = predicted_phase(c)
+        ph = predicted_phase(c, lam=lam)
         if log:
             log(f"iter {it}: acquisitions {cor.used}, correction phase {ph:.2f} (pi/4 at 30 mrad), est {np.round(c, 2)}")
         if ph < stop_phase:

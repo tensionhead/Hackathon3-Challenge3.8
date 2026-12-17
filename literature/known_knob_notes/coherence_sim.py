@@ -7,6 +7,11 @@ these effects cannot be tested in the challenge simulator. Same physics and geom
 correlation and 0.45 rad rms phase at 200 kV, 256 x 256 Ronchigram over +-1.08 x aperture. Each case uses its own
 random film (not TEM-view's film).
 
+Credit: the coherent Ronchigram algorithm and its constants (grid, sampling, aperture edge, probe x film, detector
+resampling) are ported from TEM-view, js/techniques.js (Ronchigram compute()), Copyright (c) 2026 Roberto dos Reis,
+licensed under the PolyForm Noncommercial License 1.0.0 (https://polyformproject.org/licenses/noncommercial/1.0.0).
+The partial-coherence sums, voltage scaling, film generator, noise and fake microscope are our additions.
+
 Other voltages (TEM-view itself only offers 80, 200 and 300 kV): the wavelength follows the relativistic formula and
 the film phase scales with the interaction constant sigma(V) (x 2.12 at 30 kV: 0.95 rad rms, no longer a weak
 phase object). The score keeps the challenge's definition (pi/4 at 30 mrad) with that voltage's wavelength.

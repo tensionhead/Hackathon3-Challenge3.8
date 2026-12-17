@@ -1,0 +1,16 @@
+seeds: [1997546381, 218629499, 797906850, 902393421, 1415907271, 1956850848, 1841603112, 305154232, 1842433467, 971081196]
+microscopes: {200: {'kv': 200, 'source_fwhm_A': 0.7, 'chrom_sigma_nm': 1.3}, 30: {'kv': 30, 'source_fwhm_A': 0.7, 'chrom_sigma_nm': 7.64}} dose 30.0 e/px
+ 30 kV seed  218629499 corrector_shift_fit  E   2.47 score  79 used  72  462.0s 
+ 30 kV seed  902393421 corrector_shift_fit  E   1.30 score  99 used  72  466.6s 
+ 30 kV seed 1997546381 corrector_shift_fit  E   6.41 score   4 used  72  469.4s 
+ 30 kV seed  305154232 corrector_shift_fit  E   4.68 score  22 used  72  471.0s 
+ 30 kV seed 1415907271 corrector_shift_fit  E   3.24 score  57 used  72  472.7s 
+ 30 kV seed 1841603112 corrector_shift_fit  E   3.91 score  39 used  72  472.7s 
+ 30 kV seed 1956850848 corrector_shift_fit  E   5.86 score   7 used  72  477.1s 
+ 30 kV seed  797906850 corrector_shift_fit  E   4.90 score  19 used  72  479.3s 
+ 30 kV seed 1842433467 corrector_shift_fit  E   3.26 score  57 used  72  155.1s 
+ 30 kV seed  971081196 corrector_shift_fit  E   4.22 score  32 used  72  151.0s 
+
+summary (dose 30 e/px, source 0.7 A, cold-FEG chromatic spread)
+  kV method                 mean median  min  E mean      acq   s/ep fails
+  30 corrector_shift_fit    41.5   35.5    4    4.03  72-72    407.7 0
