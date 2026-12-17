@@ -105,15 +105,16 @@ A longer comparison with 15 references is in [`known_knob_alignment/literature_r
   images recorded at different detection angles, and used Ronchigrams by visual inspection. Other
   routes use the autocorrelation of segments [3], the local contrast transfer function of a single Ronchigram [4], or
   many probe positions on a pixelated detector [5].
-* **What differs here.** The known changes are defocus and two-fold astigmatism instead of probe shifts; the motion enters
-  per pixel through intensity differences and gradients, without sub-areas or feature tracking; and results at +40 and -40 nm of
-  added defocus are averaged to cancel the error of the geometric picture. `local_shift_fit` (branch `method-archive`) uses the same
+* **What differs here.** The motion enters per pixel through intensity differences and gradients, without sub-areas, correlation or
+  feature tracking, and the known changes are small steps of defocus and two-fold astigmatism. A known change of defocus between
+  Ronchigrams is itself established practice [3, 8, 9]. We average results at +40 and -40 nm of added defocus to cancel the error of
+  the geometric picture; averaging over- and underfocus values has been done before for coma and threefold astigmatism [8]. `local_shift_fit` (branch `method-archive`) uses the same
   principle with cross-correlated patches.
 * **TEM.** Defocus and astigmatism from a focal series is standard practice, e.g. Meyer, Kirkland and Saxton [6]. Our variant
   projects out the specimen at each spatial frequency and corrects for the terms beyond the weak-phase model.
 
 We did not find this exact combination in a short literature and code search (17 December 2026). The search was not exhaustive:
-for [3], [6] and [7] we relied on abstracts and on descriptions in later papers, and vendor software is not public.
+for [6] and [7] we relied on abstracts and on descriptions in later papers, and vendor software is not public.
 
 1. O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-A electron beams, Ultramicroscopy 78 (1999) 1-11.
 2. O. L. Krivanek, N. Dellby, A. R. Lupini, Autoadjusting charged-particle probe-forming apparatus, US patent 6,552,340 (filed 2000).
@@ -123,6 +124,8 @@ for [3], [6] and [7] we relied on abstracts and on descriptions in later papers,
 6. R. R. Meyer, A. I. Kirkland, W. O. Saxton, A new method for the determination of the wave aberration function for high
    resolution TEM: 1. Measurement of the symmetric aberrations, Ultramicroscopy 92 (2002) 89-109.
 7. N. Dellby et al., Progress in aberration-corrected scanning transmission electron microscopy, J. Electron Microscopy 50 (2001) 177-185.
+8. K. Kimoto, K. Ishizuka, Rapid measurement of low-order aberrations using Fourier transforms of crystalline Ronchigrams, Ultramicroscopy 180 (2017) 59-65.
+9. D. Ma et al., Emittance minimization for aberration correction I, Ultramicroscopy 273 (2025) 114137 (its introduction reviews the established methods).
 
 ## Limits
 

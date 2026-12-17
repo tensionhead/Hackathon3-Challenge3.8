@@ -8,8 +8,9 @@ Literature report for the known-knob alignment (TEM-view hackathon, Challenge 2)
   motion to the second derivatives of the aberration function and fitting all coefficients by least squares is described in
   a patent by Krivanek, Dellby and Lupini, filed in 2000 [2].
 * **The principle of our TEM method is not new either.** Defocus and astigmatism from a focal series is established [12].
-* **We did not find our specific corrector algorithm**: changes of defocus and astigmatism instead of probe shifts, evaluated
-  per pixel from intensity differences, without sub-areas or feature tracking. This is a statement about a short search,
+* **We did not find our specific corrector algorithm**: small steps of defocus and astigmatism, evaluated per pixel from
+  intensity differences, without sub-areas, correlation or feature tracking. The per-pixel evaluation is the difference; a known
+  change of defocus between Ronchigrams is established practice [3, 7, 10]. This is a statement about a short search,
   not proof of novelty (see "Limits of this search").
 
 Suggested wording: *"a per-pixel variant of the known Ronchigram-shift principle that needs few images"*, not *"a new principle"*.
@@ -24,11 +25,11 @@ and so measure the gradient.
 | --- | --- | --- | --- |
 | Krivanek, Dellby, Lupini 1999 [1] | detection angle of scanned bright-field images (no Ronchigram shifts; Ronchigrams were judged by eye) | shift of each image by cross-correlation, fitted with polynomials (this gives the gradient of the aberration function) | gold particles |
 | Krivanek, Dellby, Lupini, patent filed 2000 [2] | probe position, by a calibrated shift | displacement of Ronchigram sub-areas, e.g. by cross-correlation | thin transmission sample |
-| Sawada et al. 2008 [3] | defocus, to calibrate absolute values | autocorrelation of segments | amorphous film |
-| Lupini et al. 2010 [4] | nothing (single image); a known lens change can give the sign of defocus | Fourier transform of patches, fitted with a local contrast transfer function | amorphous film |
+| Sawada et al. 2008 [3] | defocus, two images at -128 and +128 nm; the known difference calibrates the absolute values | autocorrelation of segments, ellipse fit, least squares up to fifth order | amorphous film, 300 kV experiment |
+| Lupini et al. 2010 [4] | nothing (single image); a known lens change can give the sign of defocus | Fourier transform of patches, fitted with a local contrast transfer function | amorphous film; simulation and experiments |
 | Lupini et al. 2016 [5] | probe position, many positions (4D data) | shift of the image formed at each detector angle (this gives the gradient of the aberration function) | gold particles on carbon |
-| Sawada et al. 2017 [6] | nothing (single image) | autocorrelation of sub-regions | graphene |
-| Kimoto, Ishizuka 2017 [7] | defocus (two images) for focus and astigmatism | Fourier transforms; sub-areas for coma and threefold astigmatism | crystal |
+| Sawada et al. 2017 [6] | nothing (single image) | autocorrelation of sub-regions; the known lattice gives absolute values | graphene, MoS2 |
+| Kimoto, Ishizuka 2017 [7] | defocus, by a known step (two images) | Fourier transforms; sub-areas for coma and threefold astigmatism, averaged over over- and underfocus | crystalline (also polycrystalline grains for focus and astigmatism) |
 | `local_shift_fit` (our team, branch `method-archive`) | defocus and A1, steps of 10-15 nm | displacement of patches by cross-correlation | amorphous film (simulated) |
 | **known-knob (this submission)** | defocus and A1, steps of 0.3-1 nm | intensity difference and image gradient at every pixel | amorphous film (simulated) |
 
@@ -41,16 +42,23 @@ the Ronchigram-shift method. We read [1]: it does not describe that method. Comp
 | Element | Patent [2] | Known-knob |
 | --- | --- | --- |
 | Local magnification = inverse Hessian of the aberration function | yes, eq. 1 | same |
-| Known change between images | probe shift in at least two directions | C1, A1x and A1y |
+| Known change between images | probe shift in at least two directions | C1, A1x and A1y (known focus steps are also used in [3, 7]) |
 | Measured quantity | displacement of sub-areas | intensity derivative at every pixel |
 | Solution | least squares for all coefficients | same, with robust weights |
 | Refinement | warp the images with the fitted coefficients and repeat | correct the optics and repeat |
-| Average over +/- defocus to cancel the error of the geometric picture | not in the parts we read | yes |
+| Average over +/- defocus to cancel the error of the geometric picture | no | yes; [7] averages coma and threefold astigmatism over both signs of defocus, without this reasoning |
 | Automatic correction | yes | yes |
 
 Claim 5 is broad: record a Ronchigram, change an optical setting, record a second one and compare them. That covers the general idea of
 our method. The patent was filed on 12 October 2000 and extended by 128 days, so by our estimate its term ended in early
 2021. This is not legal advice; check before any commercial use.
+
+### What the literature calls the standard methods
+
+Ma et al. [10] summarize the Ronchigram route as: segment the Ronchigrams, change one known parameter at a time, "e.g., a known defocus
+change or beam shift", cross-correlate and fit. They attribute it to Nion, later adopted by JEOL. Kimoto and Ishizuka [7] say that
+Ronchigram methods (Nion, JEOL) and a method based on dark-field images (CEOS) are implemented in commercial products. So our loop of
+"known change, measure motion, fit, correct" is standard; the way we extract the motion is what differs.
 
 ### What our variant gains and loses
 
@@ -65,13 +73,14 @@ These do not solve for the aberrations from image motion. They optimize a qualit
 
 | Work | Approach | Tested on |
 | --- | --- | --- |
-| Schnitzer, Sung, Hovden 2020 [8] | convolutional network trained on the Strehl ratio; picks the convergence angle from one Ronchigram | simulation; qualitative check on experimental Ronchigrams |
-| BEACON, Pattison et al. 2025 [9] | Bayesian optimization of the normalized image variance; first- and second-order aberrations | real microscope; [code](https://github.com/AlexanderJPattison/BEACON) |
-| Ma et al. 2025 [10] | network predicts emittance growth from Ronchigrams and serves as a fast function for optimization | simulation and experiment |
-| van Hulst et al. 2026 [11] | variational autoencoder plus expectation maximization; treats the gap between simulation and reality explicitly | real microscope |
+| Schnitzer, Sung, Hovden 2020 [8] | convolutional network trained on the Strehl ratio; picks the convergence angle from one Ronchigram | simulation; on experimental Ronchigrams only a qualitative check, which the authors call poor compared with simulation |
+| BEACON, Pattison et al. 2025 [9] | Bayesian optimization of the normalized variance of dark-field images; first- and second-order aberrations, up to 150 iterations for all seven at once | real microscope, started from small offsets; [code](https://github.com/AlexanderJPattison/BEACON) |
+| Ma et al. 2025 [10] | network predicts emittance growth from Ronchigrams and is meant as the objective for optimization (done in their part II) | simulation and two real microscopes |
+| van Hulst et al. 2026 [11] | variational autoencoder plus expectation maximization; treats the gap between simulation and reality explicitly; defocus and twofold astigmatism only, about 20 Ronchigrams | data from a real microscope |
 | FEI patent US 12,531,204 [14] | transformer trained on paths through the space of alignment settings | patent, no performance data read |
 
-Several of these were shown on real microscopes. Ours was not: that is their main advantage.
+Several of these were shown on real microscopes. Ours was not: that is their main advantage. For scale, Pattison et al. [9] give 44 images
+and 68 s for one tableau of the CEOS software. Our 26 images come from a noise-free simulator, so the numbers are not comparable.
 
 ## 3. TEM: focus and astigmatism
 
@@ -92,16 +101,16 @@ descriptions. We saw no implementation of our algorithm and no public Challenge 
 ## Limits of this search
 
 * It took hours, not weeks, and used web search, GitHub, Crossref and references in the papers found.
-* Software of the manufacturers (CEOS, Nion, JEOL, Thermo Fisher) is not public. Similar methods may be in use there.
+* Software of the manufacturers (CEOS, Nion, JEOL, Thermo Fisher) is not public. Papers describe its principles (see above), not its details.
+  A per-pixel evaluation may be in use there.
 * We did not read everything in full:
 
 | Read | Works |
 | --- | --- |
-| full text | [1] |
-| text available, relevant sections read | [4], [5], [6] |
-| method section and claims | [2] |
-| abstract (for [11] also the introduction) | [7], [8], [9], [10], [11], [12], [14] |
-| only as described in other papers or summaries | [3], [13], [15] |
+| full text (without some appendices) | [1], [2], [3], [7] |
+| main sections, not every page | [4], [5], [6], [8], [9], [10], [11] |
+| abstract | [12], [14] |
+| only as described in other papers | [13], [15] |
 
 ## References
 
