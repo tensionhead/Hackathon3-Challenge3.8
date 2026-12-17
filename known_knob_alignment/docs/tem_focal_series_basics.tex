@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\lstset{language=Python,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
+  frame=single,framerule=0.3pt,rulecolor=\color{black!30},backgroundcolor=\color{black!3},
+  keywordstyle=\color{blue!50!black}\bfseries,commentstyle=\color{green!35!black},
+  stringstyle=\color{red!50!black},showstringspaces=false,breaklines=true,breakindent=2em,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\vk}{\mathbf{k}}
+\newcommand{\vq}{\mathbf{q}}
+
+\newenvironment{keypoint}{\medskip\noindent\begin{minipage}{\linewidth}\color{blue!35!black}\textbf{Key point.}\ }{\end{minipage}\medskip}
+
+\title{Focusing and stigmating a TEM from a focal series:\\ the TEM part of the known-knob submission}
+\author{TEM-view hackathon, Challenge 2: a guide for undergraduate students}
+\date{17 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+\noindent In the TEM task of Challenge 2 the objective lens of a simulated transmission electron microscope is out
+of focus and astigmatic by unknown amounts, and the knob readings do not tell us how much. The goal is to set the lens to
+\emph{Scherzer focus} with \emph{no astigmatism}. This note explains how
+\code{known\_knob\_alignment/my\_submission.py} does it. It records five images at known focus changes, removes the
+unknown specimen mathematically at every spatial frequency, and fits the three numbers that are left. We build up the
+physics step by step, follow one real episode (seed 1) with its numbers, and then map the equations onto the code.
+On the official scorer the method scores 99 on every seed tested, using 10 of the 60 allowed images.
+\end{abstract}
+
+\tableofcontents
+
+%===========================================================================================================
+\section{The task}
+
+\paragraph{What the simulator sets up.} TEM-view's task \code{tem-focus-stig} shows gold nanoparticles on a thin
+carbon film at high magnification. The settings are 200\,kV (wavelength $\lambda=2.508$\,pm), an uncorrected objective lens with
+spherical aberration $C_s=1.2$\,mm, a $224\times224$ image with 0.89\,\AA{} pixels, and no noise. Two things are hidden from us:
+\begin{itemize}[itemsep=0pt]
+  \item a \textbf{defocus offset}: the true defocus is the knob reading plus an unknown offset. The offset is chosen
+        so that the knob value we need lies within $\pm140$\,nm and is at least 40\,nm from where we start;
+  \item a \textbf{two-fold astigmatism} $A_1$ of 15--50\,nm in a random direction.
+\end{itemize}
+We may read and set the defocus knob and the stigmator (the knob that adds astigmatism), and record images.
+The task tells us one number, the Scherzer defocus $\Delta f_S$ (for example $-65.8$\,nm). The budget is 60 images and 120\,s.
+
+\paragraph{How it is scored.} The score compares the lens we leave behind with a perfect lens at Scherzer focus.
+The comparison is made at one spatial frequency, the point-resolution frequency
+$k_0 = 1/(0.66\,C_s^{1/4}\lambda^{3/4}) = 0.41$\,\AA$^{-1}$. TEM-view computes the largest phase difference around the ring
+$|\vk|=k_0$, in units of $\pi/4$:
+\begin{equation}
+E = \max_{|\vk|=k_0} \frac{|\chi_{\text{ours}}(\vk) - \chi_{\text{Scherzer}}(\vk)|}{\pi/4},
+\qquad
+\text{score} = \operatorname{round}\big(100\,(1-E/4)\big).
+\label{eq:score}
+\end{equation}
+($\chi$ is the aberration phase, Section~\ref{sec:chi}.) An episode counts as successful if $E\le1$.
+At $k_0$, each nanometre of defocus error, or of astigmatism, gives $E=0.168$, which costs about 4 points.
+To score 99 the defocus must be right to within 0.12--0.36\,nm, and to score 100, to within 0.12\,nm.
+That is a few atomic diameters, out of a starting error of up to 140\,nm.
+
+%===========================================================================================================
+\section{The physics we need}
+
+\subsection{The specimen as a phase object}
+A thin specimen barely absorbs the electrons; it delays them. The electron wave leaving the specimen is
+\begin{equation}
+\psi_{\text{exit}}(\mathbf{r}) = e^{i\varphi(\mathbf{r})},
+\end{equation}
+where $\varphi$ is a phase proportional to the projected electrostatic potential. TEM-view computes the TEM image exactly
+this way: one phase object, no absorption. Carbon gives a small $\varphi$; gold, a heavy atom, gives a much larger
+one on its atom columns.
+
+\subsection{The lens: aberration phase $\chi$}\label{sec:chi}
+The objective lens works in Fourier space. The exit wave is a sum of plane waves with spatial frequencies $\vk$
+(in \AA$^{-1}$), and the lens multiplies each by a phase factor $e^{-i\chi(\vk)}$. For this task
+\begin{equation}
+\chi(\vk) = \pi\lambda\,\Delta f\,k^2
+          + \pi\lambda\,\big[A_{1x}(k_x^2-k_y^2) + 2A_{1y}\,k_xk_y\big]
+          + \tfrac{\pi}{2}C_s\lambda^3 k^4 .
+\label{eq:chi}
+\end{equation}
+The first term is defocus, the second two-fold astigmatism (a defocus that differs between two perpendicular directions,
+written as two Cartesian components), and the third spherical aberration.
+The detector records the intensity of the image wave:
+\begin{equation}
+I(\mathbf{r}) = \Big|\,\mathcal{F}^{-1}\big[\,\mathcal{F}[e^{i\varphi}](\vk)\;E(\vk)\;e^{-i\chi(\vk)}\big]\Big|^2 .
+\label{eq:image}
+\end{equation}
+$E(\vk)\le1$ is an \emph{envelope} that damps high frequencies. It has two parts:
+\begin{itemize}[itemsep=0pt]
+  \item a \emph{temporal} part from the spread of focus (here $\Delta=28.6$\,\AA, given in each image's metadata);
+  \item a \emph{spatial} part from the small illumination angle $\alpha$.
+\end{itemize}
+
+\subsection{The weak-phase approximation and Thon rings}
+If $\varphi$ is small, $e^{i\varphi}\approx 1+i\varphi$, and keeping only first-order terms in Eq.~\eqref{eq:image} gives a strikingly
+simple result. Write the image contrast as $c=I/\langle I\rangle-1$. Then its Fourier transform is
+\begin{equation}
+\tilde c(\vk) = 2\,\tilde\varphi(\vk)\,\sin\chi(\vk)\,E(\vk).
+\label{eq:wpoa}
+\end{equation}
+The \textbf{contrast transfer function} $\sin\chi\,E$ multiplies the specimen. Where it is zero, the image contains
+nothing of the specimen at that frequency. An amorphous film has roughly equal $|\tilde\varphi|$ at all frequencies,
+so the power spectrum $|\tilde c|^2$ shows the zeros of $\sin\chi$ as dark \textbf{Thon rings} (Fig.~\ref{fig:before}).
+Astigmatism makes them elliptical. At Scherzer focus $\Delta f_S=-1.2\sqrt{C_s\lambda}$ the first zero lies as far out
+as possible, giving a broad band of frequencies transferred with the same sign. That is the focus the task asks for.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tem_before_after.png}
+\caption{TEM-view, task \code{tem-focus-stig}, seed 1. Left: the starting image and its power spectrum. The many
+elliptical Thon rings show a large defocus ($-205$\,nm) and 33\,nm of astigmatism. Right: after the method. The rings are
+round and the first zero is pushed far out (Scherzer focus); the score is 99.}
+\label{fig:before}
+\end{figure}
+
+\begin{keypoint}
+An image is the product of two unknowns at every frequency: the specimen $\tilde\varphi(\vk)$, which we do not care about,
+and the transfer $\sin\chi(\vk)\,E(\vk)$, which contains the three numbers we want ($\Delta f$, $A_{1x}$, $A_{1y}$).
+From a single image the two cannot be separated.
+\end{keypoint}
+
+%===========================================================================================================
+\section{The idea: a focal series removes the specimen}
+
+\subsection{Several images, one specimen}
+We record $N=5$ images, changing only the defocus knob by known offsets $o_j$ ($-80$, $-40$, 0, $+40$, $+80$\,nm).
+The specimen is the same in all of them; only the transfer changes (Fig.~\ref{fig:series}). At each frequency $\vk$ we
+therefore have $N$ measured numbers $F_j(\vk)$ (the Fourier transforms of the images) but only \emph{one} unknown specimen
+value $X(\vk)=2\tilde\varphi(\vk)$:
+\begin{equation}
+F_j(\vk) \approx s_j(\vk)\,X(\vk), \qquad s_j(\vk) = \sin\chi_j(\vk)\,E_j(\vk),
+\label{eq:model}
+\end{equation}
+where $\chi_j$ uses the defocus $\Delta f + o_j$. Here $\Delta f$ is the unknown defocus at offset 0.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tem_focal_series.png}
+\caption{The first focal series of seed 1: five images (top) and their power spectra (bottom) at known defocus
+offsets. The specimen is the same; the Thon rings move with defocus.}
+\label{fig:series}
+\end{figure}
+
+\subsection{Projecting out the specimen}
+Suppose we \emph{guess} the three lens numbers $\vq=(\Delta f, A_{1x}, A_{1y})$. Then all $s_j(\vk)$ are known, and
+the best specimen value at each frequency is an ordinary least-squares fit of one number to $N$ data points:
+\begin{equation}
+\hat X(\vk) = \frac{\sum_j s_j F_j}{\sum_j s_j^2}.
+\end{equation}
+What remains,
+\begin{equation}
+r_j(\vk) = F_j(\vk) - s_j(\vk)\,\hat X(\vk),
+\label{eq:residual}
+\end{equation}
+is the part of the data that \textbf{no specimen whatsoever} could explain with this guess. If the guess is right,
+$r_j$ is small at every frequency. If it is wrong, the zeros of the transfer are in the wrong places and the five
+images disagree. So we minimise
+\begin{equation}
+\text{misfit}(\vq) = \sum_{\vk}\sum_j w(\vk)^2\,|r_j(\vk)|^2
+\end{equation}
+over just three (in the code, four, see below) numbers. The specimen never needs to be modelled. The weights
+$w(\vk)$ make strong and weak frequencies count roughly equally.
+
+Fig.~\ref{fig:cost} shows the misfit for seed 1. It has a deep, narrow minimum at the true defocus, and the
+astigmatism minimum lies on the truth. Why several images help is visible in Fig.~\ref{fig:ctf}: each frequency where one
+image has a transfer zero is covered by the others.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tem_ctf_series.png}
+\caption{The transfer $\sin\chi\,E$ of the five images of the first series of seed 1 (astigmatism left out for the plot).
+Where one curve is zero the others are not. The shaded regions are not used in the fit.}
+\label{fig:ctf}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tem_cost.png}
+\caption{The misfit of the first series of seed 1. Left: as a function of the trial defocus (astigmatism at its fitted
+value). The minimum is at the truth; the side minima at about $\pm20$\,nm are why a coarse search comes first.
+Two images already give the main minimum, but in more images fewer frequencies fall on a transfer zero. Right: as a function
+of the two astigmatism components at the fitted defocus.}
+\label{fig:cost}
+\end{figure}
+
+\begin{keypoint}
+With a known change of focus between images, ``what no specimen can explain'' depends only on the lens. Minimising it
+measures defocus and astigmatism without knowing anything about the specimen, except that it is the same in every image.
+\end{keypoint}
+
+\subsection{Why absolute focus is possible}
+Changing $\Delta f$ by a constant shifts all rings, so one might fear that only the \emph{differences} between images are
+measured. But the Thon rings of Eq.~\eqref{eq:chi} also contain the fixed $C_s$ term. The pattern of zeros across the five images
+therefore depends on where we are relative to $C_s$, which fixes $\Delta f$ absolutely. We need $C_s$, and we get it from the
+one number the task gives us: $\Delta f_S=-1.2\sqrt{C_s\lambda}$, so $C_s=(\Delta f_S/1.2)^2/\lambda$.
+
+%===========================================================================================================
+\section{Finding the minimum}
+
+\subsection{Coarse search, then least squares}
+Because $\sin\chi$ oscillates, the misfit has many local minima (Fig.~\ref{fig:cost}, left). A local optimiser started
+at the wrong place would get stuck. So the code first evaluates the misfit on a coarse grid:
+\begin{itemize}[itemsep=0pt]
+  \item \textbf{defocus:} $\Delta f_S\pm170$\,nm in 8\,nm steps. The task guarantees that the true defocus lies within $\pm140$\,nm;
+  \item \textbf{astigmatism:} magnitudes 0--56\,nm in 8\,nm steps, with directions spaced about 8\,nm apart on each circle.
+\end{itemize}
+To make this fast it uses only low frequencies (0.06--0.2\,\AA$^{-1}$), where the rings are widest, and 600 randomly
+chosen frequencies. The six best grid points are refined by a least-squares fit, and the best of them is fitted again
+on the full band 0.06--0.5\,\AA$^{-1}$.
+
+The fit uses \code{scipy.optimize.least\_squares} with a robust loss (\code{soft\_l1}), so that a few badly fitting
+frequencies cannot pull the result.
+
+\subsection{A fourth unknown: the illumination angle}
+The spatial envelope depends on the illumination semi-angle $\alpha$, which the task does not give. The code fits it as a
+fourth number, $\vq=(\Delta f, A_{1x}, A_{1y}, \alpha)$. In seed 1 it finds $\alpha\approx0.12$\,mrad. It is a helper
+variable: what matters is that the envelope's shape does not distort the defocus, not that $\alpha$ is exact.
+
+\subsection{Small but important details}
+\begin{itemize}[itemsep=2pt]
+  \item Each image is normalised to $I/\langle I\rangle-1$ and multiplied by a Hann window before the Fourier transform,
+        so that the image edges do not produce artefacts.
+  \item Images are real, so $F(-\vk)=F(\vk)^*$; only half of the frequency plane is used.
+  \item Only the band 0.06--0.5\,\AA$^{-1}$ is used. Below it the transfer is weak in every image (it starts at zero,
+        Fig.~\ref{fig:ctf}) and the large-scale structure of the particles dominates; towards the upper end the envelope
+        damps the signal.
+\end{itemize}
+
+%===========================================================================================================
+\section{Beyond the weak-phase approximation}
+
+Eq.~\eqref{eq:wpoa} neglects terms of second order in $\varphi$. For carbon that is fine, but gold scatters strongly.
+The neglected terms do not follow $\sin\chi$, and the fit partly absorbs them by shifting the defocus. In seed 1 the plain
+fit is off by about $-1$\,nm, which would cost about 4 points (Table~\ref{tab:seed1}).
+
+The code removes this bias iteratively (\code{FocalSeries.refine}, four rounds):
+\begin{enumerate}[itemsep=2pt]
+  \item \textbf{Estimate the specimen phase} from the series with the present lens numbers:
+        $\tilde\varphi\approx\sum_j s_jF_j\,/\,\big(2(\sum_j s_j^2+\epsilon)\big)$; the small $\epsilon$ prevents division by
+        zero where all transfers vanish.
+  \item \textbf{Simulate each image fully}, Eq.~\eqref{eq:image} with $e^{i\varphi}$, and also its weak-phase part,
+        Eq.~\eqref{eq:wpoa}. The difference is the part of the image that the weak-phase model cannot describe.
+  \item \textbf{Subtract that difference} from the measured images and fit the lens numbers again.
+\end{enumerate}
+After this the defocus error falls to about 0.2\,nm. This works so well here because Eq.~\eqref{eq:image}, a single phase
+object with the envelope applied to the wave, is also how TEM-view forms its images.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lccc}
+\toprule
+& true & weak-phase fit & after refinement \\
+\midrule
+series 1: defocus at offset 0 (nm) & $-205.10$ & $-206.19$ ($-1.09$) & $-205.27$ ($-0.17$) \\
+series 1: astigmatism $(A_{1x},A_{1y})$ (nm) & $(33.22,\,-3.97)$ & $(33.21,\,-3.95)$ & $(33.26,\,-3.96)$ \\
+series 2: defocus at offset 0 (nm) & $-65.60$ & $-66.59$ ($-0.99$) & $-65.81$ ($-0.21$) \\
+series 2: astigmatism (nm) & $(-0.04,\,-0.01)$ & $(0.03,\,-0.01)$ & $(-0.05,\,-0.01)$ \\
+\midrule
+final lens (score 99) & \multicolumn{3}{l}{defocus error $+0.20$\,nm, astigmatism $0.01$\,nm, $E=0.035$} \\
+\bottomrule
+\end{tabular}
+\caption{Seed 1, step by step: the hidden truth (from the simulator, for checking only) and what the method measured.
+Errors in brackets.}
+\label{tab:seed1}
+\end{table}
+
+%===========================================================================================================
+\section{The control loop}
+
+\code{align\_tem} combines everything in two rounds:
+\begin{enumerate}[itemsep=2pt]
+  \item Compute $C_s$ from the given Scherzer defocus. Read the present knob settings; everything is measured
+        relative to them, so it does not matter where the knobs start.
+  \item \textbf{Series 1:} five images at $-80$\ldots$+80$\,nm around the present focus. Coarse search, fit, refinement.
+  \item \textbf{Correct:} move the focus knob by $\Delta f_S-\Delta f$ and subtract the measured astigmatism from the stigmator.
+  \item \textbf{Series 2:} five images at $-60$\ldots$+60$\,nm around the new focus. The expected answer
+        (Scherzer focus, no astigmatism) is the starting guess, so no coarse search is needed. Fit, refinement, correct again.
+\end{enumerate}
+That is 10 images of the 60 allowed. The second round mainly removes the remaining error of the first.
+
+\paragraph{Offsets as set, not as asked.} The focus knob has a limited range. In seed 1 the first correction moved the knob to
+$+139.5$\,nm, so the $+30$ and $+60$\,nm images of series 2 could only be taken at $+150$\,nm, an offset of $+10.5$\,nm.
+The code reads back the defocus actually set and uses those offsets ($-60$, $-30$, 0, $+10.5$, $+10.5$). The fit is
+still correct because it only needs to know the offsets, not that they are evenly spaced.
+
+%===========================================================================================================
+\section{From the equations to the code}
+
+The TEM part is about 110 lines of \code{known\_knob\_alignment/my\_submission.py}:
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.33\linewidth}p{0.6\linewidth}@{}}
+\toprule
+code & what it does \\
+\midrule
+\code{align\_tem} & the control loop: $C_s$ from $\Delta f_S$, two series, corrections \\
+\code{measure} (inside \code{align\_tem}) & records one series, reads back the offsets as set \\
+\code{FocalSeries.\_\_init\_\_} & normalisation, Hann window, frequency grid, half plane \\
+\code{FocalSeries.band}, \code{update} & selects the frequency band; Fourier transforms $F_j$ and weights $w$ \\
+\code{FocalSeries.ctf} & $\chi_j$ (Eq.~\ref{eq:chi}) and the envelope $E_j$ for every image \\
+\code{FocalSeries.residual} & projects out the specimen, Eq.~\eqref{eq:residual} \\
+\code{FocalSeries.fit} & robust least squares over $(\Delta f, A_{1x}, A_{1y}, \alpha)$ \\
+\code{FocalSeries.search} & coarse grid at low frequency, then fits from the six best points \\
+\code{FocalSeries.refine} & the beyond-weak-phase correction \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The heart of the method is the residual. It projects out the specimen at every frequency at once (lightly
+reformatted from the source, same operations):
+\begin{lstlisting}
+def residual(self, q):
+    chi, E = self.ctf(q, self.kx, self.ky)   # every image, every frequency
+    s = np.sin(chi) * E                      # the transfer s_j(k)
+    X = (s * self.F).sum(0) / ((s * s).sum(0) + 1e-3)   # best specimen value
+    r = (self.F - s * X) * self.w            # what no specimen explains
+    return np.concatenate([r.real.ravel(), r.imag.ravel()])
+\end{lstlisting}
+Here \code{self.F} has one row per image and one column per frequency; \code{.sum(0)} sums over the images.
+The transfer function (Eq.~\ref{eq:chi}, with nm converted to \AA{} by the factors 10 and 20) and the envelope
+(also lightly reformatted):
+\begin{lstlisting}
+def ctf(self, q, kx, ky):
+    L, k2 = self.lam, kx * kx + ky * ky
+    df = 10 * (q[0] + self.off)[:, None]     # defocus of each image (A)
+    chi = np.pi * L * (df * k2 + 10 * q[1] * (kx * kx - ky * ky) + 20 * q[2] * kx * ky) \
+          + 0.5 * np.pi * self.Cs * L**3 * k2 * k2
+    g = np.sqrt(k2) * (df * L + self.Cs * L**3 * k2)
+    E = np.exp(-0.5 * (np.pi * L * self.spread * k2) ** 2      # temporal
+               - (np.pi * q[3] * 1e-3 / L * g) ** 2)          # spatial
+    return chi, E
+\end{lstlisting}
+
+%===========================================================================================================
+\section{Results on the official scorer}
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+seeds & TEM score & images used & time per episode \\
+\midrule
+public baseline, seeds 1--10 & 93.6 (mean) & & \\
+known-knob, seeds 1--10 & 99 on every seed & 10 & 11--15\,s \\
+known-knob, 100 unseen seeds & 99 on every seed & 10 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+All episodes succeed ($E\le1$ by a wide margin). The score is 99 rather than 100 on every seed because of a systematic
+defocus error of 0.2--0.3\,nm (Table~\ref{tab:seed1}: $+0.20$\,nm), about $E=0.035$. Scoring 100 would need an error below
+0.12\,nm. We did not subtract the 0.2\,nm as a constant, because that would be a calibration to this particular specimen
+rather than a measurement.
+
+%===========================================================================================================
+\section{Summary}
+\begin{itemize}[itemsep=2pt]
+  \item In the weak-phase picture each image is \emph{specimen $\times$ transfer} at every frequency; one image cannot
+        separate them.
+  \item A focal series with known offsets gives several equations for the same unknown specimen value. Projecting the
+        specimen out leaves a misfit that depends only on defocus and astigmatism.
+  \item A coarse search avoids the many local minima of the oscillating transfer function; a robust least-squares fit
+        then finds the minimum precisely. $C_s$ comes from the given Scherzer defocus and fixes the absolute focus.
+  \item Gold is not a weak phase object. Estimating the phase, simulating the missing image terms and subtracting them
+        reduces the defocus error from about 1\,nm to about 0.2\,nm.
+  \item Two rounds of five images, 10 of 60 allowed: score 99 on every seed tested.
+\end{itemize}
+
+\vfill
+\noindent\footnotesize Figures and Table~\ref{tab:seed1}: \code{known\_knob\_alignment/docs/make\_tem\_figures.py}
+(TEM-view run headless, seed 1; the hidden truth is read from the simulator only for this comparison).
+
+\end{document}
