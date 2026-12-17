@@ -32,6 +32,13 @@ In the geometric picture, detector angle t shows the film at r(t) = grad W(t), w
 
 The film is never modelled; only its motion is used.
 
+**Standalone module.** `ronchigram_drf.py` is the corrector part on its own (`align(tem, task)` for `corrector-ronch`, or
+`align_corrector(tem, target, aperture)`); `my_submission.py` is unchanged. At 200 kV the two are identical. At longer
+wavelengths the module stops the end game at the same optical path difference as at 200 kV (1.5 x lambda_200/lambda quarter
+waves, 0.54 at 30 kV), because there the end game under-reads a combined C1/C3 error and the old rule stopped too early.
+On a simulated realistic 30 kV microscope (our simulator, 10 seeds) this raises the mean score from 90.6 to 96.8, with
+68-92 instead of 44-56 images. Details: `docs/drf_basics.pdf`, "Low accelerating voltage".
+
 Angles come from the image: the first two images give the center and radius of the aperture disc (half-height of the
 azimuthal mean), and the aperture angle (45 mrad) is given. The radius is measured to about 0.2 %. Both tasks start from the
 present knob readings, so the knobs need not be at zero. Tested with the aperture filling 80-93 % of the image width, 4-6 px off

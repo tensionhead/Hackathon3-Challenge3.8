@@ -130,8 +130,12 @@ $A_1$, $B_2$ and $A_2$, each $\lesssim 0.35\times\pi/4$.
 \paragraph{30 kV.} known\_knob\_robust aligns all seeds but rarely reaches 100.
 Its residual is almost entirely defocus: 2--5\,nm of $C_1$, with a random sign from seed to seed
 ($1.6\times\pi/4$ median), while $A_1$, $A_2$ and $A_3$ stay as small as at 200\,kV.
-Its last step measures $C_1$ from the speckle motion at $\pm40$\,nm added defocus. With a 7.6\,nm rms chromatic
-spread and a strong-phase film, this measurement is presumably less precise.
+Its last step measures $C_1$ from the speckle motion at $\pm40$\,nm added defocus.
+\emph{Later finding} (\code{known\_knob\_alignment/docs/drf\_basics.pdf}, ``Low accelerating voltage''): at 30\,kV this
+end game under-reads a combined $C_1$/$C_3$ error (it sees a third to a half of it), so the stop rule ends it too early.
+With a stop rule in optical path length (\code{known\_knob\_alignment/ronchigram\_drf.py}, identical at 200\,kV) the same
+10 seeds give a mean of 96.8 instead of 90.6 at 30\,kV (minimum 87 instead of 78), with 68--92 acquisitions.
+The comparison below uses the original code.
 DPC leaves residuals of about $1\times\pi/4$ in $A_1$, $B_2$ and $A_2$ in addition to $C_1$.
 On every seed it uses all 6 iterations (72 acquisitions), so its corrections never shrink below the threshold;
 its patch tracking does not converge on these Ronchigrams.

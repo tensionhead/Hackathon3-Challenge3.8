@@ -1,0 +1,41 @@
+seed 1841603112 score 97 E 1.49 used 44 
+seed 218629499 score 99 E 1.22 used 68 
+seed 797906850 score 96 E 1.60 used 68 
+seed 305154232 score 87 E 2.11 used 80 
+seed 1956850848 score 100 E 1.15 used 80 
+seed 1415907271 score 100 E 1.00 used 80 
+seed 1997546381 score 98 E 1.43 used 80 
+seed 902393421 score 100 E 0.56 used 92 
+seed 1842433467 score 91 E 1.90 used 68 
+seed 971081196 score 100 E 0.36 used 68 
+
+end-game estimate of a known error (mean over 8 films); share = measured / true phase at 30 mrad
+200 kV film      true C1 +4 C3 +0.0 -> C1 +3.77 C3 -0.05  phase +5.74 -> +5.38 (94%)
+200 kV film      true C1 +0 C3 -2.3 -> C1 -0.67 C3 -1.82  phase -1.49 -> -2.13 (143%)
+200 kV film      true C1 +4 C3 -2.3 -> C1 +3.25 C3 -1.91  phase +4.26 -> +3.43 (81%)
+ 30 kV weak film true C1 +4 C3 +0.0 -> C1 +3.55 C3 +0.20  phase +2.06 -> +1.88 (91%)
+ 30 kV weak film true C1 +0 C3 -2.3 -> C1 -1.94 C3 -1.24  phase -0.53 -> -1.29 (241%)
+ 30 kV weak film true C1 +4 C3 -2.3 -> C1 +2.04 C3 -1.21  phase +1.53 -> +0.77 (51%)
+ 30 kV film      true C1 +4 C3 +0.0 -> C1 +3.07 C3 +0.26  phase +2.06 -> +1.64 (80%)
+ 30 kV film      true C1 +0 C3 -2.3 -> C1 -1.39 C3 -1.38  phase -0.53 -> -1.04 (194%)
+ 30 kV film      true C1 +4 C3 -2.3 -> C1 +1.48 C3 -0.85  phase +1.53 -> +0.57 (37%)
+
+coherent, noise-free, 16 cases
+ 30 kV my_submission   mean  92.6 min  53 C1 rms 3.54 nm images 26-42 identical to my_submission: 16/16
+ 30 kV ronchigram_drf  mean  97.8 min  74 C1 rms 2.07 nm images 34-42 identical to my_submission: 1/16
+200 kV my_submission   mean  99.9 min  98 C1 rms 0.30 nm images 18-30 identical to my_submission: 16/16
+200 kV ronchigram_drf  mean  99.9 min  98 C1 rms 0.30 nm images 18-30 identical to my_submission: 16/16
+
+realistic 30 kV, 10 seeds: seed, old -> new score (images)
+1997546381  93 ->  98   (56 -> 80)
+ 218629499  92 ->  99   (44 -> 68)
+ 797906850  88 ->  96   (44 -> 68)
+ 902393421  93 -> 100   (56 -> 92)
+1415907271  85 -> 100   (44 -> 80)
+1956850848 100 -> 100   (56 -> 80)
+1841603112  97 ->  97   (44 -> 44)
+ 305154232  78 ->  87   (56 -> 80)
+1842433467  80 ->  91   (44 -> 68)
+ 971081196 100 -> 100   (44 -> 68)
+old             mean  90.6 median  92.5 min 78 E 1.74 C1 rms 3.47 nm images 44-56
+ronchigram_drf  mean  96.8 median  98.5 min 87 E 1.28 C1 rms 2.11 nm images 44-92
