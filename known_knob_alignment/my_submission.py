@@ -2,7 +2,7 @@
 
 tem-focus-stig   A short focal series. The unknown specimen is eliminated at every spatial frequency, which leaves
                  defocus and astigmatism. The specimen is treated as a pure phase object, including the terms beyond
-                 the weak-phase approximation (gold is a strong scatterer; ignoring them biases focus by ~1.3 nm).
+                 the weak-phase approximation (gold is a strong scatterer; ignoring them biases focus by ~1.1 nm).
 corrector-ronch  Differential Ronchigram flow. A small known change of C1 or A1 moves the shadow image. The motion
                  gives w = H^-1 grad(I) at every pixel, with H the Hessian of the aberration function, and
                  grad(I) = H w is linear in all ten aberration coefficients: one least-squares solve, no search.
