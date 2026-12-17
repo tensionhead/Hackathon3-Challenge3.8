@@ -95,6 +95,7 @@ In the contest the knobs are exact, so the default mode is submitted. On a real 
 ## Related work
 
 The physical principles are established; we do not claim them as new.
+A longer comparison with 14 references is in [`known_knob_alignment/literature_report.md`](known_knob_alignment/literature_report.md).
 
 * **Corrector.** That the local magnification of a Ronchigram is the inverse of the second-derivative matrix of the aberration
   function, and that small known changes between Ronchigrams therefore give all aberration coefficients by least squares, goes
