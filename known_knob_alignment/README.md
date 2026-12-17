@@ -66,6 +66,33 @@ electrons per pixel, 99.8 (99) at 30, 98.9 (94) at 10, 95.0 (89) at 5.
    model, subtract them and fit again: the bias falls to about 0.2 nm.
 3. Move to Scherzer focus and repeat once with a series around it.
 
+## Related work
+
+The physical principles are established; we do not claim them as new.
+
+* **Corrector.** That the local magnification of a Ronchigram is the inverse of the second-derivative matrix of the aberration
+  function, and that small known changes between Ronchigrams therefore give all aberration coefficients by least squares, goes
+  back to Krivanek, Dellby and Lupini [1, 2]. They shift the probe by a calibrated distance and cross-correlate sub-areas. Other
+  routes use the autocorrelation of segments [3], the local contrast transfer function of a single Ronchigram [4], or
+  many probe positions on a pixelated detector [5].
+* **What differs here.** The known changes are defocus and two-fold astigmatism instead of probe shifts; the motion enters
+  per pixel through intensity differences and gradients, without sub-areas or feature tracking; and results at +40 and -40 nm of
+  added defocus are averaged to cancel the error of the geometric picture. `local_shift_fit` in this repository uses the same
+  principle with cross-correlated patches.
+* **TEM.** Defocus and astigmatism from a focal series is standard practice, e.g. Meyer, Kirkland and Saxton [6]. Our variant
+  projects out the specimen at each spatial frequency and corrects for the terms beyond the weak-phase model.
+
+We did not find this exact combination in a short literature and code search (17 December 2026). The search was not exhaustive:
+for [1], [3] and [6] we relied on abstracts and on descriptions in later papers, and vendor software is not public.
+
+1. O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-A electron beams, Ultramicroscopy 78 (1999) 1-11.
+2. O. L. Krivanek, N. Dellby, A. R. Lupini, Autoadjusting charged-particle probe-forming apparatus, US patent 6,552,340 (filed 2000).
+3. H. Sawada et al., Measurement method of aberration from Ronchigram by autocorrelation function, Ultramicroscopy 108 (2008) 1467-1475.
+4. A. R. Lupini et al., Aberration measurement using the Ronchigram contrast transfer function, Ultramicroscopy 110 (2010) 891-898.
+5. A. R. Lupini, M. Chi, S. Jesse, Rapid aberration measurement with pixelated detectors, J. Microscopy 263 (2016) 43-50.
+6. R. R. Meyer, A. I. Kirkland, W. O. Saxton, A new method for the determination of the wave aberration function for high
+   resolution TEM: 1. Measurement of the symmetric aberrations, Ultramicroscopy 92 (2002) 89-109.
+
 ## Limits
 
 * A defocus error of 0.2-0.3 nm remains in every TEM episode. It is systematic. We did not subtract it as a constant,
