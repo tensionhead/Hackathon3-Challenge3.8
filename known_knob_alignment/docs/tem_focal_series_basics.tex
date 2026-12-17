@@ -157,7 +157,7 @@ offsets. The specimen is the same; the Thon rings move with defocus.}
 \label{fig:series}
 \end{figure}
 
-\subsection{Projecting out the specimen}
+\subsection{Projecting out the specimen}\label{sec:project}
 Suppose we \emph{guess} the three lens numbers $\vq=(\Delta f, A_{1x}, A_{1y})$. Then all $s_j(\vk)$ are known, and
 the best specimen value at each frequency is an ordinary least-squares fit of one number to $N$ data points:
 \begin{equation}
@@ -243,7 +243,7 @@ variable: what matters is that the envelope's shape does not distort the defocus
 \end{itemize}
 
 %===========================================================================================================
-\section{Beyond the weak-phase approximation}
+\section{Beyond the weak-phase approximation}\label{sec:beyond}
 
 Eq.~\eqref{eq:wpoa} neglects terms of second order in $\varphi$. For carbon that is fine, but gold scatters strongly.
 The neglected terms do not follow $\sin\chi$, and the fit partly absorbs them by shifting the defocus. In seed 1 the plain
@@ -409,6 +409,40 @@ defocus error of 0.2--0.3\,nm (Table~\ref{tab:seed1}: $+0.20$\,nm), about $E=0.0
 rather than a measurement.
 
 %===========================================================================================================
+\section{Related work}
+
+The principle is established; we do not claim it as new. This section condenses the literature report on the
+\code{main} branch (\code{known\_knob\_alignment/literature\_report.md}, 17 December 2026), keeping the TEM part.
+
+\paragraph{Diffractograms of an amorphous film.} The classic TEM procedure for coma-free alignment is the ``Zemlin
+tableau'' of Zemlin et al.~\cite{zemlin1978}: diffractograms (power spectra) of images of an amorphous film recorded at
+several beam tilts.
+
+\paragraph{Focal series.} Measuring defocus and astigmatism from a focal series is standard practice. Meyer, Kirkland and
+Saxton~\cite{meyer2002} first determine the relative focus and image shifts of the series from a phase correlation
+function, then the absolute defocus and two-fold astigmatism from a phase contrast index function. Their method works for
+largely crystalline samples.
+
+\paragraph{What differs here.} Our method also uses a focal series with known offsets, but:
+\begin{itemize}[itemsep=1pt]
+  \item the unknown specimen is \emph{projected out} at each spatial frequency (Section~\ref{sec:project}), so the misfit
+        depends only on the lens and no specimen model is needed;
+  \item the image terms beyond the weak-phase model are computed and subtracted (Section~\ref{sec:beyond}), which removes
+        the defocus bias of about 1\,nm caused by the gold particles.
+\end{itemize}
+We did not find this combination, but it is a small step from established focal-series methods.
+
+\paragraph{Public code and limits of the search.} A GitHub search (17 December 2026; keywords included \emph{zemlin
+tableau}, \emph{focal series reconstruction TEM} and \emph{TEM-view hackathon}) found no implementation of this algorithm
+and no public solution of the challenge from another team. The search took hours, not weeks, and vendor software is not
+public. We read only the abstract of~\cite{meyer2002}, and know~\cite{zemlin1978} only as described in other papers.
+
+\begin{keypoint}
+Focus and astigmatism from a focal series is established. What we did not find is this particular form: projecting out
+the specimen per frequency, plus a correction for the terms beyond the weak-phase model.
+\end{keypoint}
+
+%===========================================================================================================
 \section{Summary}
 \begin{itemize}[itemsep=2pt]
   \item In the weak-phase picture each image is \emph{specimen $\times$ transfer} at every frequency; one image cannot
@@ -422,8 +456,18 @@ rather than a measurement.
   \item Two rounds of five images, 10 of 60 allowed: score 99 on every seed tested.
 \end{itemize}
 
+\begin{thebibliography}{9}\small
+\bibitem{zemlin1978} F. Zemlin, K. Weiss, P. Schiske, W. Kunath, K.-H. Herrmann, Coma-free alignment of high
+  resolution electron microscopes with the aid of optical diffractograms, Ultramicroscopy 3 (1978) 49--60.
+  \href{https://doi.org/10.1016/s0304-3991(78)80006-0}{doi}
+\bibitem{meyer2002} R. R. Meyer, A. I. Kirkland, W. O. Saxton, A new method for the determination of the wave
+  aberration function for high resolution TEM: 1. Measurement of the symmetric aberrations, Ultramicroscopy 92 (2002)
+  89--109. \href{https://doi.org/10.1016/s0304-3991(02)00071-2}{doi}
+\end{thebibliography}
+
 \vfill
 \noindent\footnotesize Figures and Table~\ref{tab:seed1}: \code{known\_knob\_alignment/docs/make\_tem\_figures.py}
 (TEM-view run headless, seed 1; the hidden truth is read from the simulator only for this comparison).
+
 
 \end{document}
