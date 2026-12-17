@@ -1,0 +1,722 @@
+[
+ {
+  "seed": 201,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 1.19,
+  "used": 18,
+  "seconds": 18.8,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.65,
+  "used": 26,
+  "seconds": 32.0,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.73,
+  "used": 30,
+  "seconds": 36.0,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.92,
+  "used": 26,
+  "seconds": 30.1,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.69,
+  "used": 26,
+  "seconds": 29.3,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.73,
+  "used": 30,
+  "seconds": 38.2,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.77,
+  "used": 26,
+  "seconds": 31.5,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.75,
+  "used": 26,
+  "seconds": 30.9,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.67,
+  "used": 26,
+  "seconds": 35.9,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.6,
+  "used": 26,
+  "seconds": 35.5,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.76,
+  "used": 26,
+  "seconds": 34.0,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 1,
+  "pixels": 256,
+  "score": 100,
+  "phase_error": 0.76,
+  "used": 26,
+  "seconds": 35.6,
+  "error": null
+ },
+ {
+  "seed": 201,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.93,
+  "used": 26,
+  "seconds": 25.4,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.97,
+  "used": 26,
+  "seconds": 25.3,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 30,
+  "seconds": 26.9,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.81,
+  "used": 26,
+  "seconds": 25.4,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.73,
+  "used": 34,
+  "seconds": 26.1,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.49,
+  "used": 30,
+  "seconds": 23.6,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.46,
+  "used": 26,
+  "seconds": 20.2,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.83,
+  "used": 30,
+  "seconds": 21.7,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.79,
+  "used": 18,
+  "seconds": 14.0,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.67,
+  "used": 26,
+  "seconds": 18.5,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.68,
+  "used": 30,
+  "seconds": 22.7,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 2,
+  "pixels": 128,
+  "score": 100,
+  "phase_error": 0.69,
+  "used": 30,
+  "seconds": 20.6,
+  "error": null
+ },
+ {
+  "seed": 201,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.85,
+  "used": 34,
+  "seconds": 22.9,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 30,
+  "seconds": 18.9,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.55,
+  "used": 30,
+  "seconds": 19.8,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.8,
+  "used": 26,
+  "seconds": 18.0,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.48,
+  "used": 30,
+  "seconds": 20.0,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 30,
+  "seconds": 21.5,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.4,
+  "used": 34,
+  "seconds": 23.7,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.48,
+  "used": 30,
+  "seconds": 19.9,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.51,
+  "used": 26,
+  "seconds": 18.0,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.53,
+  "used": 30,
+  "seconds": 17.8,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.85,
+  "used": 30,
+  "seconds": 20.5,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 3,
+  "pixels": 85,
+  "score": 100,
+  "phase_error": 0.85,
+  "used": 38,
+  "seconds": 26.9,
+  "error": null
+ },
+ {
+  "seed": 201,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.85,
+  "used": 30,
+  "seconds": 18.4,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.79,
+  "used": 30,
+  "seconds": 18.5,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.86,
+  "used": 34,
+  "seconds": 21.8,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.93,
+  "used": 34,
+  "seconds": 20.5,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.64,
+  "used": 30,
+  "seconds": 19.8,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.58,
+  "used": 34,
+  "seconds": 21.9,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.52,
+  "used": 42,
+  "seconds": 28.3,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.74,
+  "used": 42,
+  "seconds": 26.1,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.56,
+  "used": 34,
+  "seconds": 21.0,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 0.66,
+  "used": 30,
+  "seconds": 20.1,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 1.14,
+  "used": 34,
+  "seconds": 21.8,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 4,
+  "pixels": 64,
+  "score": 100,
+  "phase_error": 1.01,
+  "used": 42,
+  "seconds": 26.8,
+  "error": null
+ },
+ {
+  "seed": 201,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 1,
+  "used": 38,
+  "seconds": 25.2,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.98,
+  "used": 30,
+  "seconds": 18.8,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.72,
+  "used": 46,
+  "seconds": 28.8,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 6,
+  "pixels": 42,
+  "score": 99,
+  "phase_error": 1.25,
+  "used": 42,
+  "seconds": 26.9,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.83,
+  "used": 42,
+  "seconds": 26.1,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.97,
+  "used": 46,
+  "seconds": 30.1,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 6,
+  "pixels": 42,
+  "score": 99,
+  "phase_error": 1.22,
+  "used": 38,
+  "seconds": 24.4,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 1.01,
+  "used": 54,
+  "seconds": 32.6,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.89,
+  "used": 38,
+  "seconds": 22.9,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 6,
+  "pixels": 42,
+  "score": 89,
+  "phase_error": 2.03,
+  "used": 42,
+  "seconds": 27.1,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 6,
+  "pixels": 42,
+  "score": 100,
+  "phase_error": 0.96,
+  "used": 46,
+  "seconds": 28.2,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 6,
+  "pixels": 42,
+  "score": 0,
+  "phase_error": 84.33,
+  "used": 42,
+  "seconds": 27.3,
+  "error": null
+ },
+ {
+  "seed": 201,
+  "bin": 8,
+  "pixels": 32,
+  "score": 60,
+  "phase_error": 3.15,
+  "used": 42,
+  "seconds": 27.2,
+  "error": null
+ },
+ {
+  "seed": 202,
+  "bin": 8,
+  "pixels": 32,
+  "score": 78,
+  "phase_error": 2.5,
+  "used": 42,
+  "seconds": 26.0,
+  "error": null
+ },
+ {
+  "seed": 203,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 53.88,
+  "used": 46,
+  "seconds": 28.8,
+  "error": null
+ },
+ {
+  "seed": 204,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 15.23,
+  "used": 42,
+  "seconds": 26.6,
+  "error": null
+ },
+ {
+  "seed": 205,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 57.78,
+  "used": 42,
+  "seconds": 25.4,
+  "error": null
+ },
+ {
+  "seed": 206,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 96.36,
+  "used": 42,
+  "seconds": 27.1,
+  "error": null
+ },
+ {
+  "seed": 207,
+  "bin": 8,
+  "pixels": 32,
+  "score": 9,
+  "phase_error": 5.71,
+  "used": 42,
+  "seconds": 25.0,
+  "error": null
+ },
+ {
+  "seed": 208,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 208.9,
+  "used": 42,
+  "seconds": 25.2,
+  "error": null
+ },
+ {
+  "seed": 209,
+  "bin": 8,
+  "pixels": 32,
+  "score": 71,
+  "phase_error": 2.74,
+  "used": 42,
+  "seconds": 25.5,
+  "error": null
+ },
+ {
+  "seed": 210,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 72.09,
+  "used": 42,
+  "seconds": 24.1,
+  "error": null
+ },
+ {
+  "seed": 211,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 95.93,
+  "used": 42,
+  "seconds": 22.1,
+  "error": null
+ },
+ {
+  "seed": 212,
+  "bin": 8,
+  "pixels": 32,
+  "score": 0,
+  "phase_error": 189.63,
+  "used": 42,
+  "seconds": 22.3,
+  "error": null
+ }
+]

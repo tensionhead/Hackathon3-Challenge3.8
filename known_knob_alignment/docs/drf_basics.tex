@@ -537,6 +537,62 @@ in the first two images. Every seed stays aligned down to 5 electrons per pixel,
 \end{keypoint}
 
 %===========================================================================================================
+\section{Performance versus the number of pixels}
+\label{sec:pixels}
+
+TEM-view always delivers a $256\times256$ Ronchigram spanning $\pm1.08$ times the aperture angle, i.e.\ 0.38\,mrad per pixel
+with the 45\,mrad aperture about 118 pixels in radius. A real camera may be read out with fewer pixels (binning) to
+save time or data. How few does the method need?
+
+\paragraph{Test.} Official simulator, corrector task, the same 12 seeds as in Section~\ref{sec:noise}, no noise, the
+code as submitted. Fewer pixels are made by \emph{binning}: every image is cut to a multiple of the bin factor $b$ and
+averaged over $b\times b$ blocks, as a camera with $b$ times larger pixels would record it. Script:
+\code{pixel\_study.py} in this folder.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{pixel_study.png}
+\caption{The corrector method versus the number of image pixels, on TEM-view (12 seeds, no noise). Top: the first image
+of seed 201 at each size. Bottom left: score per seed (dots) and mean (line). Bottom right: images used.}
+\label{fig:pixels}
+\end{figure}
+
+\begin{center}\small
+\begin{tabular}{rrrcccc}
+\toprule
+pixels across & bin & mrad per pixel & aperture radius (px) & mean (min) score & aligned & images \\
+\midrule
+256 & 1 & 0.38 & 118 & 100 (100) & 12/12 & 18--30 \\
+128 & 2 & 0.76 & 59 & 100 (100) & 12/12 & 18--34 \\
+85 & 3 & 1.1 & 39 & 100 (100) & 12/12 & 26--38 \\
+64 & 4 & 1.5 & 30 & 100 (100) & 12/12 & 30--42 \\
+42 & 6 & 2.3 & 20 & 90.6 (0) & 11/12 & 30--54 \\
+32 & 8 & 3.0 & 15 & 18.2 (0) & 1/12 & 42--46 \\
+\bottomrule
+\end{tabular}
+\end{center}
+``Aligned'' means a score of at least 75. No episode reached the budget.
+
+\paragraph{Results.} Down to $64\times64$ pixels (a 16-fold smaller image) every seed scores 100; only the number of
+images rises a little, from 18--30 to 30--42, because each estimate is somewhat less accurate and an extra round is
+needed. At $42\times42$ three seeds lose a few points (scores 89--99) and one fails completely (seed 212). At $32\times32$
+only one seed is still aligned; the others end with phase errors of 15 to 209 quarter waves. These runs do not run out of
+images: the method stops after its maximum number of rounds with a wrong answer.
+
+\paragraph{Why it fails.} The method needs image \emph{gradients} (Eq.~\ref{eq:chain}) and image changes per nudge
+(Eq.~\ref{eq:dI}) at each pixel. Both require that the speckle of the film is resolved. A film detail of 0.75\,\AA{} (the
+film's correlation length in TEM-view) seen through the probe at the end-game defocus of 40\,nm spans
+$0.75\,\text{\AA}/40\,\text{nm}\approx1.9$\,mrad, less than one pixel at 32 pixels across (3.0\,mrad). The speckle is
+then averaged away within a pixel, and the gradients no longer follow the film. In addition, the method smooths every
+image by one pixel, which at low pixel counts is a larger angle. We did not test these two effects separately; the first
+is the likely main cause.
+
+\begin{keypoint}
+The method needs the film's speckle to be resolved: about 30 pixels across the aperture radius (64 pixels across the
+image) are enough for a score of 100 on every seed; at 15 pixels across the radius it fails.
+\end{keypoint}
+
+%===========================================================================================================
 \section{From the equations to the code}
 \label{sec:code}
 
@@ -702,6 +758,8 @@ value \code{\_\_init\_\_} stores), so that the test on line 257 always chooses t
   drift, contamination, beam damage would look like a knob change).
 \item \textbf{Dose.} Every image costs electrons. The robust mode handles shot noise down to about 5--10 electrons
   per pixel in the authors' tests; below that it becomes unreliable.
+\item \textbf{Pixels.} The film's speckle must be resolved: at least about 30 pixels across the aperture radius
+  (Section~\ref{sec:pixels}).
 \item \textbf{The simulator is kinder than a microscope.} TEM-view's Ronchigram is \emph{fully coherent}: no finite
   source and no energy spread. The next section asks what those would do.
 \end{enumerate}
@@ -830,6 +888,8 @@ cold FEG or a monochromator matters for this method too, not only for the final 
   On TEM-view it then scores 100 at 100 and 99.8 at 30 electrons per pixel, and keeps all 12 seeds aligned down to
   5 electrons per pixel (mean 92.3), with 44--80 images. Only at 3 electrons per pixel do some seeds fail. Without the
   switch it already fails at 100 electrons per pixel, because a $0.3$\,nm nudge changes the image less than the noise.
+\item Fewer pixels (Section~\ref{sec:pixels}): binned down to $64\times64$ (30 pixels across the aperture radius) it
+  still scores 100 on every seed, with 30--42 images. At $42\times42$ one seed of 12 fails, at $32\times32$ eleven.
 \item It relies on exact knob steps. Hysteresis and jitter break the plain method; the robust variant (larger,
   two-sided steps, smoothing, averaging) tolerates moderate levels at 2--3$\times$ the images.
 \item A finite source and a chromatic energy spread do not bias it at 200\,kV in our noise-free simulation; they

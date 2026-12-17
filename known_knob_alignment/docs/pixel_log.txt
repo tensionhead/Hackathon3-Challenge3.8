@@ -1,0 +1,80 @@
+256 px seed 201 score 100 E    1.19 used  18 
+256 px seed 205 score 100 E    0.69 used  26 
+256 px seed 204 score 100 E    0.92 used  26 
+256 px seed 208 score 100 E    0.75 used  26 
+256 px seed 207 score 100 E    0.77 used  26 
+256 px seed 202 score 100 E    0.65 used  26 
+256 px seed 203 score 100 E    0.73 used  30 
+256 px seed 206 score 100 E    0.73 used  30 
+256 px seed 209 score 100 E    0.67 used  26 
+128 px seed 201 score 100 E    0.93 used  26 
+128 px seed 202 score 100 E    0.97 used  26 
+128 px seed 203 score 100 E    0.56 used  30 
+128 px seed 204 score 100 E    0.81 used  26 
+256 px seed 211 score 100 E    0.76 used  26 
+256 px seed 210 score 100 E    0.60 used  26 
+256 px seed 212 score 100 E    0.76 used  26 
+128 px seed 207 score 100 E    0.46 used  26 
+128 px seed 209 score 100 E    0.79 used  18 
+128 px seed 206 score 100 E    0.49 used  30 
+128 px seed 205 score 100 E    0.73 used  34 
+128 px seed 210 score 100 E    0.67 used  26 
+128 px seed 208 score 100 E    0.83 used  30 
+128 px seed 212 score 100 E    0.69 used  30 
+128 px seed 211 score 100 E    0.68 used  30 
+ 85 px seed 202 score 100 E    0.64 used  30 
+ 85 px seed 204 score 100 E    0.80 used  26 
+ 85 px seed 203 score 100 E    0.55 used  30 
+ 85 px seed 201 score 100 E    0.85 used  34 
+ 85 px seed 205 score 100 E    0.48 used  30 
+ 85 px seed 206 score 100 E    0.56 used  30 
+ 85 px seed 208 score 100 E    0.48 used  30 
+ 85 px seed 207 score 100 E    0.40 used  34 
+ 85 px seed 209 score 100 E    0.51 used  26 
+ 85 px seed 210 score 100 E    0.53 used  30 
+ 85 px seed 211 score 100 E    0.85 used  30 
+ 64 px seed 201 score 100 E    0.85 used  30 
+ 64 px seed 202 score 100 E    0.79 used  30 
+ 85 px seed 212 score 100 E    0.85 used  38 
+ 64 px seed 203 score 100 E    0.86 used  34 
+ 64 px seed 204 score 100 E    0.93 used  34 
+ 64 px seed 205 score 100 E    0.64 used  30 
+ 64 px seed 206 score 100 E    0.58 used  34 
+ 64 px seed 209 score 100 E    0.56 used  34 
+ 64 px seed 208 score 100 E    0.74 used  42 
+ 64 px seed 210 score 100 E    0.66 used  30 
+ 64 px seed 207 score 100 E    0.52 used  42 
+ 64 px seed 211 score 100 E    1.14 used  34 
+ 42 px seed 202 score 100 E    0.98 used  30 
+ 64 px seed 212 score 100 E    1.01 used  42 
+ 42 px seed 201 score 100 E    1.00 used  38 
+ 42 px seed 205 score 100 E    0.83 used  42 
+ 42 px seed 204 score  99 E    1.25 used  42 
+ 42 px seed 203 score 100 E    0.72 used  46 
+ 42 px seed 207 score  99 E    1.22 used  38 
+ 42 px seed 206 score 100 E    0.97 used  46 
+ 42 px seed 209 score 100 E    0.89 used  38 
+ 42 px seed 210 score  89 E    2.03 used  42 
+ 42 px seed 208 score 100 E    1.01 used  54 
+ 32 px seed 202 score  78 E    2.50 used  42 
+ 42 px seed 212 score   0 E   84.33 used  42 
+ 32 px seed 201 score  60 E    3.15 used  42 
+ 42 px seed 211 score 100 E    0.96 used  46 
+ 32 px seed 204 score   0 E   15.23 used  42 
+ 32 px seed 203 score   0 E   53.88 used  46 
+ 32 px seed 205 score   0 E   57.78 used  42 
+ 32 px seed 206 score   0 E   96.36 used  42 
+ 32 px seed 210 score   0 E   72.09 used  42 
+ 32 px seed 207 score   9 E    5.71 used  42 
+ 32 px seed 208 score   0 E  208.90 used  42 
+ 32 px seed 209 score  71 E    2.74 used  42 
+ 32 px seed 211 score   0 E   95.93 used  42 
+ 32 px seed 212 score   0 E  189.63 used  42 
+
+pixels   mean  min aligned  images E median
+   256  100.0  100   12/12  18-30      0.74
+   128  100.0  100   12/12  18-34      0.71
+    85  100.0  100   12/12  26-38      0.56
+    64  100.0  100   12/12  30-42      0.77
+    42   90.6    0   11/12  30-54      0.99
+    32   18.2    0    1/12  42-46     55.83
