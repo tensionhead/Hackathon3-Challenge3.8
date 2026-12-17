@@ -991,7 +991,7 @@ The stop rule itself, on 16 coherent, noise-free cases:
 \bottomrule
 \end{tabular}
 \end{center}
-On the realistic microscope (noise, finite source, energy spread) the gain is the same; see Section~\ref{sec:realistic}.
+On the realistic microscope (noise, finite source, energy spread) the gain at 30\,kV is the same, and at 60\,kV both codes score 99.8; see Section~\ref{sec:realistic}.
 What is left at 30\,kV is about 2\,nm of defocus: the end game's own scatter (0.7\,nm rms on an aligned probe) plus the
 under-reading, which leaves the loop converging slowly.
 
@@ -1007,29 +1007,31 @@ cold FEG or a monochromator matters for this method too, not only for the final 
 \section{A realistic microscope: all effects together}
 \label{sec:realistic}
 
-The previous sections tested one effect at a time. Here all of them act together, at 200\,kV and at 30\,kV, as on a
+The previous sections tested one effect at a time. Here all of them act together, at 200, 60 and 30\,kV, as on a
 real instrument with a cold field-emission gun:
 
 \begin{center}\small
-\begin{tabular}{lcc}
+\begin{tabular}{lccc}
 \toprule
-& 200\,kV & 30\,kV \\
+& 200\,kV & 60\,kV & 30\,kV \\
 \midrule
-effective source size (FWHM) & 0.7\,\AA & 0.7\,\AA \\
-chromatic defocus spread $\sigma_\Delta$ ($C_c=1.5$\,mm, $\Delta E=0.35$\,eV FWHM) & 1.3\,nm & 7.6\,nm \\
-shot noise & 30\,e/px & 30\,e/px \\
-film phase (rms) & 0.45\,rad & 0.95\,rad \\
+effective source size (FWHM) & 0.7\,\AA & 0.7\,\AA & 0.7\,\AA \\
+chromatic defocus spread $\sigma_\Delta$ ($C_c=1.5$\,mm, $\Delta E=0.35$\,eV FWHM) & 1.3\,nm & 3.9\,nm & 7.6\,nm \\
+shot noise & 30\,e/px & 30\,e/px & 30\,e/px \\
+film phase (rms) & 0.45\,rad & 0.70\,rad & 0.95\,rad \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\paragraph{Test.} Our simulator (\code{coherence\_lowkv/coherence\_sim.py}) with these settings; 10 random seeds per
+\paragraph{Test.} Our simulator (\code{coherence\_lowkv/coherence\_sim.py}) with these settings; the same 10 random seeds at each
 voltage, each with its own film and its own starting aberrations drawn like the challenge's; budget 150 images; no knob
 imperfections. At 30\,e/px the method measures about 18\,\% noise per pixel and therefore runs in its robust mode
 (Section~\ref{sec:noise}). The score keeps the challenge's definition with the wavelength of each voltage, so at 30\,kV
-1\,nm of defocus is $0.52\times\pi/4$ (at 200\,kV: $1.43\times\pi/4$). Script and full report:
-\code{method\_comparison/compare\_realistic.py} and \code{realistic\_report.pdf}, which also compares a second method
-not discussed here.
+1\,nm of defocus is $0.52\times\pi/4$ (at 60\,kV: $0.74\times\pi/4$; at 200\,kV: $1.43\times\pi/4$). Script and full report:
+\code{method\_comparison/compare\_realistic.py} and \code{realistic\_report.pdf} (200 and 30\,kV with
+\code{my\_submission.py}), \code{lowkv\_stop\_study.py} in this folder (60\,kV, and all runs with
+\code{ronchigram\_drf.py}). The report also compares a second method (DPC,
+Differential Patch Correlation) not discussed here.
 
 \begin{figure}[t]
 \centering
@@ -1046,7 +1048,9 @@ wavelength-aware stop rule of \code{ronchigram\_drf.py} (Section~\ref{sec:lowkv}
 \toprule
 & mean & median & min & aligned & $E$: mean (range) & images \\
 \midrule
-200\,kV & 100 & 100 & 100 & 10/10 & 0.85 (0.53--1.15) & 44 \\
+200\,kV (both codes, identical) & 100 & 100 & 100 & 10/10 & 0.85 (0.53--1.15) & 44 \\
+60\,kV & 99.8 & 100 & 99 & 10/10 & 0.84 (0.52--1.31) & 32--44 \\
+60\,kV, new stop rule & 99.8 & 100 & 99 & 10/10 & 0.88 (0.52--1.31) & 44--56 \\
 30\,kV & 90.6 & 92.5 & 78 & 10/10 & 1.74 (0.35--2.51) & 44--56 \\
 30\,kV, new stop rule & 96.8 & 98.5 & 87 & 10/10 & 1.28 (0.36--2.11) & 44--92 \\
 \bottomrule
@@ -1065,13 +1069,19 @@ With the wavelength-aware stop rule (\code{ronchigram\_drf.py}, same seeds, same
 78\,$\to$\,87, 80\,$\to$\,91), the other three were at 97--100 and keep their score; on one of them the final error grows
 from 0.35 to 1.15 quarter waves, which still scores 100. The defocus left falls from 3.5 to 2.1\,nm rms. The price is about
 two more end-game rounds: 68--92 images instead of 44--56, well within the budget of 150. At 200\,kV the two codes are
-identical.
+identical (checked on all 10 seeds).
+
+At 60\,kV ($\sigma_\Delta=3.9$\,nm, film 0.70\,rad) the method is almost as good as at 200\,kV: every seed scores 99 or
+100 with either code (mean 99.8). The residual defocus is 0.8\,nm rms, between 200\,kV (0.24\,nm) and 30\,kV. The new stop
+rule (0.77 quarter waves at 60\,kV) changes the score of only two seeds, one from 99 to 100 and one from 100 to 99, and
+adds one end-game round on most seeds (44--56 instead of 32--44 images). So the old stop rule loses points only at
+30\,kV, where the under-reading is strong, and the new one costs nothing but images at 60\,kV.
 
 \begin{keypoint}
 On a realistic 200\,kV microscope (finite source, cold-FEG energy spread, 30\,e/px) the method is as good as in the ideal
-simulator: score 100 on every seed, 44 images. At 30\,kV it still aligns every seed (mean 90.6); the remaining error is a
+simulator: score 100 on every seed, 44 images. At 60\,kV it scores 99--100 on every seed. At 30\,kV it still aligns every seed (mean 90.6); the remaining error is a
 few nanometres of defocus, because the end game stops too early. A stop rule in path length (\code{ronchigram\_drf.py})
-raises the 30\,kV mean to 96.8 and leaves 200\,kV unchanged.
+raises the 30\,kV mean to 96.8, keeps 60\,kV at 99.8 and leaves 200\,kV unchanged.
 \end{keypoint}
 
 %===========================================================================================================
@@ -1135,7 +1145,7 @@ Lupini et al.\ 2010~\cite{lupini2010} & nothing (one image) & local contrast tra
 Lupini et al.\ 2016~\cite{lupini2016} & probe position, many (4D data) & image shift per detector angle (gradient of $W$) & gold on carbon \\
 Sawada et al.\ 2017~\cite{sawada2017} & nothing (one image) & autocorrelation of sub-regions & graphene, MoS$_2$ \\
 Kimoto, Ishizuka 2017~\cite{kimoto2017} & defocus, known step & Fourier transforms, sub-areas & crystalline \\
-\code{local\_shift\_fit} (our team) & $C_1$ and $A_1$, 10--15\,nm & patch displacement by cross-correlation & amorphous (simulated) \\
+DPC (\code{dpc/}, our team) & $C_1$ and $A_1$, 10--15\,nm & patch displacement by cross-correlation & amorphous (simulated) \\
 \textbf{DRF (this report)} & $C_1$ and $A_1$, 0.3--1\,nm & intensity difference and gradient \emph{per pixel} & amorphous (simulated) \\
 \bottomrule
 \end{tabular}
@@ -1199,7 +1209,7 @@ differences and gradients at every pixel, without sub-areas or correlation, plus
 \item Fewer pixels (Section~\ref{sec:pixels}): binned down to $64\times64$ (30 pixels across the aperture radius) it
   still scores 100 on every seed, with 30--42 images. At $42\times42$ one seed of 12 fails, at $32\times32$ eleven.
 \item On a realistic microscope (Section~\ref{sec:realistic}: 0.7\,\AA{} source, cold-FEG energy spread, 30\,e/px, our
-  simulator) it scores 100 on all 10 seeds at 200\,kV with 44 images. At 30\,kV it aligns all 10 (mean 90.6); a few
+  simulator) it scores 100 on all 10 seeds at 200\,kV with 44 images, and 99--100 at 60\,kV. At 30\,kV it aligns all 10 (mean 90.6); a few
   nanometres of defocus remain. With the stop rule of \code{ronchigram\_drf.py} the 30\,kV mean is 96.8 (worst seed 87
   instead of 78), with 68--92 images; 200\,kV is unchanged.
 \item Larger apertures (Section~\ref{sec:aperture}, our simulator, 256 pixels): as submitted it works up to 75\,mrad and

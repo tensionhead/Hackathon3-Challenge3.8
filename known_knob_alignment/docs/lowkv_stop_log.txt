@@ -39,3 +39,23 @@ realistic 30 kV, 10 seeds: seed, old -> new score (images)
  971081196 100 -> 100   (44 -> 68)
 old             mean  90.6 median  92.5 min 78 E 1.74 C1 rms 3.47 nm images 44-56
 ronchigram_drf  mean  96.8 median  98.5 min 87 E 1.28 C1 rms 2.11 nm images 44-92
+
+== more (realistic microscope at 200 and 60 kV) ==
+realistic microscope, 10 seeds (200 and 30 kV my_submission: method_comparison, robust mode forced = as chosen)
+200 kV my_submission   mean 100.0 median 100.0 min 100 aligned 10/10 E 0.85 (0.53-1.15) C1 rms 0.24 nm images 44-44
+200 kV ronchigram_drf  mean 100.0 median 100.0 min 100 aligned 10/10 E 0.85 (0.53-1.15) C1 rms 0.24 nm images 44-44
+ 60 kV my_submission   mean  99.8 median 100.0 min  99 aligned 10/10 E 0.84 (0.52-1.31) C1 rms 0.81 nm images 32-44
+ 60 kV ronchigram_drf  mean  99.8 median 100.0 min  99 aligned 10/10 E 0.88 (0.52-1.31) C1 rms 0.77 nm images 44-56
+ 30 kV my_submission   mean  90.6 median  92.5 min  78 aligned 10/10 E 1.74 (0.35-2.51) C1 rms 3.47 nm images 44-56
+ 30 kV ronchigram_drf  mean  96.8 median  98.5 min  87 aligned 10/10 E 1.28 (0.36-2.11) C1 rms 2.11 nm images 44-92
+200 kV: ronchigram_drf identical to the stored my_submission result on 10/10 seeds
+60 kV seed 1997546381 100 -> 100  (44 -> 56)
+60 kV seed  218629499 100 -> 100  (44 -> 44)
+60 kV seed  797906850 100 ->  99  (32 -> 44)
+60 kV seed  902393421 100 -> 100  (44 -> 44)
+60 kV seed 1415907271 100 -> 100  (44 -> 56)
+60 kV seed 1956850848  99 -> 100  (32 -> 44)
+60 kV seed 1841603112 100 -> 100  (32 -> 44)
+60 kV seed  305154232 100 -> 100  (32 -> 44)
+60 kV seed 1842433467 100 -> 100  (44 -> 44)
+60 kV seed  971081196  99 ->  99  (44 -> 44)
