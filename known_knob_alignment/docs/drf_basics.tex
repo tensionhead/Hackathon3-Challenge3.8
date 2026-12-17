@@ -5,6 +5,7 @@
 \usepackage[margin=2.4cm]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor}
@@ -87,6 +88,7 @@ $C_3$, $A_3$: $1.54\,\mu$m. A defocus error of less than a nanometre already mat
 
 %===========================================================================================================
 \section{The Ronchigram is a distorted shadow of the specimen}
+\label{sec:shadow}
 
 This chapter explains what a Ronchigram is and why its appearance tells us about the aberrations. Everything the
 method does later (Chapter~3) rests on one equation, Eq.~\eqref{eq:shadow}, and on one matrix, the Hessian $H$.
@@ -412,6 +414,7 @@ solve, 18--30 images per tuning. In the challenge simulator it scores 100 on eve
 
 %===========================================================================================================
 \section{The robust variant}
+\label{sec:robust}
 
 The code has a second mode, originally meant for noisy (low-dose) images. It switches on automatically when two
 images taken at the same settings differ by more than 2\,\% per pixel, or can be forced on
@@ -644,7 +647,7 @@ aperture (mrad) & mrad per pixel & mean score (aligned) & images & mean score (a
 images as at 45\,mrad.
 
 \paragraph{Why the large aperture hurts.} The starting aberrations grow steeply with angle (coma as $\theta^3$, $C_3$ as
-$\theta^4$). At large angles the local magnification $H$ of the shadow image (Section~2) is so large that the film's speckle
+$\theta^4$). At large angles the local magnification $H$ of the shadow image (Section~\ref{sec:shadow}) is so large that the film's speckle
 becomes much finer than a pixel and averages to a featureless grey (Fig.~\ref{fig:aperture}, top: the outer ring at
 120 and 150\,mrad). These pixels carry no information about the film slope, and Eq.~\eqref{eq:chain} does not hold for them.
 At 150\,mrad the 45\,mrad disc is only 9\,\% of the aperture, so the useless pixels are the large majority, and the robust
@@ -1016,6 +1019,87 @@ few nanometres of defocus.
 \end{keypoint}
 
 %===========================================================================================================
+\section{Related work}
+\label{sec:related}
+
+The physical principle of DRF is established; we do not claim it as new. This section condenses the literature
+report on the \code{main} branch (\code{known\_knob\_alignment/literature\_report.md}, 17 December 2026), keeping the
+corrector part.
+
+\paragraph{The principle is known.} That the local magnification of a Ronchigram is the inverse of the Hessian of the
+aberration function (Section~\ref{sec:shadow}), and that small known changes between Ronchigrams therefore give all coefficients by
+least squares, goes back to Krivanek, Dellby and Lupini. Their patent~\cite{patent} shifts the probe by a calibrated
+distance, measures the displacement of Ronchigram sub-areas (e.g.\ by cross-correlation), fits all coefficients by least
+squares and corrects automatically (see also~\cite{dellby2001}). Their earlier paper~\cite{krivanek1999}, often cited
+for this method, measured the aberrations from the shifts of bright-field images at different detection angles and
+judged Ronchigrams by eye. Ma et al.~\cite{ma2025} summarise the standard Ronchigram route as: segment the
+Ronchigrams, change one known parameter at a time (``e.g., a known defocus change or beam shift''), cross-correlate and
+fit; they attribute it to Nion, later adopted by JEOL. Ronchigram methods (Nion, JEOL) and a method based on dark-field
+images (CEOS) are in commercial products~\cite{kimoto2017}.
+
+\begin{center}\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{2.6cm}}
+\toprule
+work & changed between images & measured & specimen \\
+\midrule
+Krivanek et al.\ 1999~\cite{krivanek1999} & detection angle of bright-field images & image shifts (gradient of $W$) & gold particles \\
+Krivanek et al., patent~\cite{patent} & probe position (calibrated shift) & displacement of sub-areas & thin sample \\
+Sawada et al.\ 2008~\cite{sawada2008} & defocus, $\pm128$\,nm & autocorrelation of segments, ellipse fit & amorphous film \\
+Lupini et al.\ 2010~\cite{lupini2010} & nothing (one image) & local contrast transfer function of patches & amorphous film \\
+Lupini et al.\ 2016~\cite{lupini2016} & probe position, many (4D data) & image shift per detector angle (gradient of $W$) & gold on carbon \\
+Sawada et al.\ 2017~\cite{sawada2017} & nothing (one image) & autocorrelation of sub-regions & graphene, MoS$_2$ \\
+Kimoto, Ishizuka 2017~\cite{kimoto2017} & defocus, known step & Fourier transforms, sub-areas & crystalline \\
+\code{local\_shift\_fit} (our team) & $C_1$ and $A_1$, 10--15\,nm & patch displacement by cross-correlation & amorphous (simulated) \\
+\textbf{DRF (this report)} & $C_1$ and $A_1$, 0.3--1\,nm & intensity difference and gradient \emph{per pixel} & amorphous (simulated) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{What differs here.} Compared with the patent~\cite{patent}, the closest work:
+\begin{itemize}[itemsep=1pt]
+\item \emph{Same}: local magnification as the inverse Hessian, known changes, a least-squares fit for all
+  coefficients, automatic correction.
+\item \emph{Different}: the motion enters \emph{per pixel} through intensity differences and gradients
+  (Eqs.~\ref{eq:dI}, \ref{eq:chain}), without sub-areas, correlation or feature tracking; the known changes are tiny steps of
+  $C_1$, $A_{1x}$, $A_{1y}$ instead of probe shifts. A known defocus change between Ronchigrams is itself established
+  practice~\cite{sawada2008,kimoto2017,ma2025}.
+\item The end game averages results at $+40$ and $-40$\,nm of added defocus to cancel the error of the ray picture.
+  Averaging over- and underfocus has been done before for coma and three-fold astigmatism~\cite{kimoto2017}, without this
+  reasoning.
+\end{itemize}
+The patent's claim~5 is broad (record a Ronchigram, change an optical setting, record a second one, compare); it covers
+the general idea of DRF. By the literature report's estimate its term ended in early 2021 (filed 12 October 2000, extended
+by 128 days); this is not legal advice.
+
+\paragraph{What the variant gains and loses.} \emph{Gain}: few images: one estimate of all ten coefficients costs 4
+acquisitions, a whole alignment 18--30, and it works on the raw, misaligned Ronchigram, where sub-areas are hard to match.
+\emph{Loss}: the steps are tiny, so knob errors matter: with hysteresis, jitter or drift the plain mode fails
+(Section~\ref{sec:robust}), whereas methods that track displacements can use larger steps.
+
+\paragraph{Optimisation and machine learning.} Other work does not solve for the aberrations from image motion but
+optimises a quality measure or learns from simulated data: a convolutional network that picks the convergence angle from one
+Ronchigram~\cite{schnitzer2020}; Bayesian optimisation of dark-field image variance on a real microscope (BEACON,
+up to 150 iterations for seven aberrations)~\cite{beacon}; a network predicting emittance growth from
+Ronchigrams~\cite{ma2025}; a variational autoencoder with expectation maximisation for defocus and two-fold astigmatism from
+about 20 Ronchigrams~\cite{vanhulst2026}; and a patent on a transformer trained on paths through the alignment
+settings~\cite{fei2026}. Several of these were shown on real microscopes; DRF was not, which is their main advantage. For
+scale, Pattison et al.~\cite{beacon} give 44 images and 68\,s for one tableau of the CEOS software; our image counts come
+from a simulator and are not directly comparable.
+
+\paragraph{Public code and limits of the search.} A GitHub search (17 December 2026) found mostly Ronchigram simulators
+and neural-network projects, judged by their descriptions, and no implementation of this algorithm. The search took hours,
+not weeks; vendor software (CEOS, Nion, JEOL, Thermo Fisher) is not public, and a per-pixel evaluation may be in use there.
+Refs.~\cite{krivanek1999,patent,sawada2008,kimoto2017} were read in full, \cite{lupini2010,lupini2016,sawada2017,
+schnitzer2020,beacon,ma2025,vanhulst2026} in their main sections, \cite{fei2026} as an abstract, and \cite{dellby2001} only
+as described in other papers.
+
+\begin{keypoint}
+The loop ``known change, measure the motion, fit all coefficients, correct'' is standard and patented since 2000.
+What we did not find is its per-pixel form: tiny known steps of defocus and astigmatism, evaluated from intensity
+differences and gradients at every pixel, without sub-areas or correlation, plus the $\pm40$\,nm average.
+\end{keypoint}
+
+%===========================================================================================================
 \section{Summary}
 
 \begin{itemize}[itemsep=2pt]
@@ -1047,5 +1131,39 @@ few nanometres of defocus.
 Section~\ref{sec:code}). Stress test: \code{stress\_test/}. Detailed derivation: \code{known\_knob\_explained.pdf} in this folder (\code{known\_knob\_alignment/docs/}).
 Coherence and low-voltage simulations: \code{coherence\_sim.py} and \code{lowkv\_temview.py}, with the tables from
 \code{make\_student\_tables.py}, in \code{coherence\_lowkv/}.
+
+\begin{thebibliography}{99}\small
+\bibitem{krivanek1999} O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-\AA{} electron beams, Ultramicroscopy 78
+  (1999) 1--11. \href{https://doi.org/10.1016/s0304-3991(99)00013-3}{doi}
+\bibitem{patent} O. L. Krivanek, N. Dellby, A. R. Lupini, Autoadjusting charged-particle probe-forming apparatus,
+  US patent 6,552,340 B1 (filed 2000, granted 2003).
+\bibitem{sawada2008} H. Sawada et al., Measurement method of aberration from Ronchigram by autocorrelation function,
+  Ultramicroscopy 108 (2008) 1467--1475. \href{https://doi.org/10.1016/j.ultramic.2008.04.095}{doi}
+\bibitem{lupini2010} A. R. Lupini, P. Wang, P. D. Nellist, A. I. Kirkland, S. J. Pennycook, Aberration measurement using
+  the Ronchigram contrast transfer function, Ultramicroscopy 110 (2010) 891--898.
+  \href{https://doi.org/10.1016/j.ultramic.2010.04.006}{doi}
+\bibitem{lupini2016} A. R. Lupini, M. Chi, S. Jesse, Rapid aberration measurement with pixelated detectors, Journal of
+  Microscopy 263 (2016) 43--50. \href{https://doi.org/10.1111/jmi.12372}{doi}
+\bibitem{sawada2017} H. Sawada, C. S. Allen, S. Wang, J. H. Warner, A. I. Kirkland, Aberration measurement of the
+  probe-forming system of an electron microscope using two-dimensional materials, Ultramicroscopy 182 (2017) 195--204.
+  \href{https://doi.org/10.1016/j.ultramic.2017.06.024}{doi}
+\bibitem{kimoto2017} K. Kimoto, K. Ishizuka, Rapid measurement of low-order aberrations using Fourier transforms of
+  crystalline Ronchigrams, Ultramicroscopy 180 (2017) 59--65. \href{https://doi.org/10.1016/j.ultramic.2017.03.021}{doi}
+\bibitem{schnitzer2020} N. Schnitzer, S. H. Sung, R. Hovden, Optimal STEM convergence angle selection using a
+  convolutional neural network and the Strehl ratio, Microscopy and Microanalysis 26 (2020) 921--928.
+  \href{https://doi.org/10.1017/s1431927620001841}{doi}
+\bibitem{beacon} A. J. Pattison et al., BEACON -- automated aberration correction for scanning transmission electron
+  microscopy using Bayesian optimization, npj Computational Materials 11 (2025) 274.
+  \href{https://doi.org/10.1038/s41524-025-01766-4}{doi}
+\bibitem{ma2025} D. Ma et al., Emittance minimization for aberration correction I: Aberration correction of an electron
+  microscope without knowing the aberration coefficients, Ultramicroscopy 273 (2025) 114137.
+  \href{https://doi.org/10.1016/j.ultramic.2025.114137}{doi}
+\bibitem{vanhulst2026} J. S. van Hulst, W. P. M. H. Heemels, D. J. Antunes, Bridging the simulation-to-reality gap in
+  electron microscope calibration via VAE-EM estimation, preprint (2026). \href{https://arxiv.org/abs/2603.16549}{arXiv:2603.16549}
+\bibitem{fei2026} M. Diephuis et al. (FEI Company), Microscope aberration correction, US patent 12,531,204 B2 (2026).
+\bibitem{dellby2001} N. Dellby, O. L. Krivanek, P. D. Nellist, P. E. Batson, A. R. Lupini, Progress in
+  aberration-corrected scanning transmission electron microscopy, Journal of Electron Microscopy 50 (2001) 177--185.
+  \href{https://doi.org/10.1093/jmicro/50.3.177}{doi}
+\end{thebibliography}
 
 \end{document}
