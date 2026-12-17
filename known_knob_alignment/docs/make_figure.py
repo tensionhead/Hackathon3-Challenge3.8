@@ -1,6 +1,6 @@
 """Figure for known_knob_explained.pdf: misaligned Ronchigram, the change from a 0.3 nm C1 nudge, corrected.
 
-    python literature/known_knob_notes/make_figure.py
+    python known_knob_alignment/docs/make_figure.py
 """
 from pathlib import Path
 

@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[0] / "literature" / "known_knob_notes"))
+sys.path.insert(0, str(HERE.parents[0] / "known_knob_alignment" / "docs"))
 import coherence_sim as cs  # noqa: E402
 
 sys.path.insert(0, str(HERE))

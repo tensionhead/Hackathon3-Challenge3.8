@@ -418,7 +418,7 @@ rim. ``Contrast'' is the standard deviation of the normalised image.}
 
 \subsection{What it does to the method: a simulation}
 TEM-view cannot simulate either effect, so we wrote a small Ronchigram simulator with the same physics and geometry
-plus incoherent sums over source points and over defocus (\code{literature/known\_knob\_notes/coherence\_sim.py}), and ran the
+plus incoherent sums over source points and over defocus (\code{known\_knob\_alignment/docs/coherence\_sim.py}), and ran the
 unchanged DRF code on it (3 random misalignments, drawn like the challenge's, each with its own random film).
 $E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
 
@@ -502,7 +502,7 @@ cold FEG or a monochromator matters for this method too, not only for the final 
 \end{itemize}
 
 \paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in
-Section~\ref{sec:code}). Stress test: \code{stress\_test/}. In this folder (\code{literature/known\_knob\_notes/}):
+Section~\ref{sec:code}). Stress test: \code{stress\_test/}. In this folder (\code{known\_knob\_alignment/docs/}):
 the detailed derivation \code{known\_knob\_explained.pdf}, the coherence and low-voltage simulations
 \code{coherence\_sim.py} and \code{lowkv\_temview.py}, and the tables from \code{make\_student\_tables.py}.
 

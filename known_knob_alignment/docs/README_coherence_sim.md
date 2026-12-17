@@ -164,7 +164,7 @@ gives 2.8× less phase. The tolerance in knob units (nm of C1, µm of C3, ...) i
 
 ## Usage
 
-    .venv/bin/python literature/known_knob_notes/coherence_sim.py figure                 # coherence_effects.png
-    .venv/bin/python literature/known_knob_notes/coherence_sim.py test 3 200             # known-knob, 200 kV conditions
-    .venv/bin/python literature/known_knob_notes/coherence_sim.py test 3 30              # 30 kV conditions
+    .venv/bin/python known_knob_alignment/docs/coherence_sim.py figure                 # coherence_effects.png
+    .venv/bin/python known_knob_alignment/docs/coherence_sim.py test 3 200             # known-knob, 200 kV conditions
+    .venv/bin/python known_knob_alignment/docs/coherence_sim.py test 3 30              # 30 kV conditions
     .venv/bin/python method_comparison/compare_realistic.py --seeds 10 --dose 30         # method comparison
