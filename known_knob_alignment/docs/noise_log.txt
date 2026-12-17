@@ -1,0 +1,146 @@
+dose None seed 201 adaptive score 100 E   1.19 used  18 
+dose None seed 208 adaptive score 100 E   0.75 used  26 
+dose None seed 202 adaptive score 100 E   0.65 used  26 
+dose None seed 206 adaptive score 100 E   0.73 used  30 
+dose None seed 205 adaptive score 100 E   0.69 used  26 
+dose None seed 207 adaptive score 100 E   0.77 used  26 
+dose None seed 204 adaptive score 100 E   0.92 used  26 
+dose None seed 203 adaptive score 100 E   0.73 used  30 
+dose None seed 209 adaptive score 100 E   0.67 used  26 
+dose None seed 210 adaptive score 100 E   0.60 used  26 
+dose None seed 211 adaptive score 100 E   0.76 used  26 
+dose None seed 212 adaptive score 100 E   0.76 used  26 
+dose  100 seed 201 adaptive score 100 E   1.03 used  44 
+dose  100 seed 202 adaptive score 100 E   0.63 used  44 
+dose  100 seed 201 plain    score   0 E   9.54 used  42 
+dose  100 seed 202 plain    score  99 E   1.26 used  50 
+dose  100 seed 203 adaptive score 100 E   0.69 used  44 
+dose  100 seed 204 plain    score  32 E   4.22 used  42 
+dose  100 seed 203 plain    score   0 E  28.06 used  42 
+dose  100 seed 204 adaptive score 100 E   0.90 used  44 
+dose  100 seed 205 adaptive score 100 E   0.47 used  44 
+dose  100 seed 205 plain    score   0 E   7.96 used  42 
+dose  100 seed 206 adaptive score 100 E   0.64 used  44 
+dose  100 seed 207 adaptive score 100 E   0.86 used  44 
+dose  100 seed 206 plain    score   0 E  27.75 used  42 
+dose  100 seed 208 adaptive score 100 E   0.77 used  44 
+dose  100 seed 207 plain    score  78 E   2.51 used  42 
+dose  100 seed 208 plain    score   7 E   5.84 used  50 
+dose  100 seed 209 adaptive score 100 E   0.97 used  44 
+dose  100 seed 209 plain    score  96 E   1.63 used  42 
+dose  100 seed 210 adaptive score 100 E   0.69 used  44 
+dose  100 seed 211 adaptive score 100 E   0.98 used  44 
+dose  100 seed 210 plain    score  33 E   4.18 used  46 
+dose  100 seed 211 plain    score   0 E 110.01 used  42 
+dose  100 seed 212 adaptive score 100 E   0.64 used  44 
+dose   30 seed 201 adaptive score  98 E   1.38 used  44 
+dose   30 seed 201 plain    score   0 E 104.23 used  42 
+dose   30 seed 202 adaptive score  99 E   1.25 used  44 
+dose  100 seed 212 plain    score   0 E  15.06 used  50 
+dose   30 seed 202 plain    score   0 E  80.28 used  42 
+dose   30 seed 203 adaptive score 100 E   0.68 used  44 
+dose   30 seed 203 plain    score   0 E 232.05 used  42 
+dose   30 seed 204 adaptive score 100 E   0.74 used  44 
+dose   30 seed 205 adaptive score 100 E   1.02 used  44 
+dose   30 seed 204 plain    score   0 E  33.26 used  42 
+dose   30 seed 206 adaptive score 100 E   0.75 used  44 
+dose   30 seed 205 plain    score   0 E  59.18 used  42 
+dose   30 seed 206 plain    score   0 E 184.13 used  42 
+dose   30 seed 207 adaptive score 100 E   1.19 used  44 
+dose   30 seed 207 plain    score   0 E  30.06 used  42 
+dose   30 seed 208 adaptive score 100 E   0.92 used  44 
+dose   30 seed 209 adaptive score 100 E   0.77 used  44 
+dose   30 seed 208 plain    score   0 E 108.00 used  42 
+dose   30 seed 210 adaptive score 100 E   0.95 used  44 
+dose   30 seed 209 plain    score   0 E  28.54 used  42 
+dose   30 seed 211 adaptive score 100 E   1.16 used  44 
+dose   30 seed 210 plain    score   0 E  42.07 used  42 
+dose   30 seed 212 adaptive score 100 E   1.07 used  44 
+dose   30 seed 211 plain    score   0 E 232.80 used  42 
+dose   10 seed 201 adaptive score  85 E   2.20 used  44 
+dose   30 seed 212 plain    score   0 E 178.39 used  42 
+dose   10 seed 201 plain    score   0 E 177.16 used  42 
+dose   10 seed 202 adaptive score  99 E   1.32 used  44 
+dose   10 seed 202 plain    score   0 E 208.21 used  42 
+dose   10 seed 204 adaptive score  98 E   1.40 used  44 
+dose   10 seed 203 plain    score   0 E 315.79 used  42 
+dose   10 seed 203 adaptive score  99 E   1.33 used  68 
+dose   10 seed 204 plain    score   0 E  89.19 used  42 
+dose   10 seed 205 adaptive score 100 E   1.10 used  56 
+dose   10 seed 205 plain    score   0 E 156.37 used  42 
+dose   10 seed 206 plain    score   0 E 262.97 used  42 
+dose   10 seed 206 adaptive score  97 E   1.50 used  56 
+dose   10 seed 207 adaptive score  99 E   1.36 used  44 
+dose   10 seed 207 plain    score   0 E 101.11 used  42 
+dose   10 seed 208 plain    score   0 E 240.47 used  42 
+dose   10 seed 209 adaptive score  96 E   1.59 used  44 
+dose   10 seed 210 adaptive score  96 E   1.61 used  44 
+dose   10 seed 209 plain    score   0 E  90.82 used  42 
+dose   10 seed 208 adaptive score 100 E   1.18 used  62 
+dose   10 seed 210 plain    score   0 E 138.36 used  42 
+dose   10 seed 211 plain    score   0 E 289.75 used  42 
+dose   10 seed 211 adaptive score  95 E   1.68 used  62 
+dose   10 seed 212 adaptive score  95 E   1.69 used  50 
+dose   10 seed 212 plain    score   0 E 240.09 used  42 
+dose    5 seed 201 plain    score   0 E 198.52 used  42 
+dose    5 seed 202 plain    score   0 E 240.97 used  42 
+dose    5 seed 201 adaptive score  91 E   1.91 used  62 
+dose    5 seed 202 adaptive score  81 E   2.38 used  62 
+dose    5 seed 203 plain    score   0 E 333.17 used  42 
+dose    5 seed 203 adaptive score  85 E   2.22 used  62 
+dose    5 seed 204 adaptive score  75 E   2.61 used  44 
+dose    5 seed 204 plain    score   0 E 126.26 used  42 
+dose    5 seed 205 plain    score   0 E 177.91 used  42 
+dose    5 seed 205 adaptive score 100 E   1.18 used  50 
+dose    5 seed 206 plain    score   0 E 282.30 used  42 
+dose    5 seed 206 adaptive score  95 E   1.65 used  50 
+dose    5 seed 207 plain    score   0 E 139.26 used  42 
+dose    5 seed 208 plain    score   0 E 281.12 used  42 
+dose    5 seed 209 plain    score   0 E 137.45 used  42 
+dose    5 seed 207 adaptive score 100 E   1.16 used  80 
+dose    5 seed 208 adaptive score  98 E   1.45 used  74 
+dose    5 seed 209 adaptive score 100 E   1.16 used  56 
+dose    5 seed 210 plain    score   0 E 171.44 used  42 
+dose    5 seed 210 adaptive score 100 E   0.84 used  56 
+dose    5 seed 211 plain    score   0 E 299.14 used  42 
+dose    5 seed 211 adaptive score  89 E   2.03 used  68 
+dose    5 seed 212 plain    score   0 E 259.53 used  42 
+dose    3 seed 201 plain    score   0 E 206.35 used  42 
+dose    3 seed 202 plain    score   0 E 255.52 used  42 
+dose    5 seed 212 adaptive score  94 E   1.76 used  80 
+dose    3 seed 202 adaptive score  97 E   1.51 used  74 
+dose    3 seed 201 adaptive score  92 E   1.86 used  80 
+dose    3 seed 203 plain    score   0 E 338.53 used  42 
+dose    3 seed 204 plain    score   0 E 140.62 used  42 
+dose    3 seed 204 adaptive score  85 E   2.20 used  56 
+dose    3 seed 205 plain    score   0 E 186.24 used  42 
+dose    3 seed 203 adaptive score   0 E  21.87 used  92 
+dose    3 seed 206 plain    score   0 E 288.17 used  42 
+dose    3 seed 206 adaptive score  64 E   3.01 used  56 
+dose    3 seed 207 plain    score   0 E 158.39 used  42 
+dose    3 seed 207 adaptive score  97 E   1.52 used  68 
+dose    3 seed 205 adaptive score  96 E   1.59 used  92 
+dose    3 seed 208 plain    score   0 E 299.08 used  42 
+dose    3 seed 209 plain    score   0 E 154.73 used  42 
+dose    3 seed 209 adaptive score  98 E   1.39 used  56 
+dose    3 seed 210 plain    score   0 E 188.11 used  42 
+dose    3 seed 208 adaptive score  83 E   2.27 used  92 
+dose    3 seed 210 adaptive score  71 E   2.74 used  62 
+dose    3 seed 211 plain    score   0 E 306.74 used  42 
+dose    3 seed 212 plain    score   0 E 264.09 used  42 
+dose    3 seed 211 adaptive score   0 E  12.15 used  92 
+dose    3 seed 212 adaptive score   0 E  13.01 used  92 
+
+ dose variant     mean  min  >=75       acq
+ None adaptive   100.0  100  12/12   18-30  
+ None plain      100.0  100  12/12   18-30  
+  100 adaptive   100.0  100  12/12   44-44  
+  100 plain       28.8    0   3/12   42-50  
+   30 adaptive    99.8   98  12/12   44-44  
+   30 plain        0.0    0   0/12   42-42  
+   10 adaptive    96.6   85  12/12   44-68  
+   10 plain        0.0    0   0/12   42-42  
+    5 adaptive    92.3   75  12/12   44-80  
+    5 plain        0.0    0   0/12   42-42  
+    3 adaptive    65.2    0   7/12   56-92  
+    3 plain        0.0    0   0/12   42-42  

@@ -10,6 +10,8 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,fit,positioning}
 \lstset{language=Python,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,
   frame=single,framerule=0.3pt,rulecolor=\color{black!30},backgroundcolor=\color{black!3},
   keywordstyle=\color{blue!50!black}\bfseries,commentstyle=\color{green!35!black},
@@ -281,7 +283,48 @@ Errors in brackets.}
 %===========================================================================================================
 \section{The control loop}
 
-\code{align\_tem} combines everything in two rounds:
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=black!60, rounded corners=2pt, fill=blue!4, align=center, font=\small, inner sep=4pt,
+              text width=60mm, execute at begin node=\hyphenpenalty10000\relax},
+  meas/.style={box, fill=green!5},
+  side/.style={box, fill=yellow!8, text width=50mm},
+  term/.style={draw=black!60, rounded corners=8pt, fill=black!6, align=center, font=\small\bfseries, inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]}, thick, black!70}]
+  \node[term] (start) at (0,0) {start: knobs at their present readings};
+  \node[box, below=5mm of start] (cs) {$C_s=(\Delta f_S/1.2)^2/\lambda$ from the given Scherzer defocus};
+  \node[meas, below=5mm of cs] (s1) {\textbf{series 1}: 5 images at $-80$, $-40$, 0, $+40$, $+80$\,nm
+     around the present focus $\to$ \emph{measure}, starting with the coarse search};
+  \node[box, below=5mm of s1] (c1) {\textbf{correct}: move the focus knob by $\Delta f_S-\Delta f$,
+     subtract the measured $A_1$ from the stigmator};
+  \node[meas, below=5mm of c1] (s2) {\textbf{series 2}: 5 images at $-60$, $-30$, 0, $+30$, $+60$\,nm
+     $\to$ \emph{measure}, starting from the expected answer (no search)};
+  \node[box, below=5mm of s2] (c2) {\textbf{correct} again};
+  \node[term, below=5mm of c2] (done) {Scherzer focus, no astigmatism (10 images)};
+  \foreach \a/\b in {start/cs, cs/s1, s1/c1, c1/s2, s2/c2, c2/done} \draw[arr] (\a) -- (\b);
+  % one measurement
+  \node[side, left=14mm of s1, yshift=12mm] (m1) {\textbf{1.} each image: $I/\langle I\rangle-1$, Hann window, Fourier
+     transform $F_j(\vk)$; offsets as actually set};
+  \node[side, below=4mm of m1] (m2) {\textbf{2.} for a trial $(\Delta f, A_{1x}, A_{1y}, \alpha)$: project out the
+     specimen at every frequency $\to$ misfit (Eq.~\ref{eq:residual})};
+  \node[side, below=4mm of m2] (m3) {\textbf{3.} minimise the misfit: coarse grid (series 1 only), then robust
+     least squares};
+  \node[side, below=4mm of m3] (m4) {\textbf{4.} refine (4 rounds): estimate the phase, subtract the image terms
+     beyond the weak-phase model, fit again};
+  \foreach \a/\b in {m1/m2, m2/m3, m3/m4} \draw[arr] (\a) -- (\b);
+  \node[draw=black!40, dashed, rounded corners=3pt, inner sep=5pt, fit=(m1)(m2)(m4),
+        label={[font=\small\bfseries]above:one \emph{measurement}}] (m) {};
+  \draw[black!40, dashed] (m.east |- s1) -- (s1.west);
+  \draw[black!40, dashed] (m.east |- s2) -- (s2.west);
+\end{tikzpicture}
+\caption{The TEM procedure as programmed in \code{align\_tem}. Left: what one \emph{measurement} (\code{measure},
+using \code{FocalSeries}) does with a focal series.}
+\label{fig:chart}
+\end{figure}
+
+\code{align\_tem} combines everything in two rounds (Fig.~\ref{fig:chart}):
 \begin{enumerate}[itemsep=2pt]
   \item Compute $C_s$ from the given Scherzer defocus. Read the present knob settings; everything is measured
         relative to them, so it does not matter where the knobs start.
