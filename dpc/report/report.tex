@@ -190,25 +190,40 @@ Table~\ref{tab:lambda} shows the effect in TEM-view (fully coherent, 20 random s
 high tension changed).
 \begin{table}[h]
 \centering
-\caption{DPC with a fixed bias and with eq.~\eqref{eq:Dlambda}, TEM-view, the same 20 random seeds per row. At 200 and 300\,kV the rule gives the fixed 150\,nm.}
+\caption{DPC with a fixed bias and with eq.~\eqref{eq:Dlambda}, TEM-view, the same 20 random seeds per row. At 200 and 300\,kV the rule gives the fixed 150\,nm. Aligned: score above 75.}
 \label{tab:lambda}
 \begin{tabular}{lrrrrr}
 \toprule
-high tension, bias & mean & min & at 100 & images & C1 (median) \\
+high tension, bias & mean & min & aligned & images & C1 (median) \\
 \midrule
 300\,kV, 150\,nm (both) & 100.0 & 100 & 20/20 & 50 & $+0.32$\,nm \\
 200\,kV, 150\,nm (both) & 100.0 & 100 & 20/20 & 50 & $-0.58$\,nm \\
-80\,kV, fixed 150\,nm & 91.6 & 88 & 0/20 & 63 & $-1.38$\,nm \\
-80\,kV, rule: 250\,nm & 99.0 & 97 & 4/20 & 52 & $-0.52$\,nm \\
+80\,kV, fixed 150\,nm & 91.6 & 88 & 20/20 & 63 & $-1.38$\,nm \\
+80\,kV, rule: 250\,nm & 99.0 & 97 & 20/20 & 52 & $-0.52$\,nm \\
 \bottomrule
 \end{tabular}
 \end{table}
 On the partially coherent coherence simulator (\code{coherence\_lowkv/coherence\_sim.py}: cold FEG, 0.7\,\AA{}
-source, 30\,e/px Poisson noise) the effect is larger. At 30\,kV the fixed 150\,nm bias aligned only 2 of 10 seeds
-(mean 41.5, scores 4--99). The scaled bias of 417\,nm raised the mean to 70.6 (scores 43--94, 5 of 10 at 75 or
-more) and improved 8 of the 10 seeds; none diverged. With the scaled bias, 60\,kV (291\,nm) averaged 98.0 (minimum 94) and 80\,kV
-(250\,nm) 99.5 (minimum 97, 7 of 10 at 100), on the same 10 seeds. These two voltages were not run with the fixed
-bias on this simulator. All 30 episodes used the maximum of 72 acquisitions: the stop rule was never reached.
+source, 30\,e/px Poisson noise; Table~\ref{tab:lambda_coh}) the effect is larger. TEM-view offers only 80, 200 and
+300\,kV, so 30 and 60\,kV exist only here. At 30\,kV the scaled bias raised the mean from 41.5 to 70.6 and improved 8
+of the 10 seeds, but only 3 of 10 are aligned: 30\,kV, where the film is a strong phase object and the chromatic
+blur is largest, is not solved. At 60 and 80\,kV every seed is aligned. These two voltages were not run with the
+fixed bias on this simulator. All episodes used the maximum of 72 acquisitions: the stop rule was never reached.
+\begin{table}[h]
+\centering
+\caption{DPC on the coherence simulator (cold FEG, Cc 1.5\,mm, $\Delta E$ 0.35\,eV; 0.7\,\AA{} source; 30\,e/px),
+the same 10 random seeds per row. Aligned: score above 75. All rows with the scaled bias of eq.~\eqref{eq:Dlambda}.}
+\label{tab:lambda_coh}
+\begin{tabular}{lrrrrr}
+\toprule
+high tension, bias & mean & min & aligned & images & C1 (median) \\
+\midrule
+30\,kV, rule: 417\,nm & 70.6 & 43 & 3/10 & 72 & $-0.94$\,nm \\
+60\,kV, rule: 291\,nm & 98.0 & 94 & 10/10 & 72 & $+0.08$\,nm \\
+80\,kV, rule: 250\,nm & 99.5 & 97 & 10/10 & 72 & $+0.24$\,nm \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 %-----------------------------------------------------------------------------------------------------------
 \section{Measuring patch displacements}
