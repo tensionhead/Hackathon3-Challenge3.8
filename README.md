@@ -58,6 +58,31 @@ simulator, 40 cases not used to choose the settings (the images have mean intens
 The official simulator with the same Poisson noise added (seeds 201-212, adaptive version), mean (min): 100 (100) at 100
 electrons per pixel, 99.8 (99) at 30, 98.9 (94) at 10, 95.0 (89) at 5.
 
+### Imperfect knobs
+
+The team's stress test (`stress_test/` on branch `method-archive`, official simulator with knob errors added, 10 random seeds per condition) shows the
+main weakness of the default mode: its 0.3 nm steps are as small as realistic knob errors. Mean score (worst seed):
+
+| Knob error | Default (as submitted) | Robust mode forced on | `local_shift_fit` |
+| --- | --- | --- | --- |
+| none | 100 (100) | 100 (100) | 100 (100) |
+| gain 2 % | 100 (100) | 100 (100) | 100 (100) |
+| gain 5 % | 100 (100) | 100 (100) | 98.9 (98) |
+| hysteresis 0.2 u | 6.0 (0) | 85.4 (48) | 82.6 (67) |
+| hysteresis 0.5 u | 0 (0) | 40.5 (3) | 30.8 (8) |
+| jitter 0.1 u | 3.6 (0) | 96.8 (80) | 97.0 (73) |
+| jitter 0.3 u | 0 (0) | 40.9 (1) | 64.4 (9) |
+| drift 0.01 u per image | 14.2 (1) | 99.1 (98) | 99.9 (99) |
+| drift 0.03 u per image | 72.0 (2) | 98.5 (90) | 99.1 (97) |
+| gain 2 %, hysteresis 0.2 u, jitter 0.1 u, drift 0.01 u | 0.4 (0) | 80.5 (70) | 86.5 (69) |
+| acquisitions | 18-54 | 32-92 | 48-72 |
+
+u is the knob change that adds pi/4 of phase at 30 mrad (0.69 nm for C1 and A1). "Robust mode" is the noise mode above, forced on
+by `known_knob_robust.py` there; the submission does not switch to it by itself when only the knobs are imperfect. The first
+two columns are from `stress_results_robust_10seeds.json` there; we ran `local_shift_fit` with the same script, seeds and
+knob errors on 17 December 2026. With 10 seeds, differences of a few points are not significant.
+In the contest the knobs are exact, so the default mode is submitted. On a real microscope use the robust mode or `local_shift_fit` (same branch).
+
 ## TEM: focal series with the specimen eliminated
 
 1. Five images at known defocus offsets. At each spatial frequency the best specimen value is projected out; what is left
@@ -101,6 +126,7 @@ for [1], [3] and [6] we relied on abstracts and on descriptions in later papers,
 * Added Poisson noise (our test; the contest data has none): TEM stays at 99 down to 50 electrons per pixel, the lowest dose
   tested. The corrector becomes unreliable below about 5 electrons per pixel.
 * Tests with random films and random aberrations (independent simulator, 15 cases): mean 100.
-* The method assumes exact knob steps, no drift during the 4-image groups, and a known aperture angle. A real
-  microscope has hysteresis and drift; we have not tested those.
+* The corrector method assumes exact knob steps, no drift within a group of images, and a known aperture angle. Hysteresis,
+  jitter and drift make the default mode fail (see "Imperfect knobs"). The TEM part was not tested with imperfect knobs, and nothing
+  was tested on a real microscope.
 * The TEM part takes Cs from the given Scherzer focus and the focal spread from the acquisition metadata.
