@@ -1,0 +1,363 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\bw}{\bar w}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{Corrector alignment by local shift fitting:\\ how the \code{local\_shift\_fit} method works}
+\author{TEM-view hackathon, Challenge 2, corrector task (\code{corrector-ronch})}
+\date{17 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\noindent\textbf{Summary.}
+The method measures all ten corrector aberration coefficients (C1, A1, B2, A2, C3, A3, the non-round ones
+complex) from how small patches of the Ronchigram move when a known knob is wiggled. It records image pairs at
+$\pm$ a small known perturbation around a large defocus bias, measures the local displacement of about 300 patches by
+cross-correlation, and solves one robust linear least-squares problem for all coefficients at once. It then
+corrects them and repeats. One iteration costs 12 acquisitions. The first iteration takes a typical seed from score 0
+(B2 and A2 above $1\,\mu$m) to tens of nm of residual, and the method usually stops after four iterations
+(48 acquisitions). On 500 random seeds under hackathon conditions it scored 100 on every episode, using 50
+acquisitions on average (at most 72) out of a budget of 150.
+
+\medskip\noindent
+Code: \code{local\_shift\_fit/corrector\_shift\_fit.py} (the method) and \code{local\_shift\_fit/submission.py}
+(entry point for \code{evaluate.py}). Every figure and number below comes from
+\code{local\_shift\_fit/report/make\_figures.py}. It runs the unchanged method on the simulator, records it through hooks
+and, for this report only, compares it with the hidden truth (\code{reveal}, \code{score}). The submission itself never
+sees the truth.
+
+\tableofcontents
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The problem}
+
+In the \code{corrector-ronch} task the probe corrector of a 200\,kV STEM has a seeded, hidden misalignment. The
+submission can set the knobs (defocus, $C_s$, and magnitude and angle of A1, B2, A2, A3) and acquire Ronchigrams
+(256$\times$256 pixels, 45\,mrad aperture) of an amorphous film. It has 150 acquisitions and 5 minutes. The knob
+readings do not show the true optics. The score depends on the residual aberrations of the true optics: 100 when the
+phase error stays below about $\pi/4$ out to 30\,mrad, i.e.\ when the flat centre of the Ronchigram reaches about
+30\,mrad.
+
+\subsection{Notation}
+A beam angle is written as a complex number $w = \theta_x + i\theta_y$ (radians), with $\bw$ its conjugate. The
+aberration function in length units, using the conventions of the code, is
+\begin{equation}
+W(w) = \tfrac12 C_1 |w|^2 + \tfrac12\,\mathrm{Re}(A_1\bw^2) + \mathrm{Re}(B_2\bw|w|^2) + \tfrac13\,\mathrm{Re}(A_2\bw^3)
+     + \tfrac14 C_3|w|^4 + \tfrac14\,\mathrm{Re}(A_3\bw^4),
+\end{equation}
+with phase $\chi = 2\pi W/\lambda$ ($\lambda = 2.51$\,pm). The complex coefficients $A_1, B_2, A_2, A_3$ are split into
+real and imaginary parts, which gives the ten-element parameter vector
+\[
+c = (C_1,\ \mathrm{Re}A_1,\ \mathrm{Im}A_1,\ \mathrm{Re}B_2,\ \mathrm{Im}B_2,\ \mathrm{Re}A_2,\ \mathrm{Im}A_2,\ C_3,\
+\mathrm{Re}A_3,\ \mathrm{Im}A_3),
+\]
+in nm for the first seven entries and $\mu$m for the last three. The knob settings map to the same vector
+(\code{knob\_vector}): a magnitude $m$ at angle $\phi$ of an $n$-fold term becomes $m\,e^{in\phi}$.
+
+What the method needs is the complex gradient $\nabla W = \partial_x W + i\,\partial_y W = 2\,\partial W/\partial\bw$,
+which is \emph{linear in $c$}:
+\begin{equation}
+\nabla W(w) = C_1 w + A_1\bw + \bigl(2B_2|w|^2 + \bar B_2 w^2\bigr) + A_2\bw^2 + C_3|w|^2 w + A_3\bw^3
+\;=\; \sum_k c_k\, b_k(w).
+\label{eq:grad}
+\end{equation}
+The ten basis gradients $b_k(w)$ are \code{grad\_basis(w)} in the code.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Physics: what a Ronchigram patch shows}
+
+In the geometric (ray) picture, the Ronchigram pixel at angle $w$ shows the specimen at the position where that ray
+crosses the specimen plane:
+\begin{equation}
+x(w) = \nabla W(w) + x_0,
+\end{equation}
+with $x_0$ the probe position. Close to the axis $\nabla W$ is small and the pattern varies slowly: that is the flat
+centre. At larger angles the map stretches, folds and forms caustics. The Ronchigram is a distorted shadow image of
+the film, and the distortion \emph{is} the aberration gradient.
+
+\paragraph{Defocus bias.}
+At the start of an episode the Ronchigram is a tangle of caustics (Figure~\ref{fig:bias}, left), and a patch cannot
+be followed from one image to the next. The method therefore always adds a large known defocus $D = \pm150$\,nm, so
+the total gradient is $D\,w + \nabla W(w)$. When $|D|$ is large compared with the aberration-induced Hessian, the map
+$w\mapsto x$ is one-to-one over the aperture: the whole Ronchigram becomes a slightly distorted shadow image
+(Figure~\ref{fig:bias}, middle and right), and every patch shows a distinct, trackable piece of the film.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.85\textwidth]{figures/bias.pdf}
+\caption{Seed 7 at the start of the episode (true B2 $\approx1.24\,\mu$m, A2 $\approx1.45\,\mu$m, C3 $\approx44\,\mu$m).
+Left: no bias, a tangle of caustics. Middle and right: the same optics with a $\mp150$\,nm defocus bias; the film is
+now imaged everywhere as a shadow image with a slowly varying magnification. The texture runs in different directions
+in different regions: that is the local Hessian of $W$.}
+\label{fig:bias}
+\end{figure}
+
+\subsection{The pair equation}
+Now change a knob by a known small amount whose gradient is $g(w)$ (for a defocus step $\delta$: $g = \delta\,w$; for
+an A1 step: $g = \delta\,\bw$ or $i\delta\,\bw$), and take one image at $-$ and one at $+$ that change, both at bias
+$D$. A film feature at specimen position $x$ appears at angle $w_+$ in the $+$ image and at $w_-$ in the $-$ image:
+\[
+D w_+ + \nabla W(w_+) + g(w_+) + x_0^+ \;=\; x \;=\; D w_- + \nabla W(w_-) - g(w_-) + x_0^- .
+\]
+Eliminating $x$ and inserting \eqref{eq:grad} gives
+\begin{equation}
+\boxed{\;\sum_k c_k\,\bigl[b_k(w_+) - b_k(w_-)\bigr] + o \;=\; -\,g(w_+) - g(w_-) - D\,(w_+ - w_-)\;}
+\label{eq:pair}
+\end{equation}
+with one free complex constant $o = x_0^+ - x_0^-$ per pair. The equation has these properties:
+\begin{itemize}
+\item \textbf{Linear in the unknowns.} The aberrations enter only through $\nabla W$, which is linear in $c$. The
+nonlinearity of the Ronchigram sits entirely in \emph{where} the feature appears, $w_\pm$, and those positions are
+measured. No small-aberration or small-angle expansion is made, so the same equation holds at the start (micrometres
+of B2 and A2) and near convergence.
+\item \textbf{One patch gives two real equations} (the real and imaginary parts). With about 300 patches and three
+perturbations, a fit has about 900 complex equations for 10 + 6 unknowns.
+\item \textbf{The offset $o$} (two real columns per pair, \code{offsets=True}) absorbs a rigid translation of the
+pattern between the two images, for example a beam shift or probe drift that a knob change causes. A rigid
+translation is not an aberration, so it should not be attributed to C1 or A1.
+\end{itemize}
+
+\subsection{Why symmetric pairs, and why three perturbations}
+\paragraph{Symmetric $\pm$ pairs.} The method never compares a perturbed image with an unperturbed one; it always
+compares $-g$ with $+g$. The cross-correlation measures the displacement of a window centred at a fixed pixel, and the
+method places $w_-$ and $w_+$ symmetrically about that centre ($w_\pm = w_c \pm \tfrac12\Delta w$, see
+\code{solve\_symmetric}). The local magnification of the shadow image also changes between the two images. With a
+symmetric pair this change is the same on both sides, and its first-order effect on the measured displacement
+cancels.
+
+\paragraph{Three perturbations.} Linearised around a patch at $w$, eq.~\eqref{eq:pair} reads
+$H(w)\,\Delta w \approx -2g(w) - o$, where $H$ is the $2\times2$ Jacobian of $Dw + \nabla W$ (the Hessian of $W_D$, which is
+symmetric with three free entries) and $\Delta w = w_+ - w_-$. A single perturbation gives two equations per patch:
+it probes $H$ along one direction only. The method uses three:
+defocus ($g\propto w$, radial), A1 at $0^\circ$ ($g\propto\bw$) and A1 at $45^\circ$ ($g\propto i\bw$). Together they
+give six equations per patch for the three entries of the local Hessian. The local Hessian at every patch is thus
+over-determined, and the global fit asks which ten coefficients produce that Hessian field across the aperture.
+The step sizes are $\delta = 15$\,nm for defocus and 10\,nm for A1. They are large enough to move patches by several
+pixels (Figure~\ref{fig:fields}) and small enough that a patch still looks the same in both images.
+
+\subsection{Averaging over $+D$ and $-D$}
+The geometric picture is not exact. The speckle of a weak-phase film is not located exactly at $\nabla W$, and the
+resulting bias depends on the sign of $D$. A fit at one sign of $D$ alone leaves several nm of error in C1 and
+similar errors in the other low-order terms. Every iteration therefore runs the full set of pairs at $-D$ and at
+$+D$ and averages the two estimates. Figure~\ref{fig:first} shows the effect on seed 7: the C1 errors at the two
+signs are $-4.4$ and $+5.9$\,nm and average to $+0.7$\,nm, and B2 and Im\,A2 behave the same way. An error that has
+the same sign at both biases (here Re\,A2, $-35$\,nm out of $-183$\,nm) does not cancel. It is removed by the next
+iteration, because each iteration measures the remaining error afresh.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Measuring patch displacements}
+
+\paragraph{Geometry.} The optic axis is taken to be the image centre. The angular pixel size follows from the
+aperture: \code{find\_disk} measures the bright disk's radius in pixels (118.4\,px for a 45\,mrad aperture, i.e.\
+0.38\,mrad per pixel), and this calibration is done once per episode from the first image. The image axes are
+assumed to map directly onto the optical axes (\code{orient=(1,1,0)}), which is true for the simulator.
+
+\paragraph{Patches.} Patch centres lie on a 10-pixel grid inside 85\,\% of the disk radius
+(\code{patch\_centers}), 320 centres, of which 280--315 pass the checks below in a typical fit. Each patch is a $48\times48$ window, so neighbouring windows overlap.
+
+\paragraph{Cross-correlation.} For each centre (\code{patch\_shifts}) the same window is cut from the $-$ and the $+$
+image. Each is mean-subtracted and multiplied by a 2D Hann window, and the two are cross-correlated by FFT and normalised
+(normalised cross-correlation, NCC). The integer peak is refined to sub-pixel precision with a 1D parabola in each
+direction. A patch is rejected if its peak lies on the border of the correlation window, if either window is blank, or
+if the NCC peak is below 0.25. A fit needs at least 6 valid patches per pair. The NCC peak value is kept as the
+patch's weight in the fit.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/patch.pdf}
+\caption{One patch of the first $\pm$defocus pair (seed 7, bias $-150$\,nm). From left: the window in the $-$ image,
+the Hann-weighted $-$ and $+$ windows, and their normalised cross-correlation. The peak (white cross) gives the
+displacement in pixels (row, column). Peaks of 0.3--0.6 are typical: the two windows do not show identical texture,
+because the local magnification and the speckle change too.}
+\label{fig:patch}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/ronch_pairs.pdf}
+\caption{The first four of the 12 images of one iteration (seed 7, first iteration): the $\pm$defocus pair at
+$D=-150$\,nm and at $D=+150$\,nm. The differences within a pair are small and local; the patch fit reads them
+out.}
+\label{fig:pairs}
+\end{figure}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The robust fit}
+
+All valid patches of the three pairs at one bias are stacked into one real linear system (\code{solve\_symmetric}).
+It has two rows per patch (real and imaginary parts of eq.~\eqref{eq:pair}) and 16 columns: the ten coefficients plus
+two offset columns per pair. Each row is weighted by the patch's NCC peak. The system is solved by iteratively
+reweighted least squares with Huber weights:
+\begin{enumerate}
+\item solve the weighted least-squares problem;
+\item estimate the noise scale from the residuals, $\sigma = 1.4826\cdot\mathrm{median}|r|$ (median absolute
+deviation);
+\item give rows with $|r| > 2\sigma$ the weight $2\sigma/|r|$ (times the NCC weight); other rows keep their NCC weight;
+\item repeat (5 passes in total).
+\end{enumerate}
+Huber weights do not discard outliers; they reduce their influence so that a misplaced correlation peak cannot pull
+the solution far. Figure~\ref{fig:fields} shows the measured displacements of the first fit on seed 7 and which
+patches ended up down-weighted. The inliers form smooth fields; the down-weighted patches gather in the
+regions where the shadow image is most strongly distorted (large local Hessian) and the texture changes most between
+the two images. The fit residual is about 0.3\,nm RMS (in specimen-plane units of eq.~\eqref{eq:pair}) over 900
+complex equations, with a median absolute residual of 0.05\,nm. The distribution is heavy-tailed, which is why the
+robust weighting matters.
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/shift_fields.pdf}
+\caption{Measured patch displacements (arrows drawn at $2\times$ length) for the three $\pm$ pairs of the first fit
+on seed 7 ($D=-150$\,nm), on top of the $-$ image. Blue: both equations of the patch within the Huber threshold
+($2\sigma$, $\sigma = 0.05$\,nm) of the final fit. Orange: down-weighted. Displacements reach 17--21\,px.
+The three perturbations produce visibly different fields, which is what makes the local Hessian determinable.}
+\label{fig:fields}
+\end{figure}
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/first_estimate.pdf}
+\caption{Error of the first-iteration estimate (estimate $-$ truth from \code{reveal}) on seed 7, for the fit at
+$D=-150$\,nm, at $D=+150$\,nm, and their mean, which the method uses. The true values are C1 $=-4.4$\,nm,
+A1 $=(-54,37)$\,nm, B2 $=(78,1237)$\,nm, A2 $=(-183,-1436)$\,nm, C3 $=43.8\,\mu$m, A3 $=(2.2,3.2)\,\mu$m. After the
+first correction the largest residuals are about 35\,nm of A2 and 2\,$\mu$m of C3, i.e.\ 1--5\,\% of the starting
+values.}
+\label{fig:first}
+\end{figure}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{The alignment loop}
+
+\code{align\_corrector} keeps an absolute knob vector $k$ (starting from the knob readings, with $C_s$ set
+explicitly) and runs:
+\begin{enumerate}
+\item For $D \in \{-150, +150\}$\,nm and each perturbation $p \in \{$defocus 15\,nm, A1 10\,nm at $0^\circ$, A1 10\,nm at
+$45^\circ\}$: acquire at $k + D - p$ and $k + D + p$. That is $2\times3\times2 = 12$ acquisitions.
+\item Fit each bias separately (Section 4) and average the two estimates: $\hat c$.
+\item Correct: $k \leftarrow k - \hat c$.
+\item Compute the largest phase $|\chi|$ that $\hat c$ itself would produce inside 30\,mrad
+(\code{predicted\_phase}). Stop if it is below $0.25\cdot\pi/4$, i.e.\ when the latest correction was negligible.
+Also stop after 6 iterations or when the next iteration would exceed the budget.
+\item Finally set the knobs to $k$ (without bias), which is the state that is scored.
+\end{enumerate}
+Since the residual is re-measured from scratch every iteration, errors of one estimate (a few per cent, see
+Figure~\ref{fig:first}) do not accumulate: the loop is a fixed-point iteration whose error shrinks by more than an
+order of magnitude per step.
+
+\begin{table}[h]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+iter. & acq. & score & phase err. & flat (mrad) & C1 (nm) & A1 (nm) & B2 (nm) & A2 (nm) & C3 ($\mu$m) & A3 ($\mu$m)\\
+\midrule
+start & 0 & 0 & 257.2 & 3.0 & $-4.35$ & 65.4 & 1239 & 1448 & 43.75 & 3.87 \\
+0 & 12 & 38 & 3.96 & 15.5 & $-0.75$ & 2 & 6 & 36 & 2.01 & 0.17 \\
+1 & 24 & 100 & 1.11 & 28.0 & $-0.75$ & 0.1 & 1 & 8 & 0.46 & 0.05 \\
+2 & 36 & 100 & 1.05 & 29.2 & $-0.65$ & 0 & 2 & 8 & 0.28 & 0.02 \\
+3 & 48 & 100 & 0.98 & 30.2 & $-0.55$ & 0 & 2 & 8 & 0.25 & 0.02 \\
+\bottomrule
+\end{tabular}
+\caption{Seed 7, true optics after each iteration (scorer metrics; magnitudes as the scorer reports them). The
+predicted correction phases of the four iterations were 260, 4.4, 0.36 and 0.13 (units of $\pi/4$ at 30\,mrad), so the
+loop stopped after iteration 3 with 48 acquisitions.}
+\label{tab:seed7}
+\end{table}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Results}
+
+\paragraph{Twenty seeds, iteration by iteration.} Figure~\ref{fig:conv} shows the true optics after every
+iteration for seeds 1--20. All start at score 0 (phase error 73--363, flat centre 2.0--4.5\,mrad). After one iteration
+(12 acquisitions) the phase error is down by one to two orders of magnitude. After two iterations almost all seeds are
+at the floor of about 1. All twenty finish at score 100: 18 of them after 4 iterations (48 acquisitions), seeds 2 and
+4 after 5 (60), and seed 16 after 3 (36).
+
+\begin{figure}[h]
+\centering\includegraphics[width=\textwidth]{figures/convergence.pdf}
+\caption{True optics after each iteration, seeds 1--20 (one line per seed). Left: the scorer's phase error (log
+scale). Right: radius of the flat Ronchigram centre; the dashed line is the 30\,mrad target for score 100.}
+\label{fig:conv}
+\end{figure}
+
+\paragraph{500 seeds.} The 500-seed comparison (\code{eval500\_report.pdf}, official \code{evaluate.py}, random seeds
+1000--999999) gave local shift fit a score of 100 on all 500 episodes, using 50.1 acquisitions on average (at most 72)
+and 18.7\,s on average (on a shared machine). Figure~\ref{fig:eval} shows how many iterations the episodes needed.
+Known-knob alignment, the other solution in the repository, also averages 100 with fewer acquisitions (26.4), but had
+one episode at 98. Ronchigram shift search averaged 80.
+
+\begin{figure}[h]
+\centering\includegraphics[width=0.6\textwidth]{figures/eval500_used.pdf}
+\caption{Acquisitions used by local shift fit on 500 random seeds; each bar is a number of iterations
+(12 acquisitions each). All 500 episodes scored 100.}
+\label{fig:eval}
+\end{figure}
+
+\paragraph{The residual floor.} All twenty seeds end at nearly the same residual: C1 0.5--0.7\,nm, B2 2\,nm,
+A2 8--9\,nm, C3 0.23--0.28\,$\mu$m, A3 0.01--0.03\,$\mu$m, phase error 0.97--1.13 and flat centre
+28--30\,mrad. The method's own estimate of what remains is far smaller (a predicted correction of 0.13 on seed 7).
+So this floor is a systematic offset that the measurement does not see, not noise. Possible causes, not yet
+separated: the wave-optical bias that the $\pm D$ averaging removes only to first order, the limited outer patch
+radius (85\,\% of 45\,mrad), and the geometric calibration (axis at the image centre, angular scale from the disk
+edge). The floor is well inside the score-100 band, so it does not cost points in this task. It is the limit of
+the method as it stands.
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Assumptions and limits}
+\begin{itemize}
+\item \textbf{The shadow image must be invertible.} The method relies on $D=\pm150$\,nm being large enough that
+$Dw+\nabla W$ has no caustics inside 85\,\% of the aperture. With much larger starting aberrations than in this
+task, the first iteration would see folded regions. The robust fit tolerates some, but would need a larger bias or
+an outer radius that starts small and grows.
+\item \textbf{Rigid local shifts.} The derivation assumes a patch only translates between the $-$ and $+$ images.
+Local magnification changes are cancelled to first order by the symmetric pairs; strong changes lower the NCC peak,
+and the patch is down-weighted or rejected.
+\item \textbf{Known calibration and orientation.} Optic axis at the image centre, angular scale from the aperture
+size, no rotation or mirror between the image and the knob frame. This holds for the simulator. On a real
+instrument the orientation would have to be calibrated (the code has an \code{orient} parameter for that).
+\item \textbf{Knobs do what they say.} The perturbations and corrections are taken to be exact. Knob gain errors, hysteresis and drift
+were not tested for this method.
+\item \textbf{Acquisition cost.} 12 acquisitions per iteration, and usually one iteration more than strictly needed,
+because the stop rule looks at the last correction (seed 7 already scored 100 after 24 acquisitions). A looser stop
+threshold, or skipping the $+D$ half once the residual is small, would save acquisitions at some risk.
+\end{itemize}
+
+%-----------------------------------------------------------------------------------------------------------
+\section{Code map}
+\begin{center}\footnotesize
+\begin{tabular}{ll}
+\toprule
+function in \code{corrector\_shift\_fit.py} & role \\
+\midrule
+\code{grad\_basis} & basis gradients $b_k(w)$ of eq.~\eqref{eq:grad} \\
+\code{knob\_vector}, \code{vector\_to\_knob\_args} & knob settings $\leftrightarrow$ parameter vector $c$ \\
+\code{find\_disk} & aperture disk centre and radius (pixels) \\
+\code{pix\_to\_w}, \code{w\_shift\_to\_pix} & pixel $\leftrightarrow$ beam angle \\
+\code{patch\_centers} & 10\,px grid inside 85\,\% of the disk \\
+\code{patch\_shifts} & windowed NCC, sub-pixel peak, quality per patch \\
+\code{solve\_symmetric} & robust fit of eq.~\eqref{eq:pair} for one bias (used) \\
+\code{solve\_residual} & variant against an unperturbed reference (not used by \code{align}) \\
+\code{predicted\_phase} & max $|\chi|$ of an estimate inside 30\,mrad (stop rule) \\
+\code{Corrector} & absolute knob vector; applies knobs, acquires, counts \\
+\code{align\_corrector} & the loop of Section 5 \\
+\code{align} & challenge entry point; handles \code{corrector-ronch} only \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent To reproduce the figures (about 3 minutes), from the repository root:
+\begin{verbatim}
+source ../.venv/bin/activate
+PYTHONPATH=../TEM-view-hackathon-2026-main/kit \
+    python local_shift_fit/report/make_figures.py
+cd local_shift_fit/report && latexmk -pdf report.tex
+\end{verbatim}
+
+\end{document}
