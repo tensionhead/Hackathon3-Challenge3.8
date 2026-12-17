@@ -1,0 +1,142 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.9cm,top=1.6cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf,skip=3pt]{caption}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt}
+\setlength{\parskip}{2pt}
+
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\vth}{\boldsymbol{\theta}}
+\newcommand{\vk}{\mathbf{k}}
+\newcommand{\vw}{\mathbf{w}}
+\newcommand{\vG}{\mathbf{G}}
+\newcommand{\vx}{\mathbf{x}}
+
+\begin{document}
+\sloppy
+\begin{center}
+{\Large\bfseries Autonomous TEM/STEM alignment}
+\end{center}
+
+\paragraph{Overview.} Challenge 3.8 has two tasks on the TEM-view simulator: tune an aberration corrector from
+Ronchigrams (\code{corrector-ronch}, 150 images, 300\,s) and set a TEM to Scherzer focus with no astigmatism
+(\code{tem-focus-stig}, 60 images, 120\,s). Both are solved by one idea: \emph{change a knob by an amount we choose, and
+use the known change to separate the unknown specimen from the unknown lens}. The solution is one Python file (numpy,
+scipy); it needs no training and does not search over knob settings.
+
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+seeds (official \code{evaluate.py}) & TEM & corrector & leaderboard & images (TEM / corrector) \\
+\midrule
+ours, 1--10 (development) & 99.0 & 100 & 99.5 & 10 / 26--30 \\
+ours, 100 unseen seeds & 99.0 (all 99) & 100 (all 100) & 99.5 & 10 / 18--30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%=====================================================================================================
+\section*{1\quad Corrector: Differential Ronchigram Flow}
+
+\paragraph{Task and score.} The probe's aberration function is a sum of ten known shapes with unknown strengths,
+$W(\vth)=\sum_{k=1}^{10}c_kW_k(\vth)$: defocus $C_1$, two-fold astigmatism $A_1$, axial coma $B_2$, three-fold
+astigmatism $A_2$, spherical aberration $C_3$ and four-fold astigmatism $A_3$, each $n$-fold term as two Cartesian
+components. The score uses $E=\max|\chi|$ inside 30\,mrad in units of $\pi/4$, with $\chi=2\pi W/\lambda$: $E\le1$ scores
+100, otherwise $100\exp(-((E-1)/3)^2)$. At 200\,kV, $E=1$ corresponds to only 0.69\,nm of defocus.
+
+\paragraph{Shadow-image approximation.} With the probe parked on amorphous carbon near focus, each camera
+pixel corresponds to one beam angle $\vth$. The ray at angle $\vth$ crosses the film at $\vx=\nabla W(\vth)$, so the
+camera shows the film $T$ seen through a distortion set by the aberrations:
+\begin{equation}
+I(\vth)\approx T\big(\nabla W(\vth)\big).
+\end{equation}
+Its local magnification is given by the Hessian $H=\nabla\nabla W=\sum_kc_k\nabla\nabla W_k$, which is \emph{linear} in
+the ten unknowns. The film $T$ is unknown, so one image alone does not give $W$.
+
+\paragraph{Nudge a knob, watch the image move.}
+\begin{enumerate}
+\item \textbf{Film slope.} Turning knob $j$ by a small known $\delta$ moves every ray along $\vG_j=\nabla W_j$, which we
+  can compute. The film stays put, so $\partial I/\partial p_j=\vG_j\cdot\vw$, where $\vw=\nabla T$ is the film's slope.
+  A reference image plus nudges of $C_1$, $A_{1x}$ and $A_{1y}$ (4 images) give three equations per pixel for the two
+  components of $\vw$. This yields the film's slope without ever knowing the film.
+\item \textbf{All ten aberrations at once.} The chain rule gives $\nabla I=H\,\vw$. We measure $\nabla I$ in the
+  reference image and know $\vw$ from step 1, and $H$ is linear in the $c_k$. Tens of thousands of pixels therefore
+  give an over-determined linear system, which we solve by iteratively re-weighted least squares. The weighting
+  suppresses pixels where the ray picture fails (caustics, the aperture rim). Then the knobs are moved by $-c_k$.
+\item \textbf{End game.} Each round removes about 90\,\% of the error. Once the probe is nearly aligned, the centre of
+  the Ronchigram becomes flat and barely moves when nudged. The method then measures at a known extra defocus of
+  $+40$\,nm and of $-40$\,nm and averages the two results; the leading errors of the ray picture cancel. It stops
+  when the last correction is below 1.5 quarter waves at 30\,mrad.
+\end{enumerate}
+Pixels are converted to angles from the measured radius of the 45\,mrad aperture disc. Each round needs only two
+linear solves, and a whole tuning takes 18--30 of the 150 allowed images.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\linewidth]{ronch_flow.png}
+\caption{Corrector task, seed 1. (a) Misaligned Ronchigram. (b) Image change after the defocus knob was turned by
+0.3\,nm: small, but present everywhere; this is the signal the method uses. (c) After alignment: a flat centre.}
+\end{figure}
+
+%=====================================================================================================
+\clearpage
+\section*{2\quad TEM: focus and stigmation from a focal series}
+
+\paragraph{Task and score.} The simulator shows gold particles on carbon at 200\,kV with $C_s=1.2$\,mm. Two things are
+hidden: a defocus offset (the knob value we need lies within $\pm140$\,nm) and 15--50\,nm of two-fold astigmatism. The
+task gives the Scherzer defocus $\Delta f_S$. The score compares our phase $\chi$ with Scherzer's on the
+point-resolution ring $k_0=0.41$\,\AA$^{-1}$: $\text{score}=\operatorname{round}(100(1-E/4))$, where $E$ is the
+largest difference in units of $\pi/4$. Each nanometre of defocus error costs $E=0.168$ (about 4 points), so a score
+of 99 needs about 0.3\,nm accuracy.
+
+\paragraph{Weak-phase approximation.} For a thin, weakly scattering specimen the image contrast at every spatial frequency
+is the product of two unknowns:
+\begin{equation}
+F(\vk)=s(\vk)\,X(\vk),\qquad s=\sin\chi\,E,\qquad
+\chi=\pi\lambda\Delta f k^2+\pi\lambda\big[A_{1x}(k_x^2-k_y^2)+2A_{1y}k_xk_y\big]+\tfrac{\pi}{2}C_s\lambda^3k^4,
+\end{equation}
+where $X$ is the specimen and $s$ the transfer. One image cannot separate them.
+
+\paragraph{Projecting out the specimen.} We record five images at known focus offsets $o_j$. The specimen $X(\vk)$
+is the same in all of them, while the transfer $s_j$ uses defocus $\Delta f+o_j$. For a trial set of lens numbers, the best
+specimen at each frequency is a one-parameter least-squares fit, $\hat X=\sum_js_jF_j/\sum_js_j^2$. The remainder
+$r_j=F_j-s_j\hat X$ is what \emph{no} specimen could explain. Minimising $\sum_{\vk,j}w^2|r_j|^2$ over
+$(\Delta f,A_{1x},A_{1y},\alpha)$ therefore measures the lens without modelling the specimen; $\alpha$, the
+illumination angle, is a helper variable for the envelope. The fixed $C_s$ term makes the defocus \emph{absolute},
+and $C_s=(\Delta f_S/1.2)^2/\lambda$ follows from the given Scherzer defocus. The misfit oscillates with defocus, so
+the fit runs in two stages:
+\begin{itemize}
+\item a coarse grid search, $\Delta f_S\pm170$\,nm in 8\,nm steps, on the low-frequency band;
+\item a robust least-squares fit (\code{soft\_l1}) on 0.06--0.5\,\AA$^{-1}$.
+\end{itemize}
+
+\paragraph{Beyond weak phase.} Gold is not a weak phase object, and the plain fit is about 1\,nm off. Four refinement
+rounds remove this bias: estimate the specimen phase, simulate the full image and its weak-phase part,
+subtract the difference from the data and fit again. This brings the defocus error down to about 0.2\,nm (seed 1: from $-1.09$ to $-0.17$\,nm).
+
+\paragraph{Control loop.} The method runs two rounds:
+\begin{enumerate}
+\item Series 1: five images at $-80$, $-40$, 0, $+40$ and $+80$\,nm (with coarse search). Correct focus and stigmator.
+\item Series 2: five images at offsets of $\pm60$, $\pm30$ and 0\,nm, starting from the expected answer. Correct again.
+\end{enumerate}
+That is 10 of the 60 allowed images and 11--15\,s per episode. The offsets are read back as actually set, so the
+method still works when the focus knob reaches its limit. The score is 99 rather than 100 on every seed because of a
+systematic error of 0.2--0.3\,nm. Scoring 100 would need an error below 0.12\,nm. We deliberately do not subtract this
+error as a constant, because that would calibrate to this specimen rather than measure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\linewidth]{tem_before_after.png}
+\caption{TEM task, seed 1, with power spectra. Left: start, with elliptical Thon rings from $-205$\,nm of defocus and
+33\,nm of astigmatism. Right: after the method, with round rings at Scherzer focus; score 99.}
+\end{figure}
+
+\end{document}
