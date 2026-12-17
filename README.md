@@ -96,11 +96,13 @@ In the contest the knobs are exact, so the default mode is submitted. On a real 
 ## Related work
 
 The physical principles are established; we do not claim them as new.
-A longer comparison with 14 references is in [`known_knob_alignment/literature_report.md`](known_knob_alignment/literature_report.md).
+A longer comparison with 15 references is in [`known_knob_alignment/literature_report.md`](known_knob_alignment/literature_report.md).
 
 * **Corrector.** That the local magnification of a Ronchigram is the inverse of the second-derivative matrix of the aberration
   function, and that small known changes between Ronchigrams therefore give all aberration coefficients by least squares, goes
-  back to Krivanek, Dellby and Lupini [1, 2]. They shift the probe by a calibrated distance and cross-correlate sub-areas. Other
+  back to Krivanek, Dellby and Lupini, whose patent [2] shifts the probe by a calibrated distance and cross-correlates sub-areas
+  of the Ronchigrams (see also [7]). Their earlier paper [1] measured aberrations automatically from the shifts of bright-field
+  images recorded at different detection angles, and used Ronchigrams by visual inspection. Other
   routes use the autocorrelation of segments [3], the local contrast transfer function of a single Ronchigram [4], or
   many probe positions on a pixelated detector [5].
 * **What differs here.** The known changes are defocus and two-fold astigmatism instead of probe shifts; the motion enters
@@ -111,7 +113,7 @@ A longer comparison with 14 references is in [`known_knob_alignment/literature_r
   projects out the specimen at each spatial frequency and corrects for the terms beyond the weak-phase model.
 
 We did not find this exact combination in a short literature and code search (17 December 2026). The search was not exhaustive:
-for [1], [3] and [6] we relied on abstracts and on descriptions in later papers, and vendor software is not public.
+for [3], [6] and [7] we relied on abstracts and on descriptions in later papers, and vendor software is not public.
 
 1. O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-A electron beams, Ultramicroscopy 78 (1999) 1-11.
 2. O. L. Krivanek, N. Dellby, A. R. Lupini, Autoadjusting charged-particle probe-forming apparatus, US patent 6,552,340 (filed 2000).
@@ -120,6 +122,7 @@ for [1], [3] and [6] we relied on abstracts and on descriptions in later papers,
 5. A. R. Lupini, M. Chi, S. Jesse, Rapid aberration measurement with pixelated detectors, J. Microscopy 263 (2016) 43-50.
 6. R. R. Meyer, A. I. Kirkland, W. O. Saxton, A new method for the determination of the wave aberration function for high
    resolution TEM: 1. Measurement of the symmetric aberrations, Ultramicroscopy 92 (2002) 89-109.
+7. N. Dellby et al., Progress in aberration-corrected scanning transmission electron microscopy, J. Electron Microscopy 50 (2001) 177-185.
 
 ## Limits
 

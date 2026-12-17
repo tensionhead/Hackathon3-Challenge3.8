@@ -5,8 +5,8 @@ Literature report for the known-knob alignment (TEM-view hackathon, Challenge 2)
 ## Summary
 
 * **The principle of our corrector method is not new.** Measuring how a Ronchigram moves after a small known change, relating the
-  motion to the second derivatives of the aberration function and fitting all coefficients by least squares goes back to
-  Krivanek, Dellby and Lupini: their 1999 paper [1] and, in detail, a patent filed in 2000 [2].
+  motion to the second derivatives of the aberration function and fitting all coefficients by least squares is described in
+  a patent by Krivanek, Dellby and Lupini, filed in 2000 [2].
 * **The principle of our TEM method is not new either.** Defocus and astigmatism from a focal series is established [12].
 * **We did not find our specific corrector algorithm**: changes of defocus and astigmatism instead of probe shifts, evaluated
   per pixel from intensity differences, without sub-areas or feature tracking. This is a statement about a short search,
@@ -16,12 +16,14 @@ Suggested wording: *"a per-pixel variant of the known Ronchigram-shift principle
 
 ## 1. Corrector: physics-based methods
 
-All of these use the same fact: the local magnification of a Ronchigram is the inverse of the matrix of second derivatives
-(Hessian) of the aberration function. They differ in how they measure it.
+Most of these use the same fact: the local magnification of a Ronchigram is the inverse of the matrix of second derivatives
+(Hessian) of the aberration function. They differ in how they measure it. The exceptions are [1] and [5], which use image shifts
+and so measure the gradient.
 
-| Work | What is changed between images | How the local Hessian is measured | Specimen |
+| Work | What is changed between images | What is measured | Specimen |
 | --- | --- | --- | --- |
-| Krivanek, Dellby, Lupini 1999 [1], patent [2] | probe position, by a calibrated shift | displacement of sub-areas, e.g. by cross-correlation | thin transmission sample |
+| Krivanek, Dellby, Lupini 1999 [1] | detection angle of scanned bright-field images (no Ronchigram shifts; Ronchigrams were judged by eye) | shift of each image by cross-correlation, fitted with polynomials (this gives the gradient of the aberration function) | gold particles |
+| Krivanek, Dellby, Lupini, patent filed 2000 [2] | probe position, by a calibrated shift | displacement of Ronchigram sub-areas, e.g. by cross-correlation | thin transmission sample |
 | Sawada et al. 2008 [3] | defocus, to calibrate absolute values | autocorrelation of segments | amorphous film |
 | Lupini et al. 2010 [4] | nothing (single image); a known lens change can give the sign of defocus | Fourier transform of patches, fitted with a local contrast transfer function | amorphous film |
 | Lupini et al. 2016 [5] | probe position, many positions (4D data) | shift of the image formed at each detector angle (this gives the gradient of the aberration function) | gold particles on carbon |
@@ -32,7 +34,9 @@ All of these use the same fact: the local magnification of a Ronchigram is the i
 
 ### The closest work: Krivanek, Dellby and Lupini
 
-The patent [2] describes a complete automatic loop. Comparison with our method:
+The patent [2] describes a complete automatic loop. Sawada et al. [6] cite a 2001 paper from the same group [15] for measurements from
+beam-induced image shifts; it may be the journal version, but we have not read it. Later papers, e.g. [5], cite the 1999 paper [1] for
+the Ronchigram-shift method. We read [1]: it does not describe that method. Comparison with our method:
 
 | Element | Patent [2] | Known-knob |
 | --- | --- | --- |
@@ -93,10 +97,11 @@ descriptions. We saw no implementation of our algorithm and no public Challenge 
 
 | Read | Works |
 | --- | --- |
+| full text | [1] |
 | text available, relevant sections read | [4], [5], [6] |
 | method section and claims | [2] |
 | abstract (for [11] also the introduction) | [7], [8], [9], [10], [11], [12], [14] |
-| only as described in other papers or summaries | [1], [3], [13] |
+| only as described in other papers or summaries | [3], [13], [15] |
 
 ## References
 
@@ -114,3 +119,4 @@ descriptions. We saw no implementation of our algorithm and no public Challenge 
 12. R. R. Meyer, A. I. Kirkland, W. O. Saxton, A new method for the determination of the wave aberration function for high resolution TEM: 1. Measurement of the symmetric aberrations, Ultramicroscopy 92 (2002) 89-109. [doi](https://doi.org/10.1016/s0304-3991%2802%2900071-2)
 13. F. Zemlin, K. Weiss, P. Schiske, W. Kunath, K.-H. Herrmann, Coma-free alignment of high resolution electron microscopes with the aid of optical diffractograms, Ultramicroscopy 3 (1978) 49-60. [doi](https://doi.org/10.1016/s0304-3991%2878%2980006-0)
 14. M. Diephuis et al. (FEI Company), Microscope aberration correction, US patent 12,531,204 B2 (2026). [pdf](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12531204)
+15. N. Dellby, O. L. Krivanek, P. D. Nellist, P. E. Batson, A. R. Lupini, Progress in aberration-corrected scanning transmission electron microscopy, Journal of Electron Microscopy 50 (2001) 177-185. [doi](https://doi.org/10.1093/jmicro/50.3.177)
