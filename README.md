@@ -138,3 +138,7 @@ for [6] and [7] we relied on abstracts and on descriptions in later papers, and 
   jitter and drift make the default mode fail (see "Imperfect knobs"). The TEM part was not tested with imperfect knobs, and nothing
   was tested on a real microscope.
 * The TEM part takes Cs from the given Scherzer focus and the focal spread from the acquisition metadata.
+
+## Acknowledgement
+
+The code, documentation and slides were developed with the help of Claude Opus 5.5 (Anthropic).
