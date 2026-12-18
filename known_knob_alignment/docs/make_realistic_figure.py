@@ -1,6 +1,6 @@
 """Figure for the DRF report: known-knob on a realistic microscope, 200 kV and 30 kV.
 
-Results from method_comparison/realistic_results.json (method_comparison/compare_realistic.py: our Ronchigram
+Results from method_comparison/realistic/realistic_results.json (method_comparison/realistic/compare_realistic.py: our Ronchigram
 simulator ronchigram_simulator/ronchigram_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px shot noise,
 10 seeds; only the known_knob_robust rows, i.e. my_submission.py in its robust mode), and, for 30 kV with the
 wavelength-aware stop rule, from lowkv_stop_results.json (lowkv_stop_study.py, ronchigram_drf.py, same seeds).
@@ -21,13 +21,13 @@ import numpy as np  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
-sys.path.insert(0, str(ROOT / "method_comparison"))
+sys.path.insert(0, str(ROOT / "method_comparison" / "realistic"))
 import ronchigram_sim as cs  # noqa: E402
 from compare_realistic import MICROSCOPES  # noqa: E402
 
-DATA = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())
+DATA = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())
 ROWS = [r for r in DATA["rows"] if r["method"] == "known_knob_robust"]
-NEW = json.loads((HERE / "lowkv_stop_results.json").read_text())["realistic"]
+NEW = json.loads((HERE.parent / "studies" / "lowkv_stop" / "lowkv_stop_results.json").read_text())["realistic"]
 BLUE, ORANGE, GREEN = "#257de0", "#f47230", "#00b894"
 
 

@@ -1,9 +1,9 @@
 """Bar chart of stress-test results (mean score per condition and method, oracle as a gray tick).
 
-    python stress_test/make_stress_figure.py [results.json] [out.png]
-defaults: stress_test/stress_results.json -> stress_test/stress_scores.png
-(the archived report figure: python stress_test/make_stress_figure.py stress_test/archive/stress_results.json
- stress_test/archive/stress_scores.png)
+    python known_knob_alignment/studies/knob_stress/make_stress_figure.py [results.json] [out.png]
+defaults: known_knob_alignment/studies/knob_stress/stress_results.json -> known_knob_alignment/studies/knob_stress/stress_scores.png
+(the archived report figure: python known_knob_alignment/studies/knob_stress/make_stress_figure.py method_comparison/stress_first_run/stress_results.json
+ method_comparison/stress_first_run/stress_scores.png)
 """
 import json
 import sys

@@ -4,8 +4,8 @@ Runs known_knob_alignment/my_submission.py unchanged (plain mode, and with its r
 ronchigram_simulator/ronchigram_sim.py for several source sizes and chromatic spreads, at 200 kV and at 30 kV,
 and makes the figure of what these effects do to the Ronchigram.
 
-    python coherence_lowkv/coherence_study.py figure                   # coherence_effects.png (200 kV)
-    python coherence_lowkv/coherence_study.py test [cases] [200|30]    # plain and robust -> coherence_results[_30kV].json
+    python known_knob_alignment/studies/coherence_lowkv/coherence_study.py figure                   # coherence_effects.png (200 kV)
+    python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test [cases] [200|30]    # plain and robust -> coherence_results[_30kV].json
 """
 import json
 import sys
@@ -15,7 +15,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "known_knob_alignment"))
 import my_submission as kk  # noqa: E402

@@ -4,7 +4,7 @@ TEM-view always returns a 256 x 256 Ronchigram. Fewer pixels are made by binning
 multiple of the bin factor and averaged over bin x bin blocks, as a camera with larger pixels would record it.
 No noise. known_knob_alignment/my_submission.py is used unchanged; budget 150 acquisitions as in evaluate.py.
 
-    .venv/bin/python known_knob_alignment/docs/pixel_study.py [--jobs 8]   # -> pixel_results.json, pixel_study.png
+    .venv/bin/python known_knob_alignment/studies/pixels/pixel_study.py [--jobs 8]   # -> pixel_results.json, pixel_study.png
 """
 import argparse
 import importlib.util
@@ -17,7 +17,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SUB = HERE.parent / "my_submission.py"
+SUB = HERE.parents[1] / "my_submission.py"
 SEEDS = list(range(201, 213))
 BINS = [1, 2, 3, 4, 6, 8]
 BUDGET = 150

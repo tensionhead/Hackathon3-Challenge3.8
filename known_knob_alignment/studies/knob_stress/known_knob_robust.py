@@ -5,7 +5,7 @@ Loads known_knob_alignment/my_submission.py unchanged and only replaces its nois
 import importlib.util
 from pathlib import Path
 
-_path = Path(__file__).resolve().parents[1] / "known_knob_alignment" / "my_submission.py"
+_path = Path(__file__).resolve().parents[3] / "known_knob_alignment" / "my_submission.py"
 _spec = importlib.util.spec_from_file_location("known_knob_submission", _path)
 _kk = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_kk)

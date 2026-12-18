@@ -4,6 +4,10 @@ Submission for Challenge 2 (TEM-view, Machine Learning for Microscopy Hackathon 
 needs numpy and scipy. No training, no search over knob settings.
 Scorer output is in `results/`.
 
+Folders: `docs/` reports (`drf_basics.pdf`, ...) and their figure scripts; `studies/` one folder per study of this
+method (noise, pixels, aperture, partial coherence and low voltage, stop rule, knob imperfections; see
+`studies/README.md`); comparisons with other methods are in `../method_comparison/`.
+
 ## Results (official `evaluate.py`)
 
 | Seeds | TEM | Corrector | Leaderboard | Acquisitions (TEM / corrector) |

@@ -15,7 +15,7 @@ fit (and the noise estimate) restricted to pixels inside 0.955 x 45 mrad (the im
 Hidden aberrations: TEM-view's corrector-ronch distribution (ronchigram_sim.random_hidden). Score as the challenge
 (max |chi| inside 30 mrad). known_knob_alignment/my_submission.py runs unchanged, with the aperture passed to it.
 
-    .venv/bin/python known_knob_alignment/docs/aperture_study.py [--jobs 8] [--detector area|point]
+    .venv/bin/python known_knob_alignment/studies/aperture/aperture_study.py [--jobs 8] [--detector area|point]
         # -> aperture_results[_point].json, aperture_study[_point].png
 """
 import argparse
@@ -32,7 +32,7 @@ import scipy.fft as sf
 from scipy.ndimage import gaussian_filter, map_coordinates
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "known_knob_alignment"))
 import ronchigram_sim as cs  # noqa: E402

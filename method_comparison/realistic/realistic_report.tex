@@ -56,7 +56,7 @@ For the coherent case at 200\,kV we compared aligned Ronchigrams with TEM-view i
 its Python package (Fig.~\ref{fig:tv}). The radial power spectra (speckle size) overlap over six decades. The
 contrast at $C_1=\pm40$\,nm differs by about 8\,\% (0.51 vs 0.55), and the aligned probe gives the same flat disc.
 The films are different realisations, so the individual speckles differ
-(details in \code{method\_comparison/README\_ronchigram\_comparison.md}).
+(details in \code{ronchigram\_simulator/temview\_check.md}).
 
 \paragraph{Microscope.}\leavevmode\nopagebreak
 \begin{center}
@@ -79,7 +79,7 @@ and the contrast falls from 0.88 to 0.54.
 \paragraph{Methods.} Both are run unchanged.
 \begin{itemize}
   \item \code{known\_knob\_robust}: \code{known\_knob\_alignment/my\_submission.py} with its noisy branch forced on
-        (two-sided 1\,nm knob steps, more smoothing, averaging), as in \code{stress\_test/known\_knob\_robust.py}.
+        (two-sided 1\,nm knob steps, more smoothing, averaging), as in \code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py}.
   \item \code{DPC} (Differential Patch Correlation): \code{dpc/corrector\_dpc.py}. It measures local patch
         shifts under $\pm$ defocus and $\pm$ two-fold astigmatism perturbations around a $\pm150$\,nm defocus bias.
         Each iteration takes 12 acquisitions, with at most 6 iterations. It stops when the predicted correction falls
@@ -159,7 +159,7 @@ At 30\,kV the same predicted correction gives $2.8\times$ less phase, so the met
   \item Single-slice phase film; no detector MTF, read noise or inelastic background. Only defocus is spread
         chromatically.
   \item Perfect knobs, no drift. Knob imperfections are covered by the separate stress test
-        (\code{stress\_test/}), where known\_knob\_robust was also the more tolerant variant.
+        (\code{known\_knob\_alignment/studies/knob\_stress/}), where known\_knob\_robust was also the more tolerant variant.
   \item 10 seeds per cell. The 200\,kV difference (100 vs 99.1) is small. The 30\,kV difference
         (10/10 vs 2/10 aligned) is large compared with the spread between seeds.
   \item Both methods were developed on TEM-view at 200\,kV; neither was tuned for 30\,kV.
@@ -167,7 +167,7 @@ At 30\,kV the same predicted correction gives $2.8\times$ less phase, so the met
 
 %-----------------------------------------------------------------------------------------------------------
 \section{Reproduce}
-\noindent From the repository root, with \code{P=.venv/bin/python} and \code{M=method\_comparison}:
+\noindent From the repository root, with \code{P=.venv/bin/python} and \code{M=method\_comparison/realistic}:
 {\footnotesize
 \begin{verbatim}
 $P $M/compare_realistic.py --seeds 10 --dose 30 --jobs 8
@@ -188,7 +188,7 @@ $C_1=-40$\,nm, at 200\,kV (top) and 30\,kV (bottom). The columns build up to the
 
 \begin{figure}[p]
 \centering
-\includegraphics[width=\linewidth]{../ronchigram_simulator/ronchigram_temview_vs_ours_200kV.png}
+\includegraphics[width=\linewidth]{../../ronchigram_simulator/ronchigram_temview_vs_ours_200kV.png}
 \caption{Check of the simulator: aligned coherent Ronchigrams at 200\,kV from TEM-view (top) and
 \code{ronchigram\_sim.py} (middle) at $C_1=-40$, 0 and $+40$\,nm, with radial power spectra and the contrast near the aperture edge.}
 \label{fig:tv}

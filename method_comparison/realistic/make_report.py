@@ -1,6 +1,6 @@
 """Figure + LaTeX tables for the realistic-microscope comparison, then build realistic_report.pdf.
 
-    .venv/bin/python method_comparison/make_report.py
+    .venv/bin/python method_comparison/realistic/make_report.py
 """
 import json
 import statistics
@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[0] / "ronchigram_simulator"))
+sys.path.insert(0, str(HERE.parents[1] / "ronchigram_simulator"))
 import ronchigram_sim as cs  # noqa: E402
 
 main = json.loads((HERE / "realistic_results.json").read_text())

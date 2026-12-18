@@ -1,6 +1,6 @@
 """Result tables for drf_basics.tex, from the JSON files of coherence_study.py and lowkv_temview.py.
 
-    python coherence_lowkv/make_student_tables.py
+    python known_knob_alignment/studies/coherence_lowkv/make_student_tables.py
 """
 import json
 import statistics

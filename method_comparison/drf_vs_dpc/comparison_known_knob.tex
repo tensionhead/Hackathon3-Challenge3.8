@@ -324,9 +324,9 @@ main assumption & first-order Taylor expansion in the step & each patch moves ri
 precisely the knobs move.
 
 \paragraph{What is measured and what is not.} On 500 random seeds under hackathon conditions
-(\code{eval500\_report.pdf}) both methods average a score of 100: known-knob with 26.4 acquisitions (one episode
+(\code{method\_comparison/eval500/eval500\_report.pdf}) both methods average a score of 100: known-knob with 26.4 acquisitions (one episode
 at 98), DPC with 50.1 (all 500 at 100). Known-knob's sensitivity to knob errors is measured
-(\code{stress\_test/}): plain known-knob collapses under hysteresis, jitter and drift, and its robust variant keeps
+(\code{known\_knob\_alignment/studies/knob\_stress/}): plain known-knob collapses under hysteresis, jitter and drift, and its robust variant keeps
 a mean score of 40--100 depending on the condition (10 seeds). DPC has not yet been run through the same stress test, so its
 robustness to knob errors in the table above is an expectation from the step sizes, not a result.
 

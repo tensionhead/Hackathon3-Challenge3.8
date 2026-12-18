@@ -4,13 +4,13 @@ Our Ronchigram simulator (ronchigram_simulator/ronchigram_sim.py). Four parts:
   gain       the end-game estimate (+-40 nm average) of a probe with a known error, 8 films each, at 200 kV, at 30 kV
              with a weak film (0.45 rad rms, as at 200 kV) and at 30 kV with the realistic film (0.95 rad rms)
   screen     16 coherent, noise-free cases at 30 kV and 200 kV: my_submission.align_corrector vs ronchigram_drf
-  realistic  the 10 seeds of method_comparison/compare_realistic.py at 30 kV (source 0.7 A, cold-FEG spread,
-             30 e/px) with ronchigram_drf; the old results are read from method_comparison/realistic_results.json
+  realistic  the 10 seeds of method_comparison/realistic/compare_realistic.py at 30 kV (source 0.7 A, cold-FEG spread,
+             30 e/px) with ronchigram_drf; the old results are read from method_comparison/realistic/realistic_results.json
   more       the same realistic microscope at 200 kV (ronchigram_drf; the old results are read from the same file)
              and at 60 kV (source 0.7 A, cold-FEG spread Cc 1.5 mm / 0.35 eV -> 3.9 nm, 30 e/px, film 0.70 rad rms),
              with my_submission and with ronchigram_drf
 
-    .venv/bin/python known_knob_alignment/docs/lowkv_stop_study.py [gain|screen|realistic|more ...]   # -> lowkv_stop_results.json
+    .venv/bin/python known_knob_alignment/studies/lowkv_stop/lowkv_stop_study.py [gain|screen|realistic|more ...]   # -> lowkv_stop_results.json
 """
 import json
 import sys
@@ -21,9 +21,9 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
-sys.path.insert(0, str(ROOT / "method_comparison"))
+sys.path.insert(0, str(ROOT / "method_comparison" / "realistic"))
 sys.path.insert(0, str(ROOT / "known_knob_alignment"))
 import ronchigram_sim as cs  # noqa: E402
 import my_submission as kk  # noqa: E402
@@ -73,7 +73,7 @@ def microscope(kv):
 def realistic_job(job):
     from compare_realistic import BudgetTem
     kv, seed, method = job if isinstance(job, tuple) else (30, job, "ronchigram_drf")
-    dose = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())["dose"]
+    dose = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["dose"]
     o = cs.Optics(**microscope(kv))
     tem = BudgetTem(o, cs.random_hidden(np.random.default_rng(seed)), film_seed=seed + 1, noise_e_per_px=dose,
                     seed=seed + 2)
@@ -103,10 +103,10 @@ def main():
             jobs = [(kv, c, w) for kv in (30, 200) for w in ("my_submission", "ronchigram_drf") for c in range(16)]
             res["screen"] = pool.map(screen_job, jobs, chunksize=1)
         if "realistic" in parts:
-            seeds = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())["seeds"]
+            seeds = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["seeds"]
             res["realistic"] = pool.map(realistic_job, seeds, chunksize=1)
         if "more" in parts:
-            seeds = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())["seeds"]
+            seeds = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["seeds"]
             jobs = [(60, s, m) for m in ("my_submission", "ronchigram_drf") for s in seeds] + \
                    [(200, s, "ronchigram_drf") for s in seeds]
             res["more"] = pool.map(realistic_job, jobs, chunksize=1)
@@ -136,7 +136,7 @@ def report(res):
                       f"C1 rms {np.sqrt((c1 ** 2).mean()):.2f} nm images {min(x['used'] for x in r)}-{max(x['used'] for x in r)} "
                       f"identical to my_submission: {same}/16")
     if "realistic" in res:
-        old = {r["seed"]: r for r in json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())["rows"]
+        old = {r["seed"]: r for r in json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["rows"]
                if r["method"] == "known_knob_robust" and r["kv"] == 30}
         new = res["realistic"]
         print("\nrealistic 30 kV, 10 seeds: seed, old -> new score (images)")
@@ -151,11 +151,11 @@ def report(res):
 
 
 def report_more(res):
-    old200 = {r["seed"]: r for r in json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())["rows"]
+    old200 = {r["seed"]: r for r in json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["rows"]
               if r["method"] == "known_knob_robust" and r["kv"] == 200}
     rows = res["more"] + [dict(r, method="my_submission") for r in old200.values()] + \
         [dict(r, method="ronchigram_drf") for r in res.get("realistic", [])] + \
-        [dict(r, method="my_submission") for r in json.loads((ROOT / "method_comparison" / "realistic_results.json")
+        [dict(r, method="my_submission") for r in json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json")
                                                              .read_text())["rows"] if r["method"] == "known_knob_robust" and r["kv"] == 30]
     print("\nrealistic microscope, 10 seeds (200 and 30 kV my_submission: method_comparison, robust mode forced = as chosen)")
     for kv in (200, 60, 30):

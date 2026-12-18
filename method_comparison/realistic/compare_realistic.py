@@ -8,7 +8,7 @@ Microscope ("realistic", both voltages): cold FEG, Cc = 1.5 mm, dE = 0.35 eV FWH
 1.3 nm at 200 kV, 7.6 nm at 30 kV; effective source 0.7 A FWHM; Poisson noise at DOSE electrons per pixel
 (image mean inside the aperture = 1). Budget 150 acquisitions, as the scorer; going over ends the episode.
 
-    .venv/bin/python method_comparison/compare_realistic.py [--seeds 10] [--dose 30] [--jobs 8]
+    .venv/bin/python method_comparison/realistic/compare_realistic.py [--seeds 10] [--dose 30] [--jobs 8]
 """
 import argparse
 import importlib.util
@@ -25,7 +25,7 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 import numpy as np  # noqa: E402
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "dpc"))
@@ -51,7 +51,7 @@ class BudgetTem(cs.FakeTem):
 
 
 def _known_knob_robust():
-    """known_knob_alignment/my_submission.py with its noisy branch forced on (as stress_test/known_knob_robust.py)."""
+    """known_knob_alignment/my_submission.py with its noisy branch forced on (as known_knob_alignment/studies/knob_stress/known_knob_robust.py)."""
     spec = importlib.util.spec_from_file_location("kk_robust", ROOT / "known_knob_alignment" / "my_submission.py")
     kk = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(kk)

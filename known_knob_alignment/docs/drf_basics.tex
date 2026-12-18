@@ -7,6 +7,7 @@
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{graphicx}
+\graphicspath{{./}{../studies/noise/}{../studies/pixels/}{../studies/aperture/}}
 \usepackage[font=small,labelfont=bf]{caption}
 \usepackage{xcolor}
 \usepackage{enumitem}
@@ -420,7 +421,7 @@ solve, 18--30 images per tuning. In the challenge simulator it scores 100 on eve
 
 The code has a second mode, originally meant for noisy (low-dose) images. It switches on automatically when two
 images taken at the same settings differ by more than 2\,\% per pixel, or can be forced on
-(\code{stress\_test/known\_knob\_robust.py}). It changes three things:
+(\code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py}). It changes three things:
 \begin{enumerate}[itemsep=1pt]
 \item \textbf{Larger, two-sided nudges}: $\pm1$\,nm instead of $+0.3$\,nm. The derivative becomes
   $\big[I(p+\delta)-I(p-\delta)\big]/2\delta$. A two-sided (central) difference is more accurate, and any constant
@@ -436,7 +437,7 @@ corrector has \emph{hysteresis} (the reached value depends on the direction you 
 With $\delta=0.3$\,nm, a hysteresis of $0.14$\,nm ($0.2\,u$) is a 46\,\% error; with $\delta=1$\,nm it is 14\,\%,
 and the constant part cancels in the two-sided difference.
 
-\paragraph{Stress test} (\code{stress\_test/stress\_summary\_robust.pdf}; 10 random seeds per condition, mean score):
+\paragraph{Stress test} (\code{known\_knob\_alignment/studies/knob\_stress/stress\_summary\_robust.pdf}; 10 random seeds per condition, mean score):
 
 \begin{center}\small
 \begin{tabular}{lccc}
@@ -601,7 +602,7 @@ before the nudges (\code{p[0] += bias}); the fitted defocus then contains the bi
 A typical plain run, 2 coarse rounds plus 2 end-game rounds, needs $2+2\cdot4+2\cdot8=26$ images, in the range of
 18--30 seen in the tests.
 
-\paragraph{The robust wrapper.} \code{stress\_test/known\_knob\_robust.py} loads \code{my\_submission.py} unchanged and
+\paragraph{The robust wrapper.} \code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py} loads \code{my\_submission.py} unchanged and
 replaces \code{Flow.noise} by a read-only property that always returns 1.0 (a property on the class wins over the
 value \code{\_\_init\_\_} stores), so that the test on line 257 always chooses the robust mode: \code{step} 1\,nm, \code{smooth} 2, \code{two\_sided}.
 
@@ -721,7 +722,7 @@ save time or data. How few does the method need?
 \paragraph{Test.} Official simulator, corrector task, the same 12 seeds as in Section~\ref{sec:noise}, no noise, the
 code as submitted. Fewer pixels are made by \emph{binning}: every image is cut to a multiple of the bin factor $b$ and
 averaged over $b\times b$ blocks, as a camera with $b$ times larger pixels would record it. Script:
-\code{pixel\_study.py} in this folder.
+\code{known\_knob\_alignment/studies/pixels/pixel\_study.py}.
 
 \begin{figure}[t]
 \centering
@@ -781,7 +782,7 @@ but the number of grid points grows with $\theta_{\max}$ (512 at 45\,mrad, 1488 
 pixels over $\pm1.08$ times the aperture, so a pixel grows from 0.38\,mrad (45\,mrad) to 1.27\,mrad (150\,mrad). Each pixel
 is the \emph{mean over its area}, as on a camera (sub-sampled $2\times2$ to $6\times6$). The starting aberrations
 follow TEM-view's corrector task; the score is the challenge's ($|\chi|$ within 30\,mrad). 12 random cases per aperture.
-Script: \code{aperture\_study.py} in this folder.
+Script: \code{known\_knob\_alignment/studies/aperture/aperture\_study.py}.
 
 \paragraph{Two variants.} \emph{As submitted}: the fit uses every pixel inside $0.955\times$ the aperture.
 \emph{Fit within 45\,mrad}: the same code, but only pixels within $0.955\times45$\,mrad enter the fit; the images and
@@ -876,7 +877,7 @@ around the mean defocus, the average image still behaves, to first order, like t
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{../../coherence_lowkv/coherence_effects.png}
+\includegraphics[width=\linewidth]{../studies/coherence_lowkv/coherence_effects.png}
 \caption{Our own Ronchigram simulation at 200\,kV (same physics as TEM-view plus the two effects).
 Top: an aligned probe with a known defocus of $-40$\,nm (what the method sees near the end). Bottom: a misaligned
 probe. A finite source (middle) blurs all speckle evenly; a chromatic spread (right) smears it radially, most at the
@@ -891,7 +892,7 @@ unchanged DRF code on it (3 random misalignments, drawn like the challenge's, ea
 $E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
 
 \begin{center}\small
-\input{../../coherence_lowkv/tab_coherence200.tex}
+\input{../studies/coherence_lowkv/tab_coherence200.tex}
 \end{center}
 
 \begin{keypoint}
@@ -918,13 +919,13 @@ Many materials are damaged by 200\,keV electrons, so microscopes are often run a
 \paragraph{TEM-view at 80\,kV} (its lowest voltage; coherent; seeds 1--10 through the scorer's restricted microscope):
 
 \begin{center}\small
-\input{../../coherence_lowkv/tab_temview80.tex}
+\input{../studies/coherence_lowkv/tab_temview80.tex}
 \end{center}
 
 \paragraph{Our simulator at 30\,kV} (TEM-view does not offer 30\,kV):
 
 \begin{center}\small
-\input{../../coherence_lowkv/tab_coherence30.tex}
+\input{../studies/coherence_lowkv/tab_coherence30.tex}
 \end{center}
 
 \paragraph{Why 30\,kV is harder, even without any coherence effect.} In the coherent 30\,kV runs, the error that
@@ -1031,8 +1032,8 @@ voltage, each with its own film and its own starting aberrations drawn like the 
 imperfections. At 30\,e/px the method measures about 18\,\% noise per pixel and therefore runs in its robust mode
 (Section~\ref{sec:noise}). The score keeps the challenge's definition with the wavelength of each voltage, so at 30\,kV
 1\,nm of defocus is $0.52\times\pi/4$ (at 60\,kV: $0.74\times\pi/4$; at 200\,kV: $1.43\times\pi/4$). Script and full report:
-\code{method\_comparison/compare\_realistic.py} and \code{realistic\_report.pdf} (200 and 30\,kV with
-\code{my\_submission.py}), \code{lowkv\_stop\_study.py} in this folder (60\,kV, and all runs with
+\code{method\_comparison/realistic/compare\_realistic.py} and \code{realistic\_report.pdf} (200 and 30\,kV with
+\code{my\_submission.py}), \code{known\_knob\_alignment/studies/lowkv\_stop/lowkv\_stop\_study.py} (60\,kV, and all runs with
 \code{ronchigram\_drf.py}). The report also compares a second method (DPC,
 Differential Patch Correlation) not discussed here.
 
@@ -1231,10 +1232,10 @@ differences and gradients at every pixel, without sub-areas or correlation, plus
 
 \paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in
 Section~\ref{sec:code}); the corrector part on its own, with the stop rule for long wavelengths:
-\code{known\_knob\_alignment/ronchigram\_drf.py}. Low-voltage study: \code{lowkv\_stop\_study.py} in this folder. Stress test: \code{stress\_test/}. Detailed derivation: \code{known\_knob\_explained.pdf} in this folder (\code{known\_knob\_alignment/docs/}).
+\code{known\_knob\_alignment/ronchigram\_drf.py}. Low-voltage study: \code{known\_knob\_alignment/studies/lowkv\_stop/}. Stress test: \code{known\_knob\_alignment/studies/knob\_stress/}. Detailed derivation: \code{known\_knob\_explained.pdf} in this folder (\code{known\_knob\_alignment/docs/}).
 Ronchigram simulator: \code{ronchigram\_simulator/ronchigram\_sim.py}. Coherence and low-voltage simulations:
 \code{coherence\_study.py} and \code{lowkv\_temview.py}, with the tables from \code{make\_student\_tables.py}, in
-\code{coherence\_lowkv/}.
+\code{known\_knob\_alignment/studies/coherence\_lowkv/}.
 
 \begin{thebibliography}{99}\small
 \bibitem{krivanek1999} O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-\AA{} electron beams, Ultramicroscopy 78

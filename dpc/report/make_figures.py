@@ -273,7 +273,7 @@ def fig_convergence(recs):
 
 
 def fig_eval500():
-    d = json.load(open(ROOT / "eval500_results.json"))["solutions"]["local_shift_fit"]  # stored under the method's old name
+    d = json.load(open(ROOT / "method_comparison" / "eval500" / "eval500_results.json"))["solutions"]["local_shift_fit"]  # stored under the method's old name
     used = np.array([e["used"] for e in d["episodes_detail"]])
     fig, ax = plt.subplots(figsize=(4.2, 2.2))
     vals, counts = np.unique(used, return_counts=True)

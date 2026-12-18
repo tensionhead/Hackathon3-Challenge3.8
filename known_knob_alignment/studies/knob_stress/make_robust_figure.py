@@ -1,6 +1,6 @@
 """Figure for stress_summary_robust.pdf: known-knob vs its robust variant under knob imperfections (10 random seeds).
 
-    python stress_test/make_robust_figure.py
+    python known_knob_alignment/studies/knob_stress/make_robust_figure.py
 """
 import json
 import statistics

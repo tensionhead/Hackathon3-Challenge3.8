@@ -32,7 +32,7 @@ reach. It needs 42--92 acquisitions instead of 26 (budget 150).
 the robust mode any more after commit \code{af217a7}: \code{my\_submission.py} now stores the measured noise as an
 instance attribute in \code{Flow.\_\_init\_\_}, which shadowed the wrapper's class-level patch. Both variants then ran
 identically (26 acquisitions, identical results). For this run the wrapper set the noise level after the original
-\code{\_\_init\_\_}; the repository version (\code{stress\_test/known\_knob\_robust.py}) does the same with a read-only
+\code{\_\_init\_\_}; the repository version (\code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py}) does the same with a read-only
 property. Robust mode is active again (42--92 acquisitions). Robust results produced after \code{af217a7} with the
 old wrapper are plain known-knob results.
 
@@ -42,8 +42,8 @@ old wrapper are plain known-knob results.
 \begin{itemize}\itemsep1pt
 \item \textbf{Tuners.} \emph{known-knob}: \code{known\_knob\_alignment/my\_submission.py} at commit \code{e983cb2}
   (unchanged); it switches to robust mode only if two images at the start differ by more than 2\,\% per pixel.
-  \emph{known-knob robust}: the same file with that switch forced on (\code{stress\_test/known\_knob\_robust.py}).
-\item \textbf{Imperfect knobs} (\code{stress\_test/stress\_test.py}, unchanged): knob gain error, direction-dependent
+  \emph{known-knob robust}: the same file with that switch forced on (\code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py}).
+\item \textbf{Imperfect knobs} (\code{known\_knob\_alignment/studies/knob\_stress/stress\_test.py}, unchanged): knob gain error, direction-dependent
   hysteresis, random setting jitter, and a creep of $C_1$ and $A_1$ per acquisition. Sizes in $u$, the knob change
   that adds $\pi/4$ of phase at 30\,mrad ($C_1$, $A_1$: $0.69$\,nm; $B_2$: $11.6$\,nm; $A_2$: $34.7$\,nm; $C_3$, $A_3$:
   $1.54\,\mu$m). \emph{mix}: gain 2\,\%, hysteresis $0.2\,u$, jitter $0.1\,u$, drift $0.01\,u$ together.
@@ -112,11 +112,11 @@ defocus spread are not part of this test (see \code{known\_knob\_alignment/docs/
 \paragraph{Reproduce.}
 \begin{small}
 \begin{verbatim}
-PYTHONPATH=<kit> python stress_test/stress_test.py \
+PYTHONPATH=<kit> python known_knob_alignment/studies/knob_stress/stress_test.py \
   --seeds 31171,146058,287905,353274,356955,476724,730829,887265,932606,971339 \
   --methods known-knob-robust,known-knob \
-  --out stress_test/stress_results_robust_10seeds.json
-python stress_test/make_robust_figure.py
+  --out known_knob_alignment/studies/knob_stress/stress_results_robust_10seeds.json
+python known_knob_alignment/studies/knob_stress/make_robust_figure.py
 \end{verbatim}
 \end{small}
 Log: \code{stress\_log\_robust\_10seeds.txt}.

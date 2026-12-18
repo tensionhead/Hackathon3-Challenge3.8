@@ -1,6 +1,6 @@
 """Stress test: corrector tuners on a microscope with realistic knob and drift imperfections.
 
-    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python stress_test/stress_test.py --seeds 1-5
+    PYTHONPATH=../TEM-view-hackathon-2026-main/kit python known_knob_alignment/studies/knob_stress/stress_test.py --seeds 1-5
 
 Wraps the scorer's restricted microscope (tk.Sealed) so that what the tuner commands is not exactly what the
 optics get:
@@ -25,10 +25,10 @@ import numpy as np
 
 import temview_kit as tk
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 METHODS = {
     "known-knob": ROOT / "known_knob_alignment" / "my_submission.py",
-    "known-knob-robust": ROOT / "stress_test" / "known_knob_robust.py",
+    "known-knob-robust": ROOT / "known_knob_alignment" / "studies" / "knob_stress" / "known_knob_robust.py",
     "shift-search": ROOT / "ronchigram_shift_search" / "ronchigram_shift_search.py",
 }
 FOLD = (2, 1, 3, 4)  # A1, B2, A2, A3

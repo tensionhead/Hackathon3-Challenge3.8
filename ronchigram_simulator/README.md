@@ -21,11 +21,11 @@ Files in this folder:
 
 It is used by
 
-* `coherence_lowkv/coherence_study.py`: known-knob plain vs robust under partial coherence, 200 and 30 kV
-  → `coherence_lowkv/coherence_results[_30kV].json`, `tab_coherence*.tex`, `coherence_effects.png`
-* `method_comparison/compare_realistic.py`: known_knob_robust vs DPC (`dpc/corrector_dpc.py`) on a "realistic"
+* `known_knob_alignment/studies/coherence_lowkv/coherence_study.py`: known-knob plain vs robust under partial coherence, 200 and 30 kV
+  → `known_knob_alignment/studies/coherence_lowkv/coherence_results[_30kV].json`, `tab_coherence*.tex`, `coherence_effects.png`
+* `method_comparison/realistic/compare_realistic.py`: known_knob_robust vs DPC (`dpc/corrector_dpc.py`) on a "realistic"
   microscope (source + chromatic spread + Poisson noise), 200 and 30 kV
-* `method_comparison/make_ronchigram_figure.py`: Ronchigrams for each condition
+* `method_comparison/realistic/make_ronchigram_figure.py`: Ronchigrams for each condition
 * `known_knob_alignment/docs/`: `aperture_study.py` (apertures 45–150 mrad), `lowkv_stop_study.py` (low voltage,
   realistic microscope at 200/60/30 kV), `make_realistic_figure.py`
 * `presentation/make_realistic_drf_figure.py`
@@ -116,7 +116,7 @@ The total is
 so one image costs `n_src² × n_chrom` FFT pairs on a 512² grid. The realistic case below (16 × 5 = 80 pairs)
 takes a few seconds per image, about 50× slower than coherent.
 
-Typical values (`CONDITIONS`, `CONDITIONS_30`, and `MICROSCOPES` in `method_comparison/compare_realistic.py`):
+Typical values (`CONDITIONS`, `CONDITIONS_30`, and `MICROSCOPES` in `method_comparison/realistic/compare_realistic.py`):
 
 | | 200 kV | 30 kV |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Typical values (`CONDITIONS`, `CONDITIONS_30`, and `MICROSCOPES` in `method_comp
 | effective source size (aberration-corrected STEM) | 0.7 Å FWHM | 0.7 Å FWHM |
 
 The same Cc·ΔE gives about 6× more defocus spread at 30 kV than at 200 kV, because ΔE/E is larger.
-That is why 30 kV Ronchigrams lose the most contrast (see `method_comparison/ronchigrams_conditions.png`).
+That is why 30 kV Ronchigrams lose the most contrast (see `method_comparison/realistic/ronchigrams_conditions.png`).
 
 ## 6. Noise
 
@@ -146,7 +146,7 @@ It provides the subset of TEM-view's restricted (`Sealed`) interface that the co
 | `residual()` | `hidden + knobs`: the remaining aberrations, test harness only |
 
 Knobs are perfect: no gain error, hysteresis, jitter or drift. Those belong to the stress test
-(`stress_test/stress_test.py`). The budget is not enforced by `FakeTem` itself; `compare_realistic.py` wraps it
+(`known_knob_alignment/studies/knob_stress/stress_test.py`). The budget is not enforced by `FakeTem` itself; `compare_realistic.py` wraps it
 so that acquisition 151 raises, like the scorer.
 
 ## 8. Score (same definition as the challenge)
@@ -172,8 +172,8 @@ gives 2.8× less phase. The tolerance in knob units (nm of C1, µm of C3, ...) i
 
 ## Usage
 
-    .venv/bin/python coherence_lowkv/coherence_study.py figure               # coherence_effects.png
-    .venv/bin/python coherence_lowkv/coherence_study.py test 3 200           # known-knob, 200 kV conditions
-    .venv/bin/python coherence_lowkv/coherence_study.py test 3 30            # 30 kV conditions
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py figure               # coherence_effects.png
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 200           # known-knob, 200 kV conditions
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 30            # 30 kV conditions
     .venv/bin/python ronchigram_simulator/compare_with_temview.py            # check against TEM-view
-    .venv/bin/python method_comparison/compare_realistic.py --seeds 10 --dose 30         # method comparison
+    .venv/bin/python method_comparison/realistic/compare_realistic.py --seeds 10 --dose 30         # method comparison

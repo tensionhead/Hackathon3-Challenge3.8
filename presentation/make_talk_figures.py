@@ -10,7 +10,7 @@ the figure is redrawn here from the same stored results (or the same TEM-view ca
                         ronchigram_temview_vs_ours_200kV, drf_before_after (3 DRF episodes, as the report figure)
   schematics            shadow_schematic, nudge_vs_patch (presentation/make_basics_schematics.py), knob_pushes
   runs (~10 min)        head_to_head_ronchigrams: DRF and DPC on the realistic microscope, first seed of
-                        method_comparison/realistic_results.json, 200/60/30 kV
+                        method_comparison/realistic/realistic_results.json, 200/60/30 kV
 
     OMP_NUM_THREADS=1 .venv/bin/python presentation/make_talk_figures.py [name ...]   # default: all
 """
@@ -37,7 +37,8 @@ ROOT = HERE.parent
 OUT = HERE / "figures"
 OUT.mkdir(exist_ok=True)
 DOCS = ROOT / "known_knob_alignment" / "docs"
-for p in (DOCS, ROOT / "known_knob_alignment", ROOT / "ronchigram_simulator", ROOT / "method_comparison",
+STUDIES = ROOT / "known_knob_alignment" / "studies"
+for p in (DOCS, ROOT / "known_knob_alignment", ROOT / "ronchigram_simulator", ROOT / "method_comparison" / "realistic",
           ROOT / "dpc", HERE):
     sys.path.insert(0, str(p))
 
@@ -224,8 +225,8 @@ def knob_pushes():
 
 def noise_study():
     """As noise_study.png, robust mode (the submitted method) only."""
-    ns = load("noise", DOCS / "noise_study.py")
-    rows = [r for r in json.loads((DOCS / "noise_results.json").read_text())["rows"] if r["variant"] == "adaptive"]
+    ns = load("noise", STUDIES / "noise" / "noise_study.py")
+    rows = [r for r in json.loads((STUDIES / "noise" / "noise_results.json").read_text())["rows"] if r["variant"] == "adaptive"]
     imgs = ns.example_images()
     fig = plt.figure(figsize=(9, 5.8), layout="constrained")
     top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1.45])
@@ -256,9 +257,9 @@ def noise_study():
 
 
 def pixel_study():
-    ps = load("pixel", DOCS / "pixel_study.py")
+    ps = load("pixel", STUDIES / "pixels" / "pixel_study.py")
     ps.HERE = OUT
-    rows = json.loads((DOCS / "pixel_results.json").read_text())
+    rows = json.loads((STUDIES / "pixels" / "pixel_results.json").read_text())
     imgs = ps.example_images()
     fig = plt.figure(figsize=(9, 5.6), layout="constrained")
     top, bottom = fig.subfigures(2, 1, height_ratios=[1, 1.45])
@@ -290,8 +291,8 @@ def pixel_study():
 
 
 def aperture_study():
-    ap_mod = load("aperture", DOCS / "aperture_study.py")
-    rows = json.loads((DOCS / "aperture_results.json").read_text())
+    ap_mod = load("aperture", STUDIES / "aperture" / "aperture_study.py")
+    rows = json.loads((STUDIES / "aperture" / "aperture_results.json").read_text())
     cs = ap_mod.cs
     aps = ap_mod.APERTURES
     fig = plt.figure(figsize=(9, 6.5), layout="constrained")
@@ -476,7 +477,7 @@ def head_to_head():
     """DRF and DPC on the realistic microscope (one seed). Runs are cached in figures/head_to_head_cache.pkl, so a
     restyle does not rerun them; delete the cache to rerun."""
     import pickle
-    res = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())
+    res = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())
     seed, dose = res["seeds"][0], res["dose"]
     kvs = (200, 60, 30)
     cache = OUT / "head_to_head_cache.pkl"

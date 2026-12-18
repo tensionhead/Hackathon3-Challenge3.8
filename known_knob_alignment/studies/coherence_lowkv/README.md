@@ -15,10 +15,10 @@ chromatic spread", "Low accelerating voltage").
 | `lowkv_temview.py`, `lowkv_temview_80kV.json`, `lowkv_temview_80kV_log.txt` | TEM-view at 80 kV, seeds 1–10 |
 | `make_student_tables.py`, `tab_*.tex` | result tables included in `drf_basics.tex` |
 
-    .venv/bin/python coherence_lowkv/coherence_study.py figure          # coherence_effects.png
-    .venv/bin/python coherence_lowkv/coherence_study.py test 3 200      # 200 kV conditions -> coherence_results.json
-    .venv/bin/python coherence_lowkv/coherence_study.py test 3 30       # 30 kV conditions -> coherence_results_30kV.json
-    .venv/bin/python coherence_lowkv/make_student_tables.py             # tab_*.tex
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py figure          # coherence_effects.png
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 200      # 200 kV conditions -> coherence_results.json
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 30       # 30 kV conditions -> coherence_results_30kV.json
+    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/make_student_tables.py             # tab_*.tex
 
 The wavelength-aware stop rule for low voltage (`known_knob_alignment/ronchigram_drf.py`) and the realistic
-microscope at 200, 60 and 30 kV are studied in `known_knob_alignment/docs/lowkv_stop_study.py`.
+microscope at 200, 60 and 30 kV are studied in `known_knob_alignment/studies/lowkv_stop/lowkv_stop_study.py`.

@@ -6,7 +6,7 @@ episode; the optics are scored as they stand). Variants:
   adaptive  known_knob_alignment/my_submission.py as submitted (switches to robust mode above 2 % noise)
   plain     the same with the noise switch disabled (always 0.3 nm one-sided steps)
 
-    .venv/bin/python known_knob_alignment/docs/noise_study.py [--jobs 8]   # -> noise_results.json, noise_study.png
+    .venv/bin/python known_knob_alignment/studies/noise/noise_study.py [--jobs 8]   # -> noise_results.json, noise_study.png
 """
 import argparse
 import importlib.util
@@ -19,7 +19,7 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-SUB = HERE.parent / "my_submission.py"
+SUB = HERE.parents[1] / "my_submission.py"
 SEEDS = list(range(201, 213))
 DOSES = [None, 100, 30, 10, 5, 3]
 BUDGET = 150

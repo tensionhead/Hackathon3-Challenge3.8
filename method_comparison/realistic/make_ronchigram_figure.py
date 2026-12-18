@@ -4,7 +4,7 @@ Columns build up to the realistic case: coherent / + source 0.7 A / + chromatic 
 Rows per voltage: the misaligned start of the first comparison seed, and an aligned probe with C1 = -40 nm
 (the state known-knob looks at near the end).
 
-    .venv/bin/python method_comparison/make_ronchigram_figure.py   # -> ronchigrams_conditions.png
+    .venv/bin/python method_comparison/realistic/make_ronchigram_figure.py   # -> ronchigrams_conditions.png
 """
 import json
 import sys
@@ -16,7 +16,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[0] / "ronchigram_simulator"))
+sys.path.insert(0, str(HERE.parents[1] / "ronchigram_simulator"))
 import ronchigram_sim as cs  # noqa: E402
 
 sys.path.insert(0, str(HERE))
