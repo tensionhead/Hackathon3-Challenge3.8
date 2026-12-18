@@ -1,7 +1,7 @@
 """Figure for the DRF report: known-knob on a realistic microscope, 200 kV and 30 kV.
 
 Results from method_comparison/realistic_results.json (method_comparison/compare_realistic.py: our Ronchigram
-simulator coherence_lowkv/coherence_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px shot noise,
+simulator ronchigram_simulator/ronchigram_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px shot noise,
 10 seeds; only the known_knob_robust rows, i.e. my_submission.py in its robust mode), and, for 30 kV with the
 wavelength-aware stop rule, from lowkv_stop_results.json (lowkv_stop_study.py, ronchigram_drf.py, same seeds).
 Top: what the method sees on that microscope (first seed, start and aligned with C1 = -40 nm, with noise).
@@ -20,9 +20,9 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "coherence_lowkv"))
+sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "method_comparison"))
-import coherence_sim as cs  # noqa: E402
+import ronchigram_sim as cs  # noqa: E402
 from compare_realistic import MICROSCOPES  # noqa: E402
 
 DATA = json.loads((ROOT / "method_comparison" / "realistic_results.json").read_text())

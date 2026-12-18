@@ -774,7 +774,7 @@ The challenge uses a 45\,mrad Ronchigram aperture. A larger aperture shows more 
 attractive for measuring the higher orders. What happens if it is 60 to 150\,mrad, still with $256\times256$ pixels?
 
 \paragraph{Simulator.} TEM-view's aperture only goes up to 70\,mrad, so this test uses our port of its Ronchigram
-(\code{coherence\_lowkv/coherence\_sim.py}): coherent, 200\,kV, no noise, with the aperture as a parameter. The film grid
+(\code{ronchigram\_simulator/ronchigram\_sim.py}): coherent, 200\,kV, no noise, with the aperture as a parameter. The film grid
 is sampled as in TEM-view, $\Delta x=\lambda/2\theta_{\max}$ with $\theta_{\max}=\max(65\,\text{mrad},\,1.25\times$aperture$)$,
 but the number of grid points grows with $\theta_{\max}$ (512 at 45\,mrad, 1488 at 150\,mrad), so that the film patch
 (99\,\AA) and the angular sampling (0.25\,mrad) stay those of the 45\,mrad case. The image always has $256\times256$
@@ -886,7 +886,7 @@ rim. ``Contrast'' is the standard deviation of the normalised image.}
 
 \subsection{What it does to the method: a simulation}
 TEM-view cannot simulate either effect, so we wrote a small Ronchigram simulator with the same physics and geometry
-plus incoherent sums over source points and over defocus (\code{coherence\_lowkv/coherence\_sim.py}), and ran the
+plus incoherent sums over source points and over defocus (\code{ronchigram\_simulator/ronchigram\_sim.py}), and ran the
 unchanged DRF code on it (3 random misalignments, drawn like the challenge's, each with its own random film).
 $E$ is the final phase error in units of $\pi/4$ (score 100 for $E\le1$, still 98 at $E=1.4$):
 
@@ -1026,7 +1026,7 @@ film phase (rms) & 0.45\,rad & 0.70\,rad & 0.95\,rad \\
 \end{tabular}
 \end{center}
 
-\paragraph{Test.} Our simulator (\code{coherence\_lowkv/coherence\_sim.py}) with these settings; the same 10 random seeds at each
+\paragraph{Test.} Our simulator (\code{ronchigram\_simulator/ronchigram\_sim.py}) with these settings; the same 10 random seeds at each
 voltage, each with its own film and its own starting aberrations drawn like the challenge's; budget 150 images; no knob
 imperfections. At 30\,e/px the method measures about 18\,\% noise per pixel and therefore runs in its robust mode
 (Section~\ref{sec:noise}). The score keeps the challenge's definition with the wavelength of each voltage, so at 30\,kV
@@ -1232,8 +1232,9 @@ differences and gradients at every pixel, without sub-areas or correlation, plus
 \paragraph{Files.} Method: \code{known\_knob\_alignment/my\_submission.py} (walk-through in
 Section~\ref{sec:code}); the corrector part on its own, with the stop rule for long wavelengths:
 \code{known\_knob\_alignment/ronchigram\_drf.py}. Low-voltage study: \code{lowkv\_stop\_study.py} in this folder. Stress test: \code{stress\_test/}. Detailed derivation: \code{known\_knob\_explained.pdf} in this folder (\code{known\_knob\_alignment/docs/}).
-Coherence and low-voltage simulations: \code{coherence\_sim.py} and \code{lowkv\_temview.py}, with the tables from
-\code{make\_student\_tables.py}, in \code{coherence\_lowkv/}.
+Ronchigram simulator: \code{ronchigram\_simulator/ronchigram\_sim.py}. Coherence and low-voltage simulations:
+\code{coherence\_study.py} and \code{lowkv\_temview.py}, with the tables from \code{make\_student\_tables.py}, in
+\code{coherence\_lowkv/}.
 
 \begin{thebibliography}{99}\small
 \bibitem{krivanek1999} O. L. Krivanek, N. Dellby, A. R. Lupini, Towards sub-\AA{} electron beams, Ultramicroscopy 78

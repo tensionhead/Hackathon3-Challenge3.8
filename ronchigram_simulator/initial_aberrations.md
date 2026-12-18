@@ -1,6 +1,6 @@
 # Starting aberrations: how they are sampled
 
-Each seed draws a hidden misalignment with `random_hidden()` in `coherence_sim.py`. This copies the distribution of
+Each seed draws a hidden misalignment with `random_hidden()` in `ronchigram_sim.py`. This copies the distribution of
 TEM-view's `corrector-ronch` task. Each aberration's size is drawn **uniformly** from a fixed range, with a uniform
 random direction (angle), or a random sign for the round terms C1 and C3. There is no Gaussian, and lower orders are
 not drawn larger than higher ones.

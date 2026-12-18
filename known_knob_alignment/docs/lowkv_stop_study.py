@@ -1,6 +1,6 @@
 """Why DRF loses points at 30 kV, and the wavelength-aware stop rule of known_knob_alignment/ronchigram_drf.py.
 
-Our Ronchigram simulator (coherence_lowkv/coherence_sim.py). Four parts:
+Our Ronchigram simulator (ronchigram_simulator/ronchigram_sim.py). Four parts:
   gain       the end-game estimate (+-40 nm average) of a probe with a known error, 8 films each, at 200 kV, at 30 kV
              with a weak film (0.45 rad rms, as at 200 kV) and at 30 kV with the realistic film (0.95 rad rms)
   screen     16 coherent, noise-free cases at 30 kV and 200 kV: my_submission.align_corrector vs ronchigram_drf
@@ -22,10 +22,11 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "coherence_lowkv"))
+sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "method_comparison"))
 sys.path.insert(0, str(ROOT / "known_knob_alignment"))
-import coherence_sim as cs  # noqa: E402  (imports my_submission as cs.kk)
+import ronchigram_sim as cs  # noqa: E402
+import my_submission as kk  # noqa: E402
 import ronchigram_drf as drf  # noqa: E402
 
 OUT = HERE / "lowkv_stop_results.json"
@@ -34,7 +35,7 @@ GAIN_CASES = ((4.0, 0.0), (0.0, -2.3), (4.0, -2.3))  # true C1 (nm), C3 (um)
 
 def units(kv):
     """phase at 30 mrad in quarter waves per nm of C1 and per um of C3"""
-    u = 2 * np.pi / cs.wavelength(kv) * cs.kk.wavefront(np.array([0.03]), np.array([0.0]))[:, 0] / (np.pi / 4)
+    u = 2 * np.pi / cs.wavelength(kv) * kk.wavefront(np.array([0.03]), np.array([0.0]))[:, 0] / (np.pi / 4)
     return float(u[0]), float(u[7])
 
 
@@ -47,7 +48,7 @@ def gain_job(job):
     if weak:
         ph = np.angle(tem.phase_film)
         tem.phase_film = np.exp(1j * ph * cs.interaction(200) / cs.interaction(kv))
-    flow = cs.kk.Flow(tem, cs.AP)
+    flow = kk.Flow(tem, cs.AP)
     q = (flow.estimate(np.zeros(10), 40.0) + flow.estimate(np.zeros(10), -40.0)) / 2
     return dict(kv=kv, weak=weak, film=film, true=[c1, c3], measured=[float(q[0]), float(q[7])])
 
@@ -56,7 +57,7 @@ def screen_job(job):
     kv, case, which = job
     o = cs.Optics(kv=kv)
     tem = cs.FakeTem(o, cs.random_hidden(np.random.default_rng(500 + case)), film_seed=900 + case)
-    (drf.align_corrector if which == "ronchigram_drf" else cs.kk.align_corrector)(tem, 0.03, cs.AP)
+    (drf.align_corrector if which == "ronchigram_drf" else kk.align_corrector)(tem, 0.03, cs.AP)
     r = tem.residual()
     E = cs.phase_error(r, o.lam)
     return dict(kv=kv, case=case, which=which, E=E, score=cs.score(E), used=tem.used, residual=r.tolist())
@@ -79,7 +80,7 @@ def realistic_job(job):
     E0 = cs.phase_error(tem.residual(), o.lam)
     t0, err = time.time(), None
     try:
-        (drf.align_corrector if method == "ronchigram_drf" else cs.kk.align_corrector)(tem, 0.03, cs.AP)
+        (drf.align_corrector if method == "ronchigram_drf" else kk.align_corrector)(tem, 0.03, cs.AP)
     except Exception as e:
         err = f"{type(e).__name__}: {e}"[:120]
     r = tem.residual()

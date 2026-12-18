@@ -1,7 +1,7 @@
 """Presentation figure: ronchigram_drf.py on a realistic microscope at 200, 60 and 30 kV.
 
 Results from known_knob_alignment/docs/lowkv_stop_results.json (lowkv_stop_study.py; our simulator
-coherence_lowkv/coherence_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px, the 10 seeds of
+ronchigram_simulator/ronchigram_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px, the 10 seeds of
 method_comparison/compare_realistic.py), ronchigram_drf rows only.
 Top: what the method sees (first seed, start and aligned with C1 = -40 nm, with noise) at 200 and 30 kV.
 Bottom left: score per seed. Bottom right: final phase error per seed.
@@ -19,9 +19,9 @@ import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-sys.path.insert(0, str(ROOT / "coherence_lowkv"))
+sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
 sys.path.insert(0, str(ROOT / "method_comparison"))
-import coherence_sim as cs  # noqa: E402
+import ronchigram_sim as cs  # noqa: E402
 from compare_realistic import MICROSCOPES  # noqa: E402
 
 RES = json.loads((ROOT / "known_knob_alignment" / "docs" / "lowkv_stop_results.json").read_text())

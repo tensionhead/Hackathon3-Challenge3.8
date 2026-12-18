@@ -1,4 +1,4 @@
-"""Result tables for drf_basics.tex, from the JSON files of coherence_sim.py and lowkv_temview.py.
+"""Result tables for drf_basics.tex, from the JSON files of coherence_study.py and lowkv_temview.py.
 
     python coherence_lowkv/make_student_tables.py
 """

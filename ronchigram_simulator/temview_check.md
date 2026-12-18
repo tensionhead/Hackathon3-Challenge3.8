@@ -1,10 +1,10 @@
-# Ronchigram check: `coherence_sim.py` vs TEM-view (200 kV, coherent, aligned)
+# Ronchigram check: `ronchigram_sim.py` vs TEM-view (200 kV, coherent, aligned)
 
-`coherence_lowkv/coherence_sim.py` is our port of TEM-view's Ronchigram, extended with partial coherence
-and other voltages (see `coherence_lowkv/README.md`). Before trusting it for the realistic-microscope
+`ronchigram_sim.py` (this folder) is our port of TEM-view's Ronchigram, extended with partial coherence
+and other voltages (see `README.md`). Before trusting it for the realistic-microscope
 comparison, we checked that its coherent case matches TEM-view itself.
 
-![TEM-view vs coherence_sim](ronchigram_temview_vs_ours_200kV.png)
+![TEM-view vs ronchigram_sim](ronchigram_temview_vs_ours_200kV.png)
 
 ## Setup
 
@@ -13,14 +13,14 @@ comparison, we checked that its coherent case matches TEM-view itself.
   aberrations with `reveal()`, and cancel them exactly with the knobs. The score confirms it: phase error 0.01 × π/4,
   score 100. Then we add a known defocus, C1 = −40, 0 and +40 nm. Each time `score()` confirms the true C1 and that
   all other terms are below 0.05 × π/4.
-* **coherence_sim:** `Optics(kv=200)`, coherent (no source size, no energy spread), all aberrations zero except
+* **ronchigram_sim:** `Optics(kv=200)`, coherent (no source size, no energy spread), all aberrations zero except
   C1 = −40, 0, +40 nm. Film from `film(1)`.
 * **Common to both:** 200 kV (λ = 2.508 pm), 45 mrad aperture, 256 × 256 detector over ±1.08 × aperture,
   no noise. Both images are normalised to mean 1 inside the aperture.
 
 ## Results
 
-| | TEM-view | coherence_sim |
+| | TEM-view | ronchigram_sim |
 | --- | --- | --- |
 | contrast (rms inside aperture), C1 = −40 nm | 0.51 | 0.55 |
 | contrast, C1 = +40 nm | 0.51 | 0.56 |
@@ -52,13 +52,14 @@ as ours. So the difference does not come from higher-order aberrations.
 
 ## Conclusion
 
-For the coherent case at 200 kV, `coherence_sim.py` reproduces TEM-view's Ronchigram statistics: speckle size,
+For the coherent case at 200 kV, `ronchigram_sim.py` reproduces TEM-view's Ronchigram statistics: speckle size,
 contrast to within about 8%, and the flat aligned region. The partial-coherence and low-voltage results build on
 this coherent core, but TEM-view cannot simulate those cases, so they could not be checked this way.
 
 ## Reproduce
 
     .venv/bin/pip install -e ../TEM-view/tools/temview-py          # once; needs Node.js 20+
-    .venv/bin/python method_comparison/compare_tem_view_ronchigram.py
+    .venv/bin/python ronchigram_simulator/compare_with_temview.py
 
-This writes `ronchigram_temview_vs_ours_200kV.png` and the numbers in `ronchigram_temview_vs_ours_200kV.json`.
+This writes `ronchigram_temview_vs_ours_200kV.png` and the numbers in `ronchigram_temview_vs_ours_200kV.json` (this folder;
+in that file the simulator is still called by its former name, `coherence_sim`).

@@ -1,7 +1,7 @@
 """Corrector (DRF) versus the Ronchigram aperture, 45 to 150 mrad, always 256 x 256 image pixels.
 
 TEM-view's Ronchigram aperture goes only up to 70 mrad, so this uses our port of its Ronchigram
-(coherence_lowkv/coherence_sim.py), coherent, 200 kV, no noise, with the aperture as a parameter:
+(ronchigram_simulator/ronchigram_sim.py), coherent, 200 kV, no noise, with the aperture as a parameter:
   * film grid sampling as TEM-view: dx = lambda / (2 theta_max), theta_max = max(65 mrad, 1.25 x aperture);
   * TEM-view keeps the grid at 512 points, so its film patch would shrink with the aperture. Here the grid grows with
     theta_max (512 at 45 mrad, about 1500 at 150 mrad), which keeps the patch (99 A) and the angular sampling
@@ -12,7 +12,7 @@ TEM-view's Ronchigram aperture goes only up to 70 mrad, so this uses our port of
     fine at 45 mrad, where a pixel is 1.5 grid steps, but aliases the speckle when a pixel spans many grid steps).
 Two variants: "as submitted" fits every pixel inside 0.955 x aperture; "fit within 45 mrad" is the same code with the
 fit (and the noise estimate) restricted to pixels inside 0.955 x 45 mrad (the image and its calibration are unchanged).
-Hidden aberrations: TEM-view's corrector-ronch distribution (coherence_sim.random_hidden). Score as the challenge
+Hidden aberrations: TEM-view's corrector-ronch distribution (ronchigram_sim.random_hidden). Score as the challenge
 (max |chi| inside 30 mrad). known_knob_alignment/my_submission.py runs unchanged, with the aperture passed to it.
 
     .venv/bin/python known_knob_alignment/docs/aperture_study.py [--jobs 8] [--detector area|point]
@@ -33,10 +33,10 @@ from scipy.ndimage import gaussian_filter, map_coordinates
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-sys.path.insert(0, str(ROOT / "coherence_lowkv"))
-import coherence_sim as cs  # noqa: E402
-
-kk = cs.kk
+sys.path.insert(0, str(ROOT / "ronchigram_simulator"))
+sys.path.insert(0, str(ROOT / "known_knob_alignment"))
+import ronchigram_sim as cs  # noqa: E402
+import my_submission as kk  # noqa: E402
 APERTURES = [45, 60, 75, 90, 120, 150]  # mrad
 CASES = list(range(12))
 BUDGET = 150
@@ -45,7 +45,7 @@ DETECTOR = "area"
 
 
 class Optics:
-    """coherent Ronchigram as coherence_sim.Optics / TEM-view, with the aperture as a parameter"""
+    """coherent Ronchigram as ronchigram_sim.Optics / TEM-view, with the aperture as a parameter"""
 
     def __init__(self, ap_mrad, kv=200):
         self.ap = ap = ap_mrad * 1e-3

@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
 
 % figures are reused from the reports
-\graphicspath{{../known_knob_alignment/docs/}{../dpc/report/figures/}{../literature/optics_basics/figures/}{../method_comparison/}}
+\graphicspath{{../known_knob_alignment/docs/}{../dpc/report/figures/}{../literature/optics_basics/figures/}{../method_comparison/}{../ronchigram_simulator/}}
 
 \definecolor{blue1}{HTML}{257DE0}
 \definecolor{orange1}{HTML}{F47230}
@@ -337,7 +337,7 @@ amount; how the image responds reveals $H$.
 \end{itemize}
 
 \smallskip
-\textbf{Our simulator} (\code{coherence\_lowkv/coherence\_sim.py})
+\textbf{Our simulator} (\code{ronchigram\_simulator/ronchigram\_sim.py})
 \begin{itemize}
 \item Coherent core ported from TEM-view: same geometry and task.
 \item Added: finite source and chromatic defocus spread (incoherent sums), any voltage with the film phase scaled

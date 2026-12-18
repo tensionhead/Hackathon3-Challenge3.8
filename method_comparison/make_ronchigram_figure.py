@@ -16,8 +16,8 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parents[0] / "coherence_lowkv"))
-import coherence_sim as cs  # noqa: E402
+sys.path.insert(0, str(HERE.parents[0] / "ronchigram_simulator"))
+import ronchigram_sim as cs  # noqa: E402
 
 sys.path.insert(0, str(HERE))
 from compare_realistic import MICROSCOPES  # noqa: E402
