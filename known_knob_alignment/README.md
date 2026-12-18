@@ -38,7 +38,9 @@ wavelengths the module stops the end game at the same optical path difference as
 waves, 0.54 at 30 kV), because there the end game under-reads a combined C1/C3 error and the old rule stopped too early.
 On a simulated realistic 30 kV microscope (our simulator, 10 seeds) this raises the mean score from 90.6 to 96.8, with
 68-92 instead of 44-56 images; at 60 kV both codes score 99.8 (the module uses one more end-game round), at 200 kV
-they are identical (100). Details: `docs/drf_basics.pdf`, "Low accelerating voltage".
+they are identical (100). Details: `docs/drf_basics.pdf`, "Low accelerating voltage". For large apertures, `fit_radius` (rad) limits
+the fit to the inner part of the Ronchigram, e.g. `align_corrector(tem, 0.03, 0.150, fit_radius=0.045)`; the default
+(`None`) fits the whole aperture, as before. Details: "Performance versus the aperture size".
 
 Angles come from the image: the first two images give the center and radius of the aperture disc (half-height of the
 azimuthal mean), and the aperture angle (45 mrad) is given. The radius is measured to about 0.2 %. Both tasks start from the

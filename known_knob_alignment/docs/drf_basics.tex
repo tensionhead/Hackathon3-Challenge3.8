@@ -785,7 +785,8 @@ Script: \code{aperture\_study.py} in this folder.
 
 \paragraph{Two variants.} \emph{As submitted}: the fit uses every pixel inside $0.955\times$ the aperture.
 \emph{Fit within 45\,mrad}: the same code, but only pixels within $0.955\times45$\,mrad enter the fit; the images and
-their calibration are unchanged.
+their calibration are unchanged. In \code{ronchigram\_drf.py} this is the parameter \code{fit\_radius} of
+\code{align\_corrector} (e.g.\ \code{fit\_radius=0.045}); by default the whole aperture is used.
 
 \begin{figure}[t]
 \centering

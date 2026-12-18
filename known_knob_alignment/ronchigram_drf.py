@@ -24,6 +24,7 @@ Usage:
     import ronchigram_drf as drf
     drf.align(tem, task)                                   # task["id"] == "corrector-ronch", as in the challenge
     drf.align_corrector(tem, target=0.03, aperture=0.045)  # or directly, angles in rad
+    drf.align_corrector(tem, 0.03, 0.150, fit_radius=0.045)  # large aperture: fit only the inner 45 mrad
 
 The microscope object `tem` needs:
     state()            -> {"wavelength_pm": ..., "defocus_nm": ...}
@@ -51,14 +52,15 @@ LAM_REF = 0.0251
 # (m cos(n phi), m sin(n phi)).
 
 
-def align(tem, task):
+def align(tem, task, fit_radius=None):
     """Challenge entry point: tune the corrector for a task dictionary of the corrector-ronch task.
 
     task["target"]["flat_mrad"] is the radius of the cone that must be flat (30 mrad in the challenge),
-    task["target"]["aperture_mrad"] the Ronchigram aperture (45 mrad)."""
+    task["target"]["aperture_mrad"] the Ronchigram aperture (45 mrad). fit_radius: see align_corrector."""
     if task["id"] != "corrector-ronch":
         raise ValueError("ronchigram_drf only handles the corrector-ronch task")
-    align_corrector(tem, task["target"]["flat_mrad"] * 1e-3, task["target"]["aperture_mrad"] * 1e-3)
+    align_corrector(tem, task["target"]["flat_mrad"] * 1e-3, task["target"]["aperture_mrad"] * 1e-3,
+                    fit_radius=fit_radius)
 
 
 # ------------------------------------------------------------------------------------------- the knobs
@@ -137,9 +139,11 @@ class Flow:
     NUDGED = (0, 1, 2)  # indices of the nudged knobs: C1, A1x, A1y (their pushes span every direction off the axis)
     KNOBS = NUDGED      # name used in my_submission.py
 
-    def __init__(self, tem, aperture, step=0.3, smooth=1.0, inner=0.004):
+    def __init__(self, tem, aperture, step=0.3, smooth=1.0, inner=0.004, fit_radius=None):
         """tem: the microscope; aperture: Ronchigram aperture semi-angle in rad; step: nudge in nm; smooth: image
-        smoothing in pixels; inner: radius (rad) of the central region left out of the fit (no signal at the axis)."""
+        smoothing in pixels; inner: radius (rad) of the central region left out of the fit (no signal at the axis);
+        fit_radius: largest beam angle (rad) used in the fit and in the noise estimate, None for the whole aperture.
+        Pixels are used up to 0.955 x min(aperture, fit_radius), which leaves out the soft rim of the aperture."""
         self.tem, self.step, self.smooth, self.two_sided = tem, step, smooth, False
         # two images at the starting settings: their mean gives the aperture, their difference the noise
         first, second = (np.asarray(tem.acquire().image, float) for _ in range(2))
@@ -150,9 +154,11 @@ class Flow:
         shapes = wavefront(theta_x, theta_y)  # (10, ny, nx)
         # where each ray lands, per unit coefficient: grad W_k = (dW_k/dx, dW_k/dy), shape (10, 2, ny, nx)
         ray_shift = np.stack([np.stack(self.grad(shape)) for shape in shapes])
-        # pixels used in the fit: inside the aperture (minus its soft rim), outside the tiny central region
+        # pixels used in the fit: inside the aperture (minus its soft rim) or inside fit_radius if that is smaller,
+        # outside the tiny central region. The image and its calibration always use the whole aperture.
+        fit_edge = aperture if fit_radius is None else min(aperture, fit_radius)
         angle = np.hypot(theta_x, theta_y)
-        self.mask = (angle < aperture * 0.955) & (angle > inner)
+        self.mask = (angle < fit_edge * 0.955) & (angle > inner)
         self.noise = float((first - second)[self.mask].std() / math.sqrt(2) / first[self.mask].mean())
         # push directions G_j of the nudged knobs, per fitted pixel: (3 knobs, 2 components, n pixels)
         self.G = ray_shift[list(self.NUDGED)][:, :, self.mask]
@@ -228,11 +234,15 @@ class Flow:
         return coefficients
 
 
-def align_corrector(tem, target, aperture, bias=40.0):
+def align_corrector(tem, target, aperture, bias=40.0, fit_radius=None):
     """Tune the probe corrector until the probe is flat to within a quarter wave out to `target`.
 
     tem: the microscope (see the module docstring); target: radius (rad) of the cone that must be flat;
-    aperture: Ronchigram aperture semi-angle (rad); bias: extra defocus (nm) used in the end game.
+    aperture: Ronchigram aperture semi-angle (rad); bias: extra defocus (nm) used in the end game;
+    fit_radius: largest beam angle (rad) whose pixels enter the fit (and the noise estimate). None (default) uses the
+    whole aperture, as in my_submission.py. With large apertures the outer region, where the aberrations grow fastest
+    and the speckle is finer than a pixel, can dominate the fit; restricting it to about 45 mrad avoids that
+    (docs/drf_basics.pdf, "Performance versus the aperture size": 100 on every case up to 150 mrad).
 
     1. Set-up (2 images): aperture, angle per pixel and noise level. Above 2 % noise per pixel the robust mode is used:
        nudges of +-1 nm instead of +0.3 nm, more smoothing, and averaging if the end game does not converge.
@@ -247,7 +257,7 @@ def align_corrector(tem, target, aperture, bias=40.0):
     few nm of defocus left (docs/drf_basics.pdf, "Low accelerating voltage")."""
     wavelength = tem.state()["wavelength_pm"] / 100  # Angstrom
     longer_than_200kv = wavelength > LAM_REF
-    flow = Flow(tem, aperture)
+    flow = Flow(tem, aperture, fit_radius=fit_radius)
     # start from the present knob readings (the hidden misalignment is what the measurement finds)
     knobs = np.array([tem.state()["defocus_nm"], *knob(tem, "A1", 2), *knob(tem, "B2", 1), *knob(tem, "A2", 3),
                       tem.aberrations().get("Cs_knob_um", 0.0), *knob(tem, "A3", 4)], float)
