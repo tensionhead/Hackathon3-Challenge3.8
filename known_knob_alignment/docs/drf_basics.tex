@@ -607,17 +607,19 @@ value \code{\_\_init\_\_} stores), so that the test on line 257 always chooses t
 
 \paragraph{The standalone module.} \code{known\_knob\_alignment/ronchigram\_drf.py} contains the corrector part on its own
 (\code{wavefront}, \code{find\_aperture}, \code{Flow}, \code{align\_corrector}, and an \code{align(tem, task)} for the
-\code{corrector-ronch} task), so it can be used without the TEM part. \code{my\_submission.py} is unchanged. The copied
-code is identical, with one difference in \code{align\_corrector}:
+\code{corrector-ronch} task), so it can be used without the TEM part. \code{my\_submission.py} is unchanged. The code computes
+the same as \code{my\_submission.py} (with longer variable names and comments), with one difference in
+\code{align\_corrector}:
 \begin{lstlisting}
-LAM_REF = 0.0251  # A: just above the 200 kV wavelength (0.02508 A); at or below it nothing changes
+LAM_REF = 0.0251  # A, just above the 200 kV wavelength (0.02508 A)
 ...
-    long = lam > LAM_REF
-    stop = 1.5 * (LAM_REF / lam if long else 1.0)  # quarter waves; 1.5 at 200 kV, 0.54 at 30 kV
+    longer_than_200kv = wavelength > LAM_REF
+    # stop threshold in quarter waves: 1.5 at 200 kV, 0.77 at 60 kV, 0.54 at 30 kV
+    stop_quarter_waves = 1.5 * (LAM_REF / wavelength if longer_than_200kv else 1.0)
     for _ in range(6 if noisy else 4):
-        last = correct((flow.estimate(knobs, bias) + flow.estimate(knobs, -bias)) / 2)
+        correction = correct((flow.estimate(knobs, bias) + flow.estimate(knobs, -bias)) / 2)
         ...
-        if last < stop:
+        if correction < stop_quarter_waves:
             break
 \end{lstlisting}
 At 200\,kV (and any shorter wavelength) the module therefore does exactly what \code{my\_submission.py} does; on 16 test
