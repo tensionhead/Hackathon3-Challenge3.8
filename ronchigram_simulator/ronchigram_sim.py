@@ -69,7 +69,7 @@ def wavefront(x, y):
 
     Returns an array of shape (10, *x.shape). Order and units as the corrector knobs: C1, A1x, A1y, B2x, B2y, A2x, A2y
     (per nm), C3, A3x, A3y (per um); the total is W = sum_k c_k W_k and the phase is 2 pi W / lambda. Same convention
-    as known_knob_alignment/my_submission.py; the factors convert nm / um to Angstrom and contain the usual 1/2, 1/3,
+    as my_submission.py; the factors convert nm / um to Angstrom and contain the usual 1/2, 1/3,
     1/4 (e.g. C1: (1/2) theta^2 * 10 A/nm = 5 theta^2)."""
     r2 = x * x + y * y
     return np.stack([5 * r2,                                                  # C1: (1/2) C1 theta^2

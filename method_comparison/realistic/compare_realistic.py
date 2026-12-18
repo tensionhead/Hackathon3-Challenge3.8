@@ -51,8 +51,8 @@ class BudgetTem(cs.FakeTem):
 
 
 def _known_knob_robust():
-    """known_knob_alignment/my_submission.py with its noisy branch forced on (as known_knob_alignment/studies/knob_stress/known_knob_robust.py)."""
-    spec = importlib.util.spec_from_file_location("kk_robust", ROOT / "known_knob_alignment" / "my_submission.py")
+    """my_submission.py with its noisy branch forced on (as drf/studies/knob_stress/known_knob_robust.py)."""
+    spec = importlib.util.spec_from_file_location("kk_robust", ROOT / "my_submission.py")
     kk = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(kk)
     kk.Flow.noise = property(lambda self: 1.0, lambda self, value: None)

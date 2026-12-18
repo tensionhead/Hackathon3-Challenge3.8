@@ -1,7 +1,7 @@
 # Method comparisons
 
 Studies that run more than one corrector method on the same cases. Studies of a single method are in that method's
-`studies/` folder (e.g. `known_knob_alignment/studies/`).
+`studies/` folder (e.g. `drf/studies/`).
 
 | Folder | What |
 | --- | --- |

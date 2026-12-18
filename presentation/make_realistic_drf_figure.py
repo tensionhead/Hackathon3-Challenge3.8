@@ -1,6 +1,6 @@
 """Presentation figure: ronchigram_drf.py on a realistic microscope at 200, 60 and 30 kV.
 
-Results from known_knob_alignment/studies/lowkv_stop/lowkv_stop_results.json (lowkv_stop_study.py; our simulator
+Results from drf/studies/lowkv_stop/lowkv_stop_results.json (lowkv_stop_study.py; our simulator
 ronchigram_simulator/ronchigram_sim.py, source 0.7 A FWHM, cold-FEG chromatic spread, 30 e/px, the 10 seeds of
 method_comparison/realistic/compare_realistic.py), ronchigram_drf rows only.
 Top: what the method sees (first seed, start and aligned with C1 = -40 nm, with noise) at 200 and 30 kV.
@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "method_comparison" / "realistic"))
 import ronchigram_sim as cs  # noqa: E402
 from compare_realistic import MICROSCOPES  # noqa: E402
 
-RES = json.loads((ROOT / "known_knob_alignment" / "studies" / "lowkv_stop" / "lowkv_stop_results.json").read_text())
+RES = json.loads((ROOT / "drf" / "studies" / "lowkv_stop" / "lowkv_stop_results.json").read_text())
 ROWS = [r for r in RES["more"] + RES["realistic"] if r["method"] == "ronchigram_drf"]
 SEEDS = json.loads((ROOT / "method_comparison" / "realistic" / "realistic_results.json").read_text())["seeds"]
 DOSE = 30

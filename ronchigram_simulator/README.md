@@ -21,13 +21,13 @@ Files in this folder:
 
 It is used by
 
-* `known_knob_alignment/studies/coherence_lowkv/coherence_study.py`: known-knob plain vs robust under partial coherence, 200 and 30 kV
-  → `known_knob_alignment/studies/coherence_lowkv/coherence_results[_30kV].json`, `tab_coherence*.tex`, `coherence_effects.png`
+* `drf/studies/coherence_lowkv/coherence_study.py`: known-knob plain vs robust under partial coherence, 200 and 30 kV
+  → `drf/studies/coherence_lowkv/coherence_results[_30kV].json`, `tab_coherence*.tex`, `coherence_effects.png`
 * `method_comparison/realistic/compare_realistic.py`: known_knob_robust vs DPC (`dpc/corrector_dpc.py`) on a "realistic"
   microscope (source + chromatic spread + Poisson noise), 200 and 30 kV
 * `method_comparison/realistic/make_ronchigram_figure.py`: Ronchigrams for each condition
-* `known_knob_alignment/docs/`: `aperture_study.py` (apertures 45–150 mrad), `lowkv_stop_study.py` (low voltage,
-  realistic microscope at 200/60/30 kV), `make_realistic_figure.py`
+* `drf/studies/aperture/aperture_study.py` (apertures 45–150 mrad), `drf/studies/lowkv_stop/lowkv_stop_study.py`
+  (low voltage, realistic microscope at 200/60/30 kV), `drf/docs/make_realistic_figure.py`
 * `presentation/make_realistic_drf_figure.py`
 
 ## 1. Geometry (same as TEM-view)
@@ -49,7 +49,7 @@ The aberration function `W(θ)` (in Å) is a sum over the ten coefficients that 
 
     C1 (nm), A1 x/y (nm), B2 x/y (nm), A2 x/y (nm), C3 (µm), A3 x/y (µm)
 
-The basis is `wavefront()` from `known_knob_alignment/my_submission.py`. For example, C1 contributes
+The basis is `wavefront()` from `my_submission.py`. For example, C1 contributes
 `½ C1 θ²`, which is `5 θ²` Å per nm. The probe in the aperture plane is
 
     ψ(k) = A(k) · exp(-i 2π W(λk) / λ)
@@ -146,7 +146,7 @@ It provides the subset of TEM-view's restricted (`Sealed`) interface that the co
 | `residual()` | `hidden + knobs`: the remaining aberrations, test harness only |
 
 Knobs are perfect: no gain error, hysteresis, jitter or drift. Those belong to the stress test
-(`known_knob_alignment/studies/knob_stress/stress_test.py`). The budget is not enforced by `FakeTem` itself; `compare_realistic.py` wraps it
+(`drf/studies/knob_stress/stress_test.py`). The budget is not enforced by `FakeTem` itself; `compare_realistic.py` wraps it
 so that acquisition 151 raises, like the scorer.
 
 ## 8. Score (same definition as the challenge)
@@ -172,8 +172,8 @@ gives 2.8× less phase. The tolerance in knob units (nm of C1, µm of C3, ...) i
 
 ## Usage
 
-    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py figure               # coherence_effects.png
-    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 200           # known-knob, 200 kV conditions
-    .venv/bin/python known_knob_alignment/studies/coherence_lowkv/coherence_study.py test 3 30            # 30 kV conditions
+    .venv/bin/python drf/studies/coherence_lowkv/coherence_study.py figure               # coherence_effects.png
+    .venv/bin/python drf/studies/coherence_lowkv/coherence_study.py test 3 200           # known-knob, 200 kV conditions
+    .venv/bin/python drf/studies/coherence_lowkv/coherence_study.py test 3 30            # 30 kV conditions
     .venv/bin/python ronchigram_simulator/compare_with_temview.py            # check against TEM-view
     .venv/bin/python method_comparison/realistic/compare_realistic.py --seeds 10 --dose 30         # method comparison

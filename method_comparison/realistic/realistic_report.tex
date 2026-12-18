@@ -78,8 +78,8 @@ and the contrast falls from 0.88 to 0.54.
 
 \paragraph{Methods.} Both are run unchanged.
 \begin{itemize}
-  \item \code{known\_knob\_robust}: \code{known\_knob\_alignment/my\_submission.py} with its noisy branch forced on
-        (two-sided 1\,nm knob steps, more smoothing, averaging), as in \code{known\_knob\_alignment/studies/knob\_stress/known\_knob\_robust.py}.
+  \item \code{known\_knob\_robust}: \code{my\_submission.py} with its noisy branch forced on
+        (two-sided 1\,nm knob steps, more smoothing, averaging), as in \code{drf/studies/knob\_stress/known\_knob\_robust.py}.
   \item \code{DPC} (Differential Patch Correlation): \code{dpc/corrector\_dpc.py}. It measures local patch
         shifts under $\pm$ defocus and $\pm$ two-fold astigmatism perturbations around a $\pm150$\,nm defocus bias.
         Each iteration takes 12 acquisitions, with at most 6 iterations. It stops when the predicted correction falls
@@ -131,9 +131,9 @@ $A_1$, $B_2$ and $A_2$, each $\lesssim 0.35\times\pi/4$.
 Its residual is almost entirely defocus: 2--5\,nm of $C_1$, with a random sign from seed to seed
 ($1.6\times\pi/4$ median), while $A_1$, $A_2$ and $A_3$ stay as small as at 200\,kV.
 Its last step measures $C_1$ from the speckle motion at $\pm40$\,nm added defocus.
-\emph{Later finding} (\code{known\_knob\_alignment/docs/drf\_basics.pdf}, ``Low accelerating voltage''): at 30\,kV this
+\emph{Later finding} (\code{drf/docs/drf\_basics.pdf}, ``Low accelerating voltage''): at 30\,kV this
 end game under-reads a combined $C_1$/$C_3$ error (it sees a third to a half of it), so the stop rule ends it too early.
-With a stop rule in optical path length (\code{known\_knob\_alignment/ronchigram\_drf.py}, identical at 200\,kV) the same
+With a stop rule in optical path length (\code{drf/ronchigram\_drf.py}, identical at 200\,kV) the same
 10 seeds give a mean of 96.8 instead of 90.6 at 30\,kV (minimum 87 instead of 78), with 68--92 acquisitions.
 The comparison below uses the original code.
 DPC leaves residuals of about $1\times\pi/4$ in $A_1$, $B_2$ and $A_2$ in addition to $C_1$.
@@ -159,7 +159,7 @@ At 30\,kV the same predicted correction gives $2.8\times$ less phase, so the met
   \item Single-slice phase film; no detector MTF, read noise or inelastic background. Only defocus is spread
         chromatically.
   \item Perfect knobs, no drift. Knob imperfections are covered by the separate stress test
-        (\code{known\_knob\_alignment/studies/knob\_stress/}), where known\_knob\_robust was also the more tolerant variant.
+        (\code{drf/studies/knob\_stress/}), where known\_knob\_robust was also the more tolerant variant.
   \item 10 seeds per cell. The 200\,kV difference (100 vs 99.1) is small. The 30\,kV difference
         (10/10 vs 2/10 aligned) is large compared with the spread between seeds.
   \item Both methods were developed on TEM-view at 200\,kV; neither was tuned for 30\,kV.

@@ -36,9 +36,10 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = HERE / "figures"
 OUT.mkdir(exist_ok=True)
-DOCS = ROOT / "known_knob_alignment" / "docs"
-STUDIES = ROOT / "known_knob_alignment" / "studies"
-for p in (DOCS, ROOT / "known_knob_alignment", ROOT / "ronchigram_simulator", ROOT / "method_comparison" / "realistic",
+DOCS = ROOT / "drf" / "docs"
+TEMDOCS = ROOT / "tem" / "docs"
+STUDIES = ROOT / "drf" / "studies"
+for p in (DOCS, ROOT / "drf", ROOT, ROOT / "ronchigram_simulator", ROOT / "method_comparison" / "realistic",
           ROOT / "dpc", HERE):
     sys.path.insert(0, str(p))
 
@@ -162,7 +163,7 @@ def hessian_cases():
 
 
 def tem_figures():
-    tm = load("temfig", DOCS / "make_tem_figures.py")
+    tm = load("temfig", TEMDOCS / "make_tem_figures.py")
     tm.HERE = OUT                     # its json log goes here, not into the report folder
     captured({"tem_focal_series": (1.6, None),
               "tem_before_after": (1.6, None, {"power spectrum (Thon rings), ": "spectrum, ",
