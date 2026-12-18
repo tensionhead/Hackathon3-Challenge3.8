@@ -91,11 +91,10 @@ class OverBudget(Exception):
 
 
 class Tem(cs.FakeTem):
+    """The simulator's fake microscope with this study's optics (and its film grid) and the challenge budget."""
+
     def __init__(self, optics, hidden, film_seed):
-        self.o, self.hidden, self.phase_film = optics, np.asarray(hidden, float), optics.film(film_seed)
-        self.k = np.zeros(10)
-        self.ab = {"A1": 0.0, "A1a": 0.0, "B2": 0.0, "B2a": 0.0, "A2": 0.0, "A2a": 0.0, "A3": 0.0, "A3a": 0.0}
-        self.cs, self.used, self.dose = 0.0, 0, None
+        super().__init__(optics, hidden, film_seed, phase_film=optics.film(film_seed))
 
     def acquire(self):
         if self.used >= BUDGET:
