@@ -9,7 +9,7 @@
 \usetikzlibrary{arrows.meta,positioning,calc,fit,shapes.geometric}
 
 % figures are reused from the reports
-\graphicspath{{../known_knob_alignment/docs/}{../dpc/report/figures/}{../literature/optics_basics/figures/}{../method_comparison/}{../ronchigram_simulator/}}
+\graphicspath{{./figures/}{./}{../known_knob_alignment/docs/}{../dpc/report/figures/}{../literature/optics_basics/figures/}{../method_comparison/}{../ronchigram_simulator/}}
 
 \definecolor{blue1}{HTML}{257DE0}
 \definecolor{orange1}{HTML}{F47230}
@@ -28,6 +28,8 @@
 \newcommand{\vg}{\mathbf{g}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\bw}{\bar w}
+\newcommand{\takehome}[1]{\par\vskip 0pt plus 1filll\noindent
+  {\setlength{\fboxsep}{2.5pt}\colorbox{orange1!12}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\footnotesize #1}}}}
 \newcommand{\src}[1]{\par\vfill\hfill{\tiny\color{black!55}#1}}
 
 \tikzset{
@@ -53,7 +55,7 @@
 
 %==========================================================================================================
 \begin{frame}{Outline}
-\begin{columns}[T]
+\begin{columns}[c]
 \begin{column}{0.5\textwidth}
 \begin{enumerate}
 \item The challenge
@@ -62,14 +64,17 @@
 \item Related work
 \item DRF: Differential Ronchigram Flow
 \item DPC: Differential Patch Correlation
-\item DRF and DPC compared
+\item DRF and DPC compared, and in context
 \item Limitations and summary
 \end{enumerate}
 \end{column}
 \begin{column}{0.45\textwidth}
 \begin{block}{One idea behind everything}
-Change a knob by an amount \alert{we choose}, and use the known change to separate the unknown
-\emph{specimen} from the unknown \emph{lens}.
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item An image mixes an unknown \emph{specimen} with an unknown \emph{lens}.
+\item Change a knob by an amount \alert{we choose}.
+\item The \alert{known} change separates the lens from the specimen.
+\end{itemize}
 \end{block}
 \end{column}
 \end{columns}
@@ -79,24 +84,69 @@ Change a knob by an amount \alert{we choose}, and use the known change to separa
 %==========================================================================================================
 \section{The challenge}
 
-\begin{frame}{Challenge 3.8: two tasks on the TEM-view simulator}
-\small
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{5.4cm}}
+\begin{frame}{Challenge 3.8: automatic alignment}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+\footnotesize
+Microscopists spend a large part of every session \alert{aligning}. The challenge: write the code that does it.
+
+\medskip
+\begin{itemize}
+\item The microscope starts misaligned (hidden, seeded per episode), and its knob readings no longer show the true
+optics.
+\item The code sees only what an operator sees: images and knob settings.
+\item Score from the \emph{true} optics, on secret seeds; the two tasks are averaged.
+\end{itemize}
+
+\medskip
+\textbf{Strong entries:} few acquisitions (dose matters on real specimens), robust across seeds, physical reasoning you
+can explain, code that would transfer to a real microscope.
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={font=\footnotesize}]
+  \node[st=35mm] (code) {\textbf{our code}\\ \code{align(tem, task)}, own process};
+  \node[meas=35mm, below=of code] (tem) {\textbf{restricted microscope}\\ \code{set}, \code{aberrations},
+    \code{acquire}, \code{analyze}, \code{state}};
+  \node[st=35mm, below=of tem, fill=orange1!10] (sim) {\textbf{TEM-view simulator}\\ hidden misalignment, true optics};
+  \draw[arr] ([xshift=-6mm]code.south) -- node[lab, left] {knobs} ([xshift=-6mm]tem.north);
+  \draw[arr] ([xshift=6mm]tem.north) -- node[lab, right] {images} ([xshift=6mm]code.south);
+  \draw[arr] ([xshift=-6mm]tem.south) -- ([xshift=-6mm]sim.north);
+  \draw[arr] ([xshift=6mm]sim.north) -- ([xshift=6mm]tem.south);
+\end{tikzpicture}
+
+\smallskip
+\raggedright\scriptsize
+\textbf{TEM-view} (Roberto dos Reis, \code{advanced-em.github.io/TEM-view}): interactive TEM/STEM simulator in
+JavaScript, run headless from Python (\code{temview} package). Unlimited local training data
+(\code{challenge}, \code{reveal}); learned approaches allowed.
+\end{column}
+\end{columns}
+\takehome{Align a simulated microscope from images alone, with as few images as possible.}
+\end{frame}
+
+\begin{frame}{The two tasks}
+\footnotesize
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{5.6cm}}
 \toprule
 & \code{corrector-ronch} (STEM) & \code{tem-focus-stig} (TEM) \\
 \midrule
 goal & tune a probe corrector: 10 aberration coefficients & Scherzer focus, no astigmatism \\
-hidden & seeded misalignment; knob readings $\ne$ true optics & defocus offset ($\pm140$\,nm), 15--50\,nm $A_1$ \\
+hidden & drifted corrector: $C_1$, $A_1$, $B_2$, $A_2$, $C_3$, $A_3$ & defocus offset ($\pm140$\,nm), 15--50\,nm $A_1$ \\
 data & Ronchigrams of amorphous carbon, $256^2$ px, 45\,mrad aperture & images of gold on carbon, 200\,kV \\
 budget & 150 images, 300\,s & 60 images, 120\,s \\
 score & $E=\max|\chi|$ inside 30\,mrad in units of $\pi/4$; \newline 100 if $E\le1$, else $100\,e^{-((E-1)/3)^2}$ &
 $E$ = phase error vs.\ Scherzer at $k_0=0.41$\,\AA$^{-1}$; \newline $100\,(1-E/4)$ \\
+public baseline & 0 & about 94 \\
 \bottomrule
 \end{tabular}
 
-\bigskip
-Both scores are \alert{phase} errors: what matters is whether the electron waves still add up in phase.
+\smallskip
+\small
+\textbf{Ronchigram in TEM-view:} coherent, $|\mathrm{FFT}(\text{probe}\times\text{phase film})|^2$, carbon film
+0.45\,rad rms, 0.75\,\AA{} correlation length; no source size, energy spread or noise.
+\takehome{Both scores are phase errors: what matters is whether the electron waves still add up in phase.}
 \end{frame}
 
 \begin{frame}{Results at a glance}
@@ -131,7 +181,7 @@ DPC: Differential Patch Correlation & 100 (all 500) & 50.1 \\
 \end{tabular}}
 \end{column}
 \begin{column}{0.37\textwidth}
-\small
+\footnotesize
 \begin{itemize}
 \item No training, no search over knob settings, no image ``quality'' metric.
 \item Each method: one Python file (numpy, scipy).
@@ -141,6 +191,7 @@ voltage, and both methods on a realistic microscope.
 \end{itemize}
 \end{column}
 \end{columns}
+\takehome{Both tasks solved on every seed (TEM 99, corrector 100) without training or search.}
 \end{frame}
 
 %==========================================================================================================
@@ -166,15 +217,16 @@ Known $C_s$ makes the defocus \alert{absolute}. Four rounds of a beyond-weak-pha
 error $1.1\to0.2$\,nm.
 \end{column}
 \begin{column}{0.53\textwidth}
-\includegraphics[width=\linewidth]{tem_focal_series.png}
+\includegraphics[width=0.9\linewidth]{tem_focal_series.png}
 
 \vspace{1mm}
-\includegraphics[width=\linewidth]{tem_before_after.png}
+\includegraphics[width=0.9\linewidth]{tem_before_after.png}
 
 \scriptsize Two series of 5 images ($\pm80$, then $\pm60$\,nm): 10 of 60 images, 11--15\,s. Score 99 on every seed
 (1\,nm $\approx$ 4 points; 100 would need $<0.12$\,nm).
 \end{column}
 \end{columns}
+\takehome{Known focus steps let us project out the specimen: 10 images, score 99.}
 \end{frame}
 
 %==========================================================================================================
@@ -183,7 +235,7 @@ error $1.1\to0.2$\,nm.
 \begin{frame}{The STEM probe and the aberration function}
 \begin{columns}[T]
 \begin{column}{0.45\textwidth}
-\small
+\footnotesize
 A cone of electrons (half-angle up to 45\,mrad) is focused onto the specimen.
 
 \medskip
@@ -194,7 +246,7 @@ A real lens delays some rays relative to others. The delay versus beam angle $\v
 \]
 \textbf{Quarter-wave rule} (Rayleigh): rays within $\pi/4$ of each other still add up well.
 
-\medskip
+\smallskip
 $\Rightarrow$ the probe is sharp out to the angle where $|\chi|$ reaches $\pi/4$. The challenge wants this out to
 \alert{30\,mrad}.
 \end{column}
@@ -205,9 +257,10 @@ $\Rightarrow$ the probe is sharp out to the angle where $|\chi|$ reaches $\pi/4$
 spherical aberration, no single focus.
 \end{column}
 \end{columns}
+\takehome{The probe is sharp where $|\chi|<\pi/4$: the goal is a flat phase out to 30\,mrad.}
 \end{frame}
 
-\begin{frame}{Ten numbers describe the corrector}
+\begin{frame}{Aberrations}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \footnotesize
@@ -238,49 +291,42 @@ $A_2$: 34.7\,nm; $C_3$, $A_3$: 1.54\,$\mu$m.
 misaligned corrector looks like.
 \end{column}
 \end{columns}
+\takehome{The aberration function is linear in ten unknown coefficients.}
 \end{frame}
 
 \begin{frame}{The Ronchigram: a shadow image of the specimen}
 \begin{columns}[T]
-\begin{column}{0.47\textwidth}
-\small
+\begin{column}{0.41\textwidth}
+\footnotesize
 \textbf{Where does the ray at angle $\vth$ meet the specimen?}
 \[
-\vx(\vth)=\nabla W(\vth)\qquad(\text{defocus only: }\vx=C_1\vth)
+\vx(\vth)=\nabla W(\vth)
 \]
-(stationary phase of $\int e^{\frac{2\pi i}{\lambda}(\vth\cdot\vx-W)}d^2\vth$).
+(defocus only: $\vx=C_1\vth$; stationary phase of $\int e^{\frac{2\pi i}{\lambda}(\vth\cdot\vx-W)}d^2\vth$)
 
-\medskip
+\smallskip
 \textbf{The detector shows the film along each ray:}
 \[
 I(\vth)\approx T\big(\nabla W(\vth)\big)
 \]
 $T$: the (unknown) film. Like a small lamp casting the shadow of a mesh onto a wall.
 
-\medskip
-\begin{itemize}
-\item We never need $T$: same film point $\Rightarrow$ same intensity.
-\item Ray picture fails where $W$ is flat and at caustics.
-\end{itemize}
+\smallskip
+We never need $T$: same film point, same intensity. Fails where $W$ is flat and at caustics.
 \end{column}
-\begin{column}{0.51\textwidth}
-\includegraphics[width=\linewidth]{defocus_series.png}
+\begin{column}{0.57\textwidth}
+\includegraphics[width=\linewidth]{shadow_schematic.png}
 
-\scriptsize Perfect probe at four defoci. The 45\,mrad cone covers a film patch $2|C_1|\cdot45$\,mrad wide:
-doubling $C_1$ halves the speckle size.
-
-\bigskip
-\includegraphics[width=\linewidth]{ronch_flow.png}
-
-\scriptsize (a) misaligned; (b) change after a 0.3\,nm defocus nudge; (c) aligned: flat centre.
+\scriptsize Schematic: the black ray meets the film at one point; its brightness is what that ray's pixel shows.
 \end{column}
 \end{columns}
+\takehome{Each detector pixel shows the film point its ray passes through: $I=T(\nabla W)$.}
 \end{frame}
 
 \begin{frame}{Local magnification: the Hessian}
 \begin{columns}[T]
 \begin{column}{0.42\textwidth}
-\small
+\footnotesize
 Step from $\vth$ to $\vth+\boldsymbol\delta$:
 \[
 \vx(\vth+\boldsymbol\delta)\approx\vx(\vth)+H\boldsymbol\delta,\quad H=\nabla\nabla W
@@ -292,7 +338,7 @@ The local magnification of the shadow is $H^{-1}$.
 \emph{is} the alignment;
 \item \textbf{$\det H=0$}: the map folds: caustics.
 \end{itemize}
-\medskip
+\smallskip
 Defocus: $H=C_1\begin{pmatrix}1&0\\0&1\end{pmatrix}$; astigmatism adds $\begin{pmatrix}A_{1x}&A_{1y}\\A_{1y}&-A_{1x}\end{pmatrix}$.
 \end{column}
 \begin{column}{0.56\textwidth}
@@ -302,33 +348,44 @@ Defocus: $H=C_1\begin{pmatrix}1&0\\0&1\end{pmatrix}$; astigmatism adds $\begin{p
 rings.
 \end{column}
 \end{columns}
+\takehome{Local magnification is $H^{-1}$; aligning means $H\approx0$ out to 30\,mrad.}
 \end{frame}
 
 \begin{frame}{The key quantity: $H$ is linear in the ten unknowns}
+\begin{columns}[T]
+\begin{column}{0.4\textwidth}
+\footnotesize
+\vspace{-2mm}
 \[
-H(\vth)=\sum_{k=1}^{10}c_k\,\nabla\nabla W_k(\vth)
+H(\vth)=\textstyle\sum_{k=1}^{10}c_k\,\nabla\nabla W_k(\vth)
 \]
-\begin{itemize}
-\item The matrices $\nabla\nabla W_k$ are known in advance. If we could \emph{measure} $H$ at many pixels, one linear
-least-squares fit would give all ten $c_k$.
-\item \alert{But one Ronchigram does not reveal $H$}: fine film strongly magnified or coarse film weakly magnified
-look alike, and the film is unknown.
-\end{itemize}
+The $\nabla\nabla W_k$ are known. If we could \emph{measure} $H$ at many pixels, one linear least-squares fit would
+give all ten $c_k$.
 
-\begin{block}{The way out (both methods)}
-Change a knob by a \emph{known} amount and compare two images. The known change moves every ray by a computable
-amount; how the image responds reveals $H$.
+\medskip
+\alert{But one Ronchigram does not reveal $H$}: fine film strongly magnified or coarse film weakly magnified look
+alike.
+\end{column}
+\begin{column}{0.58\textwidth}
+\footnotesize
+\textbf{The way out:} change a knob by a \emph{known} amount and compare two images. The known change
+moves every ray by a computable amount; how the image responds reveals $H$.
 \begin{itemize}
-\item \textbf{DRF}: tiny nudges, intensity derivatives at every pixel.
-\item \textbf{DPC}: larger steps, displacements of film patches by cross-correlation.
+\item a \textbf{tiny} change: the intensity at every pixel changes a little;
+\item a \textbf{large} step: whole film patches move visibly.
 \end{itemize}
-\end{block}
+\end{column}
+\end{columns}
+
+\centering
+\includegraphics[width=0.5\linewidth]{nudge_vs_patch.png}
+\takehome{A known knob change reveals $H$, and $H$ is linear in the ten coefficients.}
 \end{frame}
 
 \begin{frame}{Simulating Ronchigrams: TEM-view and our simulator}
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
-\footnotesize
+\scriptsize
 \textbf{TEM-view} (R.\ dos Reis; the challenge simulator, run headless)
 \begin{itemize}
 \item Coherent: probe $\times$ phase film (amorphous carbon), $I=|\mathrm{FFT}|^2$; $256^2$ detector.
@@ -346,12 +403,11 @@ amount; how the image responds reveals $H$.
 \end{itemize}
 \end{column}
 \begin{column}{0.42\textwidth}
-\includegraphics[width=\linewidth]{ronchigram_temview_vs_ours_200kV.png}
-
-\scriptsize Check at 200\,kV, coherent: TEM-view (top) vs.\ ours (middle). Radial power spectra overlap over six
-decades; contrast at $C_1=\pm40$\,nm differs by $\sim$8\,\%. Different film realisations, so the speckles differ.
+\centering
+\includegraphics[width=0.9\linewidth]{ronchigram_temview_vs_ours_200kV.png}
 \end{column}
 \end{columns}
+\takehome{TEM-view for the challenge; our port where TEM-view stops (coherence, noise, low kV).}
 \end{frame}
 
 
@@ -362,6 +418,7 @@ decades; contrast at $C_1=\pm40$\,nm differs by $\sim$8\,\%. Different film real
 \footnotesize
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
+\scriptsize
 \textbf{Local magnification = inverse Hessian; known changes $\to$ all coefficients by least squares.}
 \begin{itemize}
 \item \textbf{Krivanek, Dellby, Lupini, patent} (filed 2000): shift the probe by a calibrated distance, measure
@@ -374,22 +431,29 @@ different detection angles; Ronchigrams judged by eye. Dellby et al.\ 2001.
 \end{itemize}
 \end{column}
 \begin{column}{0.41\textwidth}
-\begin{block}{The common loop}
-known change $\to$ measure the motion $\to$ fit all coefficients $\to$ correct
-\end{block}
-\begin{block}{Our position}
-DRF and DPC both follow this loop; we do not claim the principle. What is new lies in \emph{how} the motion is
-measured and in the details of the loop.
-\end{block}
+\centering
+\textbf{The common loop}
+
+\smallskip
+\begin{tikzpicture}[node distance=4mm, every node/.style={font=\footnotesize}]
+  \node[st=34mm, font=\footnotesize] (c) {change a knob by a \textbf{known} amount};
+  \node[meas=34mm, font=\footnotesize, below=of c] (m) {measure how the Ronchigram \textbf{moves}};
+  \node[st=34mm, font=\footnotesize, below=of m] (f) {\textbf{fit} all coefficients (least squares)};
+  \node[st=34mm, font=\footnotesize, below=of f, fill=orange1!10] (k) {\textbf{correct}};
+  \draw[arr] (c) -- (m); \draw[arr] (m) -- (f); \draw[arr] (f) -- (k);
+  \draw[arr] (k.east) -- ++(4mm,0) |- node[lab, right, pos=0.25] {repeat} (c.east);
+\end{tikzpicture}
+
 \end{column}
 \end{columns}
 \src{Condensed from \code{known\_knob\_alignment/literature\_report.md} and the related-work sections of the reports.}
+\takehome{Known change, measure the motion, fit all coefficients: the established loop.}
 \end{frame}
 
 \begin{frame}{Related work: what is changed, what is measured}
-\scriptsize
-\renewcommand{\arraystretch}{1.0}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{2.2cm}}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{2.2cm}}
 \toprule
 work & changed between images & measured & specimen \\
 \midrule
@@ -400,27 +464,16 @@ Lupini et al.\ 2010 & nothing (one image) & local CTF of patches & amorphous fil
 Lupini et al.\ 2016 & probe position (4D data) & image shift per detector angle & gold on carbon \\
 Sawada et al.\ 2017 & nothing (one image) & autocorrelation of sub-regions & graphene, MoS$_2$ \\
 Kimoto, Ishizuka 2017 & defocus, known step & Fourier transforms of sub-areas & crystalline \\
-\midrule
-\textbf{DPC} (ours) & $C_1$, $A_1$: 10--15\,nm & patch displacement by cross-correlation & amorphous (sim.) \\
-\textbf{DRF} (ours) & $C_1$, $A_1$: 0.3--1\,nm & intensity difference and gradient \emph{per pixel} & amorphous (sim.) \\
 \bottomrule
 \end{tabular}
 
-\medskip\footnotesize
-\begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\textbf{DRF differs:} tiny steps evaluated at every pixel, no sub-areas or correlation; works on the raw, misaligned
-Ronchigram; $\pm40$\,nm averaging in the end game. 4 images per estimate.
-\end{column}
-\begin{column}{0.48\textwidth}
-\textbf{DPC differs:} closest to the patent's sub-area correlation, but with symmetric $C_1$/$A_1$ pairs instead of
-probe shifts, a bias that removes caustics, and an exact, non-linearised pair equation.
-\end{column}
-\end{columns}
+\bigskip\small
+Most methods measure \emph{where} a piece of the Ronchigram moves (sub-areas, cross-correlation) or \emph{how fine} it
+is (autocorrelation, local CTF), then fit the coefficients by least squares.
 \end{frame}
 
 \begin{frame}{Related work: optimisation and machine learning}
-\small
+\footnotesize
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
 \textbf{Optimise a quality measure or learn from simulations}
@@ -434,15 +487,16 @@ aberrations (Pattison et al.\ 2025).
 \end{itemize}
 \end{column}
 \begin{column}{0.41\textwidth}
-\begin{block}{Real microscopes}
-Several of these were shown on real microscopes; ours were not. Our image counts come from a simulator.
+\begin{block}{Trade-off}
+No optical model needed, but many images per alignment (BEACON: up to 150 iterations) or large simulated training
+sets.
 \end{block}
-\begin{block}{Search limits}
-GitHub search (Dec 2026): Ronchigram simulators and neural-network projects, no implementation of DRF or DPC.
-Vendor software is not public.
+\begin{block}{Real microscopes}
+Several of these were demonstrated on real instruments.
 \end{block}
 \end{column}
 \end{columns}
+\takehome{Optimisation and learning avoid an optical model but need many images or training data.}
 \end{frame}
 
 %==========================================================================================================
@@ -451,38 +505,33 @@ Vendor software is not public.
 \begin{frame}{Step 1: nudge a knob, get the film slope}
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
-\small
-Turn knob $j$ by a small $\delta$: $W\to W+\delta W_j$. Every ray lands further along
-\[
-\vG_j=\nabla W_j\quad\text{(known)}.
-\]
-The film did not move, so to first order
+\footnotesize
+Nudge knob $j$: every ray moves along $\vG_j=\nabla W_j$ (known); the film stays, so
 \[
 \frac{\partial I}{\partial p_j}(\vth)=\vG_j(\vth)\cdot\vw(\vth),\qquad\vw=\nabla T
 \]
-Nudge $C_1$, $A_{1x}$, $A_{1y}$:
+\vspace{-3mm}
 \[
 \vG_{C_1}=\begin{pmatrix}\theta_x\\\theta_y\end{pmatrix},\quad
 \vG_{A_{1x}}=\begin{pmatrix}\theta_x\\-\theta_y\end{pmatrix},\quad
 \vG_{A_{1y}}=\begin{pmatrix}\theta_y\\\theta_x\end{pmatrix}
 \]
-3 equations per pixel for the 2 components of $\vw$.
-
-\medskip
-\alert{The film slope at every pixel, without knowing the film.}
+\textbf{Cost:} 1 reference + 3 nudged images (+0.3\,nm) = \textbf{4 acquisitions}.
 \end{column}
 \begin{column}{0.46\textwidth}
-\small
-\begin{block}{Cost}
-1 reference + 3 nudged images = \textbf{4 acquisitions}, nudge $+0.3$\,nm (plain mode).
-\end{block}
-\begin{block}{Why these three knobs?}
-They add $\delta\begin{pmatrix}1&0\\0&1\end{pmatrix}$, $\delta\begin{pmatrix}1&0\\0&-1\end{pmatrix}$, $\delta\begin{pmatrix}0&1\\1&0\end{pmatrix}$
-to $H$: a basis of all symmetric $2\times2$ matrices. Their pushes (a radial zoom, two saddles) span the plane at every
-pixel off the centre; any single knob would leave one direction unprobed somewhere.
-\end{block}
+\footnotesize
+\textbf{Why these three knobs?}
+\begin{itemize}
+\item One nudge measures the film slope only \alert{along its own push} $\vG_j$: one equation, two unknowns.
+\item $C_1$ pushes radially, $A_{1x}$ and $A_{1y}$ in two saddles: at every pixel off the centre the pushes point in
+different directions $\Rightarrow$ both components of $\vw$.
+\end{itemize}
 \end{column}
 \end{columns}
+
+\centering
+\includegraphics[width=0.62\linewidth]{knob_pushes.png}
+\takehome{Three nudges give the film slope at every pixel, without knowing the film.}
 \end{frame}
 
 \begin{frame}{Step 2: all ten aberrations from one linear solve}
@@ -503,6 +552,7 @@ Chain rule on $I=T(\nabla W)$:
 small weights.
 \item Move the knobs by $-c_k$. Each solve removes $\sim$90\,\% of the error.
 \end{itemize}
+\takehome{One linear least-squares solve per estimate removes about 90\,\% of the error.}
 \end{frame}
 
 \begin{frame}{The end game: a flat centre does not move}
@@ -526,7 +576,6 @@ tuning (budget 150).
 \end{column}
 \end{columns}
 
-\vspace{1mm}
 \centering
 \resizebox{0.93\textwidth}{!}{%
 \begin{tikzpicture}[node distance=5mm, dec/.append style={aspect=3.2}]
@@ -565,7 +614,7 @@ coarse round, after the first end-game round, and at the end (dashed: 30\,mrad).
 \begin{frame}{The robust variant: real knobs and noisy images}
 \begin{columns}[T]
 \begin{column}{0.44\textwidth}
-\small
+\footnotesize
 Switches on above 2\,\% noise per pixel (from the first two images):
 \begin{enumerate}
 \item two-sided nudges $\pm1$\,nm: $[I(p+\delta)-I(p-\delta)]/2\delta$;
@@ -585,24 +634,24 @@ difference.
 
 \smallskip
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{lccc}
+\begin{tabular}{lcc}
 \toprule
-knob imperfection & plain & robust & oracle \\
+knob imperfection & plain & robust \\
 \midrule
-none & 100 & 100 & 100 \\
-gain error 2\,\% / 5\,\% & 100 / 100 & 100 / 100 & 26.8 / 0 \\
-hysteresis $0.2u$ / $0.5u$ & 6.0 / 0.0 & 85.4 / 40.5 & 99.7 / 74.4 \\
-jitter $0.1u$ / $0.3u$ & 3.6 / 0.0 & 96.8 / 40.9 & 100 / 95.2 \\
-drift $0.01u$ / $0.03u$ per image & 14.2 / 72.0 & 99.1 / 98.5 & 100 / 100 \\
-all moderate together & 0.4 & 80.5 & 26.0 \\
+none & 100 & 100 \\
+gain error 2\,\% / 5\,\% & 100 / 100 & 100 / 100 \\
+hysteresis $0.2u$ / $0.5u$ & 6.0 / 0.0 & 85.4 / 40.5 \\
+jitter $0.1u$ / $0.3u$ & 3.6 / 0.0 & 96.8 / 40.9 \\
+drift $0.01u$ / $0.03u$ per image & 14.2 / 72.0 & 99.1 / 98.5 \\
+all moderate together & 0.4 & 80.5 \\
 \bottomrule
 \end{tabular}}
 
 \medskip
-\small Gain errors do not matter: the loop re-measures after every correction. The ``oracle'' applies the perfect
-correction once and suffers.
+\small Gain errors do not matter: the loop re-measures after every correction.
 \end{column}
 \end{columns}
+\takehome{Larger, two-sided nudges survive noise and imperfect knobs.}
 \end{frame}
 
 \begin{frame}{Performance with shot noise}
@@ -612,125 +661,125 @@ correction once and suffers.
 \end{column}
 \begin{column}{0.43\textwidth}
 \scriptsize
-TEM-view, 12 seeds, Poisson noise added to every image.
+TEM-view, 12 seeds, Poisson noise added to every image; robust mode (switches on by itself above 2\,\% noise).
 
 \smallskip
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{rcccc}
+\begin{tabular}{rccc}
 \toprule
-e/px & noise & as submitted & images & plain only \\
+e/px & noise per pixel & mean score & images \\
 \midrule
---- & 0 & 100 & 18--30 & 100 \\
-100 & 10\,\% & 100 & 44 & 28.8 \\
-30 & 18\,\% & 99.8 & 44 & 0 \\
-10 & 32\,\% & 96.6 & 44--68 & 0 \\
-5 & 45\,\% & 92.3 & 44--80 & 0 \\
-3 & 58\,\% & 65.2 & 56--92 & 0 \\
+100 & 10\,\% & 100 & 44 \\
+30 & 18\,\% & 99.8 & 44 \\
+10 & 32\,\% & 96.6 & 44--68 \\
+5 & 45\,\% & 92.3 & 44--80 \\
+3 & 58\,\% & 65.2 & 56--92 \\
 \bottomrule
 \end{tabular}}
 
 \medskip
 \small
-\textbf{Why plain fails:} the image change from a 0.3\,nm nudge is below the noise even at 100\,e/px (S/N 0.8).
-The robust mode gains $\sim9\times$ (S/N 7.5): 4.6$\times$ larger change, half the noise from smoothing.
-Every seed stays aligned down to 5\,e/px.
+\textbf{Why it works:} two-sided $\pm1$\,nm nudges give a large image change, and 2\,px smoothing halves the
+noise: signal-to-noise 7.5 per pixel at 100\,e/px. Every seed stays aligned down to 5\,e/px.
 \end{column}
 \end{columns}
+\takehome{The robust mode keeps every seed aligned down to 5\,e/px.}
 \end{frame}
 
-\begin{frame}{Performance versus pixels and aperture}
+\begin{frame}{Performance versus the number of pixels}
 \begin{columns}[T]
-\begin{column}{0.49\textwidth}
-\centering\small\textbf{Pixels} (TEM-view, 12 seeds, binned)
+\begin{column}{0.6\textwidth}
+\includegraphics[width=\linewidth]{pixel_study.png}
 
-\includegraphics[width=0.95\linewidth]{pixel_study.png}
-
-\raggedright\scriptsize
-Score 100 down to $64^2$ (16$\times$ fewer pixels); $42^2$: 90.6; $32^2$: 18.2. The method needs image
-\emph{gradients}: the speckle must stay resolved.
+\scriptsize TEM-view, 12 seeds, no noise; images binned in $b\times b$ blocks like a camera with larger pixels.
 \end{column}
-\begin{column}{0.49\textwidth}
-\centering\small\textbf{Aperture} (our simulator, $256^2$ px)
-
-\includegraphics[width=0.66\linewidth]{aperture_study.png}
-
+\begin{column}{0.38\textwidth}
 \scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{rrcc}
+\toprule
+pixels & radius (px) & score (min) & images \\
+\midrule
+256 & 118 & 100 (100) & 18--30 \\
+128 & 59 & 100 (100) & 18--34 \\
+85 & 39 & 100 (100) & 26--38 \\
+64 & 30 & 100 (100) & 30--42 \\
+42 & 20 & 90.6 (0) & 30--54 \\
+32 & 15 & 18.2 (0) & 42--46 \\
+\bottomrule
+\end{tabular}
+
+\medskip\footnotesize
+\textbf{Why it fails:} the method needs image \emph{gradients}, so the film's speckle must be resolved. A 0.75\,\AA{}
+film detail at the end-game defocus of 40\,nm spans $\approx1.9$\,mrad: less than one pixel at 32 pixels across
+(3.0\,mrad).
+\end{column}
+\end{columns}
+\takehome{Score 100 down to $64^2$ pixels (30 across the aperture radius): the speckle must stay resolved.}
+\end{frame}
+
+\begin{frame}{Performance versus the aperture size}
+\begin{columns}[T]
+\begin{column}{0.46\textwidth}
+\includegraphics[width=\linewidth]{aperture_study.png}
+\end{column}
+\begin{column}{0.52\textwidth}
+\footnotesize
+Our simulator (TEM-view stops at 70\,mrad): coherent, 200\,kV, $256^2$ px averaged over their area, 12 cases.
+
+\smallskip
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{lcccccc}
 \toprule
-mrad & 45 & 60 & 75 & 90 & 120 & 150 \\
+aperture, mrad & 45 & 60 & 75 & 90 & 120 & 150 \\
+mrad/pixel & 0.38 & 0.51 & 0.63 & 0.76 & 1.01 & 1.27 \\
 \midrule
 as submitted & 100 & 100 & 100 & 75 & 8.6 & 8.3 \\
 fit $\le$45\,mrad & 100 & 100 & 100 & 100 & 100 & 100 \\
 \bottomrule
 \end{tabular}
 
-\raggedright
-Large angles carry huge, fine-speckled aberrations ($C_3\propto\theta^4$); fitting only the inner 45\,mrad fixes it.
+\medskip\footnotesize
+\textbf{Why large apertures hurt:} the starting aberrations grow steeply with angle ($B_2\propto\theta^3$,
+$C_3\propto\theta^4$); at large angles the speckle is finer than a pixel and averages to grey. At 150\,mrad the
+45\,mrad disc is only 9\,\% of the aperture, so the useless pixels dominate even the robust fit.
+
+\smallskip
+\textbf{Fix:} fit only within 45\,mrad: \code{ronchigram\_drf.py}, \code{fit\_radius=0.045}; images and calibration
+unchanged.
 \end{column}
 \end{columns}
+\takehome{A larger aperture does not help by itself; fitting the inner 45\,mrad gives 100 up to 150\,mrad.}
 \end{frame}
 
-\begin{frame}{Low accelerating voltage: what changes}
-\small
+\begin{frame}{Low accelerating voltage: the stop rule in path length}
 \begin{columns}[T]
 \begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{What changes from 200 to 30\,kV}
 \begin{itemize}
-\item Wavelength: 2.51\,pm (200\,kV) $\to$ 6.98\,pm (30\,kV): target easier in nm ($u\propto\lambda$), but
-diffraction blurs the ray picture more.
-\item Film scatters more strongly: 0.45\,rad $\to$ 0.95\,rad rms, no longer a weak phase object.
-\item Chromatic spread $\sigma_\Delta\propto\Delta E/E$: $7\times$ larger.
+\item Wavelength 2.51\,pm $\to$ 6.98\,pm: the target is easier in nm ($u\propto\lambda$), but diffraction blurs the ray
+picture more.
+\item The film scatters more strongly (0.45 $\to$ 0.95\,rad rms); chromatic spread $7\times$ larger.
+\item Near alignment the $\pm40$\,nm end game reads only part of a combined $C_1$/$C_3$ error: 37\,\% at 30\,kV
+against 81\,\% at 200\,kV. A stop rule on the \emph{measured} correction must allow for that.
 \end{itemize}
 
 \medskip
-\textbf{Diagnosis.} At 30\,kV the final error is almost pure defocus, with $C_1$/$C_3$ correlation $-0.99$.
-Re-measuring at the final settings returns $\approx0$; on a perfectly aligned probe the estimate is right to
-0.7\,nm rms. $\Rightarrow$ the end game \alert{under-reads} a combined $C_1$/$C_3$ error.
+\textbf{Practical advice:} thinner carbon film at low voltage; a cold FEG (a Schottky spread of 31\,nm at 30\,kV
+hurts).
 \end{column}
-\begin{column}{0.5\textwidth}
-\scriptsize
-Set a known error, ask the end game ($\pm40$\,nm) what it measures (8 films):
-
-\smallskip
-\begin{tabular}{lccc}
-\toprule
-true $C_1$/$C_3$ & 200\,kV & 30\,kV, weak film & 30\,kV, film \\
-\midrule
-4 / 0 & 94\,\% & 91\,\% & 80\,\% \\
-4 / $-2.3$ & 81\,\% & 51\,\% & \alert{37\,\%} \\
-\bottomrule
-\end{tabular}
-
-\smallskip
-(share of the true phase at 30\,mrad that is measured; nm / $\mu$m)
-
-\medskip
-\small
-\textbf{Consequence.} A closed loop can live with under-reading, but a stop rule on the \emph{measured} correction
-must allow for it: at 30\,kV a 1.53 q.w.\ error (score 97) reads as only 0.57 q.w.
-\end{column}
-\end{columns}
-\end{frame}
-
-\begin{frame}{The stop rule in path length (\code{ronchigram\_drf.py})}
-\begin{columns}[T]
-\begin{column}{0.47\textwidth}
+\begin{column}{0.48\textwidth}
 \footnotesize
-The end game stops at a fixed \emph{optical path difference}, not a fixed phase:
+\textbf{Stop rule} (\code{ronchigram\_drf.py}): stop at a fixed \emph{optical path difference},
 \[
-\text{stop below } 1.5\cdot\frac{\lambda_{200}}{\lambda}\ \text{quarter waves}\quad(\lambda>\lambda_{200})
+\text{correction} < 1.5\cdot\frac{\lambda_{200}}{\lambda}\ \text{quarter waves}\quad(\lambda>\lambda_{200})
 \]
-1.5 at 200\,kV and shorter wavelengths, 0.77 at 60\,kV, 0.54 at 30\,kV.
+1.5 at $\ge$200\,kV, 0.77 at 60\,kV, 0.54 at 30\,kV.
 
 \medskip
-\textbf{Alternatives that did not help} (16 coherent 30\,kV cases): end-game defocus 80/120\,nm (90.2/83.3), larger central mask
-($\le94.4$), freezing $C_3$ (87.4), fitting within 30\,mrad (84.4), more rounds alone (no change).
-
-\medskip
-Module: \code{known\_knob\_alignment/ronchigram\_drf.py}, \code{align(tem, task)}.
-\end{column}
-\begin{column}{0.5\textwidth}
-\scriptsize
-16 coherent, noise-free cases:
+\textbf{Result} (our simulator, 16 coherent, noise-free cases)
 
 \smallskip
 \begin{tabular}{lcccc}
@@ -742,24 +791,31 @@ Module: \code{known\_knob\_alignment/ronchigram\_drf.py}, \code{align(tem, task)
 \bottomrule
 \end{tabular}
 
-\medskip\small
-Left at 30\,kV: $\sim$2\,nm defocus, the end game's own scatter plus slow convergence. Practical advice: thinner
-carbon film at low voltage; a cold FEG (a Schottky spread of 31\,nm at 30\,kV hurts).
+\medskip
+At 30\,kV about 2\,nm of defocus is left: the end game's own scatter plus slow convergence.
+
 \end{column}
 \end{columns}
+\takehome{Stop at a fixed path length, not a fixed phase: tighter at low voltage.}
 \end{frame}
 
 \begin{frame}{A realistic microscope: all effects together}
 \begin{columns}[T]
 \begin{column}{0.56\textwidth}
-\includegraphics[width=\linewidth]{realistic_drf.png}
+\includegraphics[height=0.68\textheight]{figures/realistic_drf.png}
 \end{column}
 \begin{column}{0.42\textwidth}
-\scriptsize
-Source 0.7\,\AA, cold FEG ($C_c=1.5$\,mm, 0.35\,eV), 30\,e/px, film phase scaled with voltage, 10 seeds.
+\footnotesize
+\textbf{Setup} (our simulator, 10 seeds, \code{ronchigram\_drf.py})
+\begin{itemize}
+\item source 0.7\,\AA{} FWHM
+\item cold FEG: $C_c=1.5$\,mm, $\Delta E=0.35$\,eV
+\item 30\,e/px: 18\,\% noise per pixel, robust mode
+\item film phase scaled with the voltage
+\end{itemize}
 
 \smallskip
-\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lcccc}
 \toprule
 & mean & min & $E$ mean & images \\
@@ -768,43 +824,67 @@ Source 0.7\,\AA, cold FEG ($C_c=1.5$\,mm, 0.35\,eV), 30\,e/px, film phase scaled
 60\,kV & 99.8 & 99 & 0.88 & 44--56 \\
 30\,kV & 96.8 & 87 & 1.28 & 44--92 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 
-\medskip\small
-\code{ronchigram\_drf.py}, robust mode (18\,\% noise per pixel). At 200\,kV source size and energy spread change
-nothing: score 100 on every seed. At 60\,kV every seed scores 99--100. At 30\,kV every seed is aligned (87--100); what
-is left is mostly defocus, 2.1\,nm rms.
+\medskip
+At 30\,kV every seed is aligned (87--100); what is left is mostly defocus, 2.1\,nm rms.
 \end{column}
 \end{columns}
+\takehome{Every seed aligned on a realistic microscope: mean score 100 at 200\,kV, 99.8 at 60\,kV, 96.8 at 30\,kV.}
+\end{frame}
+
+\begin{frame}{DRF in one slide}
+\centering
+\begin{tikzpicture}[node distance=3mm]
+  \node[st=23mm, font=\footnotesize] (n0) {nudge $C_1$, $A_{1x}$, $A_{1y}$ by 0.3\,nm (robust $\pm1$\,nm)};
+  \node[meas=23mm, font=\footnotesize, right=of n0] (n1) {film slope $\vw$ at every pixel: $\partial I/\partial p_j=\vG_j\cdot\vw$};
+  \node[st=23mm, font=\footnotesize, right=of n1] (n2) {$\nabla I=H\vw$: one linear fit for all ten $c_k$};
+  \node[st=23mm, font=\footnotesize, right=of n2] (n3) {correct, repeat; end game at $\pm40$\,nm};
+  \node[st=23mm, font=\footnotesize, right=of n3] (n4) {stop below $1.5\,\lambda_{200}/\lambda$ quarter waves};
+ \draw[arr] (n0) -- (n1); \draw[arr] (n1) -- (n2); \draw[arr] (n2) -- (n3); \draw[arr] (n3) -- (n4);
+\end{tikzpicture}
+
+\bigskip\bigskip
+\raggedright
+\begin{itemize}
+\item \textbf{Cost:} 4 images per estimate (robust 6); 18--30 per tuning without noise, 44--92 with noise.
+\item \textbf{Challenge:} score 100 on 500 seeds (one at 98), 26.4 images on average.
+\item \textbf{Beyond the challenge:}
+\begin{itemize}
+\item shot noise: every seed aligned down to 5\,e/px;
+\item pixels: score 100 down to $64^2$;
+\item aperture: score 100 up to 150\,mrad with the inner 45\,mrad fit;
+\item realistic microscope: 100 / 99.8 / 96.8 at 200 / 60 / 30\,kV.
+\end{itemize}
+\item \textbf{Weak spots:} plain mode needs precise knobs; at 30\,kV about 2\,nm defocus is left.
+\end{itemize}
 \end{frame}
 
 %==========================================================================================================
 \section{DPC: Differential Patch Correlation}
 
 \begin{frame}{DPC: track film patches in a biased Ronchigram}
-\begin{columns}[T]
-\begin{column}{0.4\textwidth}
-\small
-Complex notation: $w=\theta_x+i\theta_y$,
-\[
-\nabla W(w)=\sum_kc_k\,b_k(w),
-\]
-e.g.\ $C_1w+A_1\bw+\dots+C_3|w|^2w$.
+\centering
+\includegraphics[width=0.68\linewidth]{bias.pdf}
+
+{\scriptsize Seed 7 at the start: unbiased (left) and with $\pm150$\,nm bias.}
 
 \medskip
-\textbf{Defocus bias.} At the start the Ronchigram is a tangle of caustics: patches cannot be followed. Add a
-large known defocus $\pm D$ ($D=150$\,nm at 200\,kV):
-\[
-\vx(w)=Dw+\nabla W(w)
-\]
-is then \alert{one-to-one} over the aperture: every patch shows a distinct, trackable piece of film.
+\raggedright
+\begin{columns}[T]
+\begin{column}{0.42\textwidth}
+\footnotesize
+\textbf{Notation.} Complex angle $w=\theta_x+i\theta_y$:
+$\nabla W(w)=\sum_kc_k\,b_k(w)$, e.g.\ $C_1w+A_1\bw+\dots+C_3|w|^2w$.
 \end{column}
-\begin{column}{0.58\textwidth}
-\includegraphics[width=\linewidth]{bias.pdf}
-
-\scriptsize Seed 7 at the start: unbiased (left) and with $\pm150$\,nm bias.
+\begin{column}{0.54\textwidth}
+\footnotesize
+\textbf{Defocus bias.} At the start the Ronchigram is a tangle of caustics. Add a large known defocus $\pm D$
+($D=150$\,nm at 200\,kV): $\vx(w)=Dw+\nabla W(w)$ is then \alert{one-to-one} over the aperture, and every patch shows
+a distinct piece of film.
 \end{column}
 \end{columns}
+\takehome{A large known defocus makes the shadow map one-to-one, so patches can be tracked.}
 \end{frame}
 
 \begin{frame}{The pair equation}
@@ -825,14 +905,15 @@ measured. No small-aberration expansion: valid at the start (\textmu m of $B_2$,
 10 + 6 unknowns.
 \item Offset $o$ per pair absorbs a rigid shift (beam shift, drift).
 \end{itemize}
+\takehome{The film position cancels: an exact equation, linear in the $c_k$, valid far from alignment.}
 \end{frame}
 
 \begin{frame}{Symmetric pairs and three perturbations}
 \begin{columns}[T]
 \begin{column}{0.42\textwidth}
-\small
-\textbf{Symmetric $\pm$ pairs.} Always $-g$ vs.\ $+g$, never perturbed vs.\ unperturbed. $w_\pm=w_c\pm\frac12\Delta w$
-about the patch centre: the change of local magnification is the same on both sides and cancels to first order.
+\footnotesize
+\textbf{Symmetric $\pm$ pairs.} Always $-g$ against $+g$, never perturbed against unperturbed: the change of local
+magnification is the same on both sides and cancels to first order.
 
 \medskip
 \textbf{Three perturbations.} Linearised: $H(w)\,\Delta w\approx-2g(w)-o$. One perturbation probes $H$ along one
@@ -853,6 +934,7 @@ Steps: 15\,nm defocus, 10\,nm $A_1$ (patches move by several px but still look a
 \scriptsize One patch: windows in the $-$ and $+$ image and their normalised cross-correlation.
 \end{column}
 \end{columns}
+\takehome{Symmetric $\pm$ steps in three directions determine the full local Hessian.}
 \end{frame}
 
 \begin{frame}{Measuring displacements, robust fit}
@@ -880,22 +962,25 @@ down-weighted, where the shadow is most distorted. Displacements reach 17--21\,p
 make the local Hessian determinable.
 \end{column}
 \end{columns}
+\takehome{Huber reweighting keeps the most distorted patches from biasing the fit.}
 \end{frame}
 
 \begin{frame}{Averaging $+D$ and $-D$, and the loop}
 \begin{columns}[T]
-\begin{column}{0.48\textwidth}
-\small
-\textbf{$\pm D$ averaging.} Speckle of a weak-phase film is not exactly at $\nabla W$; the bias flips with the sign
-of $D$. Seed 7: $C_1$ error $-4.4$ and $+5.9$\,nm $\to$ mean $+0.7$\,nm.
+\begin{column}{0.5\textwidth}
+\footnotesize
+\textbf{$\pm D$ averaging.} The speckle of a weak-phase film is not exactly at $\nabla W$, and this bias flips with
+the sign of $D$. Seed 7: $C_1$ error $-4.4$ and $+5.9$\,nm $\to$ mean $+0.7$\,nm.
 
+\smallskip
 \includegraphics[width=\linewidth]{first_estimate.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\footnotesize
+\textbf{Loop.} Per iteration $2\,(\pm D)\times3$ perturbations $\times\,2$ signs $=$ \alert{12 images}. Average the
+two fits, correct; stop when the predicted correction is below $0.25\cdot\pi/4$, at most 6 iterations (72 images).
 
 \medskip
-\textbf{Loop.} Per iteration: $2\,(\pm D)\times3$ perturbations $\times\,2$ signs = \alert{12 images}. Average the two
-fits, correct, stop when the predicted correction is below $0.25\cdot\pi/4$; at most 6 iterations (72).
-\end{column}
-\begin{column}{0.5\textwidth}
 \scriptsize
 Seed 7, true optics after each iteration:
 
@@ -903,7 +988,7 @@ Seed 7, true optics after each iteration:
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{rrrrrrrr}
 \toprule
-it. & acq. & score & $E$ & $C_1$ & $B_2$ & $A_2$ & $C_3$ \\
+it. & images & score & $E$ & $C_1$ & $B_2$ & $A_2$ & $C_3$ \\
 & & & & nm & nm & nm & $\mu$m \\
 \midrule
 start & 0 & 0 & 257 & $-4.35$ & 1239 & 1448 & 43.8 \\
@@ -914,10 +999,11 @@ start & 0 & 0 & 257 & $-4.35$ & 1239 & 1448 & 43.8 \\
 \bottomrule
 \end{tabular}
 
-\medskip\small
-One iteration removes 95--99\,\% of the error. Errors do not accumulate: each iteration re-measures from scratch.
+\medskip\footnotesize
+Errors do not accumulate: each iteration re-measures from scratch.
 \end{column}
 \end{columns}
+\takehome{12 images per iteration; each removes 95--99\,\% of the error.}
 \end{frame}
 
 \begin{frame}{DPC results}
@@ -930,9 +1016,9 @@ One iteration removes 95--99\,\% of the error. Errors do not accumulate: each it
 \end{column}
 \begin{column}{0.38\textwidth}
 \centering
-\includegraphics[width=0.95\linewidth]{eval500_used.pdf}
+\includegraphics[width=0.85\linewidth]{eval500_used.png}
 
-\raggedright\small
+\raggedright\footnotesize
 \textbf{500 seeds:} all score 100, 50.1 acquisitions on average (max 72), 18.7\,s.
 
 \medskip
@@ -940,6 +1026,7 @@ One iteration removes 95--99\,\% of the error. Errors do not accumulate: each it
 measurement does not see (predicted correction 0.13). Inside the score-100 band.
 \end{column}
 \end{columns}
+\takehome{All 500 seeds reach 100, with 50 images on average.}
 \end{frame}
 
 \begin{frame}{DPC: what the alignment does to the Ronchigram}
@@ -962,11 +1049,10 @@ D=\max\!\Big(150\,\text{nm},\ 150\,\text{nm}\cdot\frac{\lambda}{\lambda_{200}}\B
 250\,nm at 80\,kV, 291\,nm at 60\,kV, 417\,nm at 30\,kV.
 
 \medskip
-\textbf{Limits:} below 150\,nm caustics stay (diverges at every voltage); 400\,nm at 80\,kV diverged too. Knob
-steps are \emph{not} scaled.
+Below 150\,nm caustics stay, so 150\,nm is the minimum. Knob steps are \emph{not} scaled.
 \end{column}
 \begin{column}{0.48\textwidth}
-\scriptsize
+\footnotesize
 TEM-view, coherent, 20 seeds:
 
 \smallskip
@@ -975,8 +1061,7 @@ TEM-view, coherent, 20 seeds:
 & mean & min & $C_1$ median \\
 \midrule
 200\,kV, 150\,nm & 100 & 100 & $-0.58$\,nm \\
-80\,kV, fixed 150\,nm & 91.6 & 88 & $-1.38$\,nm \\
-80\,kV, rule (250\,nm) & \alert{99.0} & 97 & $-0.52$\,nm \\
+80\,kV, 250\,nm & 99.0 & 97 & $-0.52$\,nm \\
 \bottomrule
 \end{tabular}
 
@@ -988,94 +1073,175 @@ Realistic simulator (0.7\,\AA, cold FEG, 30\,e/px), 10 seeds:
 \toprule
 & mean & min \\
 \midrule
-30\,kV, fixed 150\,nm & 41.5 & 4 \\
-30\,kV, rule (417\,nm) & \alert{70.6} & 43 \\
-60\,kV, rule (291\,nm) & 98.0 & 94 \\
-80\,kV, rule (250\,nm) & 99.5 & 97 \\
+30\,kV, 417\,nm & 70.6 & 43 \\
+60\,kV, 291\,nm & 98.0 & 94 \\
+80\,kV, 250\,nm & 99.5 & 97 \\
 \bottomrule
 \end{tabular}
 \end{column}
 \end{columns}
+\takehome{Scale the bias with the wavelength: 99 at 80\,kV, 98 at 60\,kV, 71 at 30\,kV.}
+\end{frame}
+
+\begin{frame}{DPC in one slide}
+\centering
+\begin{tikzpicture}[node distance=3mm]
+  \node[st=23mm, font=\footnotesize] (n0) {bias $\pm D$ (150\,nm, $\propto\lambda$ at low kV): one-to-one shadow};
+  \node[st=23mm, font=\footnotesize, right=of n0] (n1) {$\pm$ steps of $C_1$, $A_1$ (10--15\,nm): 12 images};
+  \node[meas=23mm, font=\footnotesize, right=of n1] (n2) {track $\sim$300 patches by cross-correlation};
+  \node[st=23mm, font=\footnotesize, right=of n2] (n3) {exact pair equation, Huber fit; average $+D$, $-D$};
+  \node[st=23mm, font=\footnotesize, right=of n3] (n4) {correct; stop below $0.25\cdot\pi/4$, at most 6 iterations};
+ \draw[arr] (n0) -- (n1); \draw[arr] (n1) -- (n2); \draw[arr] (n2) -- (n3); \draw[arr] (n3) -- (n4);
+\end{tikzpicture}
+
+\bigskip\bigskip
+\raggedright
+\begin{itemize}
+\item \textbf{Cost:} 12 images per iteration, 3--5 iterations; 50.1 images on average.
+\item \textbf{Challenge:} score 100 on all 500 seeds.
+\item \textbf{Realistic microscope:} 99.1 / 98.0 / 70.6 at 200 / 60 / 30\,kV, always 72 images.
+\item \textbf{Weak spots:} residual floor $E\approx1$ not explained; not yet tested with knob errors.
+\end{itemize}
 \end{frame}
 
 %==========================================================================================================
 \section{DRF and DPC compared}
 
-\begin{frame}{The same quantity, reached in two ways}
-\small
-Linearise the pair equation around a patch at $\vth$, $\Delta\vth=\vth_+-\vth_-$:
+\begin{frame}{DRF and DPC: the same quantity, reached in two ways}
+\footnotesize
 \[
-H(\vth)\,\Delta\vth\approx-2\,\vg(\vth)\qquad\text{(DPC)}\qquad\qquad
-\nabla I=H\,\vw\qquad\text{(DRF)}
+\nabla I=H\,\vw\quad\text{(DRF)}\qquad\qquad H(\vth)\,\Delta\vth\approx-2\,\vg(\vth)\quad\text{(DPC, linearised)}
 \]
-\begin{itemize}
-\item Both determine the \alert{Hessian field} $H(\vth)$ of the shadow map across the aperture and fit the ten
-coefficients to it.
-\item Both nudge the same knobs, $C_1$, $A_{1x}$, $A_{1y}$: their pushes are known, linear in $\vth$, and span every
-direction.
-\item Both average over $\pm$defocus to cancel the leading wave-optical error of the ray picture.
-\item \textbf{DRF} reaches $H$ \emph{indirectly}, via intensity derivatives, to first order in a tiny step.
-\item \textbf{DPC} reaches it \emph{directly}, from measured displacements, and fits the exact gradient
-difference (valid for steps up to $\sim$20\,px).
-\item Neither measures $\nabla W$ itself: the film position cancels.
-\end{itemize}
-\end{frame}
+\textbf{Common:} both measure the Hessian field $H(\vth)$ and fit the ten coefficients to it; same knobs $C_1$,
+$A_{1x}$, $A_{1y}$; $\pm$defocus averaging; the film position cancels.
 
-\begin{frame}{Consequences}
-\scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.2cm}}
+\medskip
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{5.0cm}>{\raggedright\arraybackslash}p{5.0cm}}
 \toprule
-& DRF (known knob) & DPC \\
+& DRF & DPC \\
 \midrule
-measures & intensity derivatives at every pixel & displacements of $\sim$300 patches per perturbation \\
-equation & $H$ at each pixel, first order in the step & $\nabla W$ differences, exact for large steps \\
+measures & intensity derivatives at every pixel & displacements of $\sim$300 patches \\
+equation & first order in a tiny step & exact for large steps \\
 knob step & 0.3\,nm (robust 1\,nm) & 10--15\,nm \\
-start & raw Ronchigram with caustics; robust weights & always biased $\pm150$\,nm (or more at low kV) \\
-near alignment & flat centre: adds $\pm40$\,nm bias & already biased, no special case \\
-images per estimate & 4--6 (about 26 per episode) & 12 (about 50 per episode) \\
-noise & derivatives amplify noise: smoothing, robust mode & correlation averages over $48^2$ windows \\
-knob errors & tiny step: hysteresis/jitter corrupt it (stress-tested) & 15--50$\times$ larger step: expected less sensitive (not yet tested) \\
-assumption & first-order Taylor in the step & each patch moves rigidly \\
+images & 4--6 per estimate, $\sim$26 per tuning & 12 per iteration, $\sim$50 per tuning \\
+weak point & needs precise knob steps & twice the images; knob errors not yet tested \\
 \bottomrule
 \end{tabular}
-
-\bigskip\small
-\textbf{In short:} DRF is cheaper in acquisitions but relies on small, precise knob steps; DPC spends about twice the
-acquisitions on large symmetric steps.
+\takehome{DRF: fewer images, but small, precise knob steps. DPC: large steps, about twice the images.}
 \end{frame}
 
 \begin{frame}{Head to head on a realistic microscope}
 \begin{columns}[T]
-\begin{column}{0.6\textwidth}
-\small
+\begin{column}{0.4\textwidth}
+\centering
+\includegraphics[height=0.67\textheight]{head_to_head_ronchigrams.png}
+
+\scriptsize One seed, unbiased, 30\,e/px; dashed: 30\,mrad; im.: images.
+\end{column}
+\begin{column}{0.57\textwidth}
+\footnotesize
 Our simulator: 0.7\,\AA{} source, cold FEG, 30\,e/px, 10 seeds, perfect knobs.
 
-\smallskip
-\resizebox{\linewidth}{!}{%
+\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lcc}
 \toprule
-mean score (min), acquisitions & DRF & DPC \\
+mean score (min), images & DRF & DPC \\
 \midrule
 200\,kV & 100 (100), 44 & 99.1 (97), 72 \\
 60\,kV & 99.8 (99), 44--56 & 98.0 (94), 72 \\
 30\,kV & 96.8 (87), 44--92 & 70.6 (43), 72 \\
 \bottomrule
-\end{tabular}}
+\end{tabular}
 
 \smallskip\scriptsize
 DRF: \code{ronchigram\_drf.py}, stop rule $\propto\lambda_{200}/\lambda$. DPC: bias $\propto\lambda/\lambda_{200}$.
-\end{column}
-\begin{column}{0.37\textwidth}
-\small
+
+\smallskip\footnotesize
 \begin{itemize}
-\item Both wavelength rules come from the same observation: the \emph{ray} picture is wavelength-independent, the
-wave-optical corrections to it are not.
-\item DPC never reaches its stop rule on noisy images: always 72 acquisitions.
-\item At 30\,kV DRF leaves mostly defocus (2.1\,nm rms).
+\item Same lesson for both wavelength rules: the \emph{ray} picture does not depend on $\lambda$, its wave-optical
+corrections do.
+\item DPC uses all 72 images on noisy data; at 30\,kV it leaves visible structure inside 30\,mrad.
 \end{itemize}
 \end{column}
 \end{columns}
+\takehome{DRF needs fewer images and holds up better at low voltage.}
+\end{frame}
+
+\begin{frame}{Related work revisited: where DRF and DPC fit}
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{2.0cm}}
+\toprule
+work & changed between images & measured & specimen \\
+\midrule
+Krivanek et al., patent & probe position (calibrated) & displacement of sub-areas & thin sample \\
+Sawada et al.\ 2008 & defocus, $\pm128$\,nm & autocorrelation of segments, ellipse fit & amorphous film \\
+Kimoto, Ishizuka 2017 & defocus, known step & Fourier transforms of sub-areas & crystalline \\
+\midrule
+\textbf{DPC} (ours) & $C_1$, $A_1$: 10--15\,nm & patch displacement by cross-correlation & amorphous (sim.) \\
+\textbf{DRF} (ours) & $C_1$, $A_1$: 0.3--1\,nm & intensity difference and gradient \emph{per pixel} & amorphous (sim.) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{DRF differs}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item tiny steps, evaluated at \alert{every pixel}: no sub-areas, no correlation
+\item works on the raw, misaligned Ronchigram
+\item $\pm40$\,nm averaging in the end game
+\item 4 images per estimate
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{DPC differs}
+Closest to the patent's sub-area correlation, but:
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item symmetric $C_1$/$A_1$ pairs instead of probe shifts
+\item a defocus bias that removes caustics
+\item an exact, non-linearised pair equation
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\takehome{Same loop as the literature; new ways of measuring the motion.}
+\end{frame}
+
+\begin{frame}{Related work revisited: principle and patent}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.53\textwidth}
+\begin{block}{Principle}
+Both methods follow the established loop: known change $\to$ measure the motion $\to$ fit $\to$ correct. New is
+\emph{how} the motion is measured.
+\end{block}
+\begin{block}{Versus learning and optimisation}
+No training, no search: 26--50 images per tuning. But several of them were shown on real microscopes; ours
+were not.
+\end{block}
+\begin{block}{Search limits}
+GitHub (Dec 2026): Ronchigram simulators and neural-network projects, no implementation of DRF or DPC. Vendor
+software is not public.
+\end{block}
+\end{column}
+\begin{column}{0.43\textwidth}
+\setbeamercolor{block title}{bg=orange1!18}
+\setbeamercolor{block body}{bg=orange1!6}
+\begin{block}{Patent claim 5}
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item Krivanek, Dellby, Lupini. Broad: record a Ronchigram, change an optical setting, record a second one, compare.
+\item Covers the general idea of DRF; DPC, with its sub-area correlation, is closer still.
+\item Filed 12 October 2000, extended by 128 days: by our estimate expired in early 2021 (not legal advice).
+\end{itemize}
+\end{block}
+
+\end{column}
+\end{columns}
+\takehome{The principle is established; the broad patent claim covers it and has most likely expired.}
 \end{frame}
 
 %==========================================================================================================

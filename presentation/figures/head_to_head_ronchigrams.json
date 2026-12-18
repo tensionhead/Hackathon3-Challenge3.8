@@ -1,0 +1,60 @@
+{
+ "seed": 1997546381,
+ "dose": 30.0,
+ "rows": [
+  {
+   "kv": 30,
+   "method": "DRF",
+   "score": 98,
+   "E": 1.4319708266882907,
+   "used": 80,
+   "score0": 0,
+   "error": null
+  },
+  {
+   "kv": 30,
+   "method": "DPC",
+   "score": 66,
+   "E": 2.943274593453923,
+   "used": 72,
+   "score0": 0,
+   "error": null
+  },
+  {
+   "kv": 60,
+   "method": "DRF",
+   "score": 100,
+   "E": 0.5347034618153451,
+   "used": 56,
+   "score0": 0,
+   "error": null
+  },
+  {
+   "kv": 60,
+   "method": "DPC",
+   "score": 100,
+   "E": 0.955858448790865,
+   "used": 72,
+   "score0": 0,
+   "error": null
+  },
+  {
+   "kv": 200,
+   "method": "DRF",
+   "score": 100,
+   "E": 0.6182637070433412,
+   "used": 44,
+   "score0": 0,
+   "error": null
+  },
+  {
+   "kv": 200,
+   "method": "DPC",
+   "score": 100,
+   "E": 0.46070496740093647,
+   "used": 72,
+   "score0": 0,
+   "error": null
+  }
+ ]
+}
